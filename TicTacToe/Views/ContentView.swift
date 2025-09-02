@@ -44,6 +44,11 @@ struct ContentView: View {
         }
 		.padding(24)
 		.frame(minWidth: 480, idealWidth: 520, minHeight: 560)
+		.alert("Spieler \(TicTac.activePlayer) hat gewonnen!", isPresented: $TicTac.hasWon) {
+			Button("OK") {
+				TicTac.resetGame()
+			}
+		}
     }
 }
 

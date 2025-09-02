@@ -15,30 +15,37 @@ enum Player {
 class TicTacModel: ObservableObject {
 	
 	@Published var board:[Player?] = Array(repeating: nil, count: 9) // nil is either X or O, whenever a user presses a button
-	@Published var activePlayer:Player = .X
+	@Published var activePlayer:Player = .X // Durch @Published wird bei einer Wertänderung ein Ereignis ausgesendet, auf das SwiftUI reagieren kann und die View neu zeichnet.
 	@Published var winner:Player? = nil
+	@Published var hasWon:Bool = false
 	
 	// Button pressed
 	func buttonPressed(i: Int) {
 		
 		guard board[i] == nil && winner == nil else {
+			// guard ist ein „umgekehrtes if“: Es kümmert sich zuerst um die Fehlerfälle, damit der Hauptfluss frei bleibt.
 			return
 		}
 		
-		board[i] = activePlayer
+		board[i] = activePlayer // setzt X oder O in die Zelle
 		
 		if checkWinner() {
 			winner = activePlayer
+			hasWon = true
 			print("Winner is: \(activePlayer)")
 		} else {
-			activePlayer = (activePlayer == .X) ? .O : .X
+			if activePlayer == .X {
+				activePlayer = .O
+			} else {
+				activePlayer = .X
+			}
 		}
 	}
 	
 	// Label of Button
 	func buttonLabel(i: Int) -> String {
 		if let player = board[i] {
-			return player == .X ? "X" : "O"
+			return player == .X ? "X" : "O" // kürzere Schreibweise -> Ternärer Operator: if player x -> x sonst o
 		}
 		return ""
 	}
@@ -48,35 +55,16 @@ class TicTacModel: ObservableObject {
 		board = Array(repeating: nil, count: 9)
 		activePlayer = .X
 		winner = nil
+		hasWon = false
 	}
 	
 	// Check for Winner
 	func checkWinner() -> Bool {
 		
-		// Rows
-		for i in stride(from: 0, to: 9, by: 3) {
-			if board[i] == activePlayer && board[i+1] == activePlayer && board[i+2] == activePlayer {
-				return true
-			}
+		let winTuples: [(Int, Int, Int)] = [(0,1,2), (3,4,5), (6,7,8), (0,3,6), (1,4,7), (2,5,8), (0,4,8), (2,4,6)]
+		
+		return winTuples.contains { (a, b, c) in
+			board[a] == activePlayer && board[b] == activePlayer && board[c] == activePlayer
 		}
-		
-		// Columns
-		for i in 0..<3 {
-			if board[i] == activePlayer && board[i+3] == activePlayer && board[i+6] == activePlayer {
-				return true
-			}
-		}
-		
-		// Diagonals
-		if board[0] == activePlayer && board[4] == activePlayer && board[8] == activePlayer {
-			return true
-		}
-		
-		if board[2] == activePlayer && board[4] == activePlayer && board[6] == activePlayer {
-			return true
-		}
-		
-		
-		return false
 	}
 }
