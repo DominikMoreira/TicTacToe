@@ -18,10 +18,10 @@ class TicTacModel: ObservableObject {
 	@Published var activePlayer:Player = .X // Durch @Published wird bei einer Wertänderung ein Ereignis ausgesendet, auf das SwiftUI reagieren kann und die View neu zeichnet.
 	@Published var winner:Player? = nil
 	@Published var hasWon:Bool = false
+	@Published var isDrawFlag:Bool = false
 	
 	// Button pressed
 	func buttonPressed(i: Int) {
-		
 		guard board[i] == nil && winner == nil else {
 			// guard ist ein „umgekehrtes if“: Es kümmert sich zuerst um die Fehlerfälle, damit der Hauptfluss frei bleibt.
 			return
@@ -33,6 +33,10 @@ class TicTacModel: ObservableObject {
 			winner = activePlayer
 			hasWon = true
 			print("Winner is: \(activePlayer)")
+		} else if board.allSatisfy({ $0 != nil }) {
+			// Kein Gewinner und Brett voll -> Unentschieden
+			isDrawFlag = true
+			print("CATS GAME")
 		} else {
 			if activePlayer == .X {
 				activePlayer = .O
@@ -56,6 +60,7 @@ class TicTacModel: ObservableObject {
 		activePlayer = .X
 		winner = nil
 		hasWon = false
+		isDrawFlag = false
 	}
 	
 	// Check for Winner
@@ -66,5 +71,10 @@ class TicTacModel: ObservableObject {
 		return winTuples.contains { (a, b, c) in
 			board[a] == activePlayer && board[b] == activePlayer && board[c] == activePlayer
 		}
+	}
+	
+	func isDraw(board: [Player?]) -> Bool {
+		let full = board.allSatisfy { $0 != nil }
+		return full
 	}
 }
