@@ -10,11 +10,16 @@ import SwiftUI
 struct ContentView: View {
 	
 	@ObservedObject var TicTac = TicTacModel()
+	@ObservedObject var Score = ScoreModel()
 	
     var body: some View {
 		VStack(spacing: 16) {
+			// Titel
 			Text("TIC TAC TOE")
 				.font(.system(size: 40, weight: .bold, design: .rounded))
+			
+			// Spielstand
+			Text("Score \(Score.xWins) X : \(Score.oWins) O")
 			
 			let col = Array(repeating: GridItem(.flexible(), spacing: 8, alignment: .center), count: 3)
 			
@@ -35,11 +40,14 @@ struct ContentView: View {
 			})
 			.padding()
 			
+			// Spieler der am Zug ist.
 			Text("Spieler \(TicTac.activePlayer) drückt")
 				.font(.system(size: 20, design: .rounded))
 			
+			// Restart button
 			Button("Restart Game") {
 				TicTac.resetGame()
+				Score.resetScores()
 			}
 			.buttonStyle(.borderedProminent)
 			.tint(.accentColor)
@@ -50,6 +58,7 @@ struct ContentView: View {
 		// Alert: Spieler hat gewonnen
 		.alert("Spieler \(TicTac.activePlayer) hat gewonnen!", isPresented: $TicTac.hasWon) {
 			Button("Neustart") {
+				Score.addScore(for: TicTac.activePlayer)
 				TicTac.resetGame()
 			}
 		}
