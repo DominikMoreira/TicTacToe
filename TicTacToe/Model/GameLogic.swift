@@ -36,7 +36,7 @@ class TicTacModel: ObservableObject {
 		} else if board.allSatisfy({ $0 != nil }) {
 			// Kein Gewinner und Brett voll -> Unentschieden
 			isDrawFlag = true
-			print("CATS GAME")
+			print("DRAW")
 		} else {
 			if activePlayer == .X {
 				activePlayer = .O
