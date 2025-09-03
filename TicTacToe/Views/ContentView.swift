@@ -6,8 +6,11 @@
 //
 
 import SwiftUI
+import ConfettiSwiftUI
 
 struct ContentView: View {
+	
+	@State private var confettiCount: Int = 0
 	
 	@ObservedObject var TicTac = TicTacModel()
 	@ObservedObject var Score = ScoreModel()
@@ -53,8 +56,10 @@ struct ContentView: View {
 			.tint(.accentColor)
 			.controlSize(.large)
         }
+		.confettiCannon(trigger: $TicTac.confettiCount)
 		.padding(24)
 		.frame(minWidth: 480, idealWidth: 520, minHeight: 560)
+		
 		// Alert: Spieler hat gewonnen
 		.alert("Spieler \(TicTac.activePlayer) hat gewonnen!", isPresented: $TicTac.hasWon) {
 			Button("Neustart") {

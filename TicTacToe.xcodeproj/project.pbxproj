@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		8A0AF6442E686013003481A2 /* ConfettiSwiftUI in Frameworks */ = {isa = PBXBuildFile; productRef = 8A0AF6432E686013003481A2 /* ConfettiSwiftUI */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		8AAD81E92E65BE7300355FD8 /* TicTacToe.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TicTacToe.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -23,6 +27,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8A0AF6442E686013003481A2 /* ConfettiSwiftUI in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -65,6 +70,7 @@
 			);
 			name = TicTacToe;
 			packageProductDependencies = (
+				8A0AF6432E686013003481A2 /* ConfettiSwiftUI */,
 			);
 			productName = TicTacToe;
 			productReference = 8AAD81E92E65BE7300355FD8 /* TicTacToe.app */;
@@ -94,6 +100,9 @@
 			);
 			mainGroup = 8AAD81E02E65BE7300355FD8;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				8A0AF6422E686013003481A2 /* XCRemoteSwiftPackageReference "ConfettiSwiftUI" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 8AAD81EA2E65BE7300355FD8 /* Products */;
 			projectDirPath = "";
@@ -321,6 +330,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		8A0AF6422E686013003481A2 /* XCRemoteSwiftPackageReference "ConfettiSwiftUI" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/simibac/ConfettiSwiftUI.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.0.3;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		8A0AF6432E686013003481A2 /* ConfettiSwiftUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8A0AF6422E686013003481A2 /* XCRemoteSwiftPackageReference "ConfettiSwiftUI" */;
+			productName = ConfettiSwiftUI;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 8AAD81E12E65BE7300355FD8 /* Project object */;
 }

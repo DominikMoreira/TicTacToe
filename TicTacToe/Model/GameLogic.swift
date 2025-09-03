@@ -19,6 +19,8 @@ class TicTacModel: ObservableObject {
 	@Published var winner:Player? = nil
 	@Published var hasWon:Bool = false
 	@Published var isDrawFlag:Bool = false
+	@Published var confettiCount : Int = 0
+	var didCelebrate = false
 	
 	// Button pressed
 	func buttonPressed(i: Int) {
@@ -68,9 +70,16 @@ class TicTacModel: ObservableObject {
 		
 		let winTuples: [(Int, Int, Int)] = [(0,1,2), (3,4,5), (6,7,8), (0,3,6), (1,4,7), (2,5,8), (0,4,8), (2,4,6)]
 		
-		return winTuples.contains { (a, b, c) in
+		let won =  winTuples.contains { (a, b, c) in
 			board[a] == activePlayer && board[b] == activePlayer && board[c] == activePlayer
 		}
+		
+		// Confetti-Cannon
+		if won && !didCelebrate {
+			didCelebrate = true
+			confettiCount += 1
+		}
+		return won
 	}
 	
 	func isDraw(board: [Player?]) -> Bool {
