@@ -35,6 +35,9 @@ struct ContentView: View {
 			})
 			.padding()
 			
+			Text("Spieler \(TicTac.activePlayer) drückt")
+				.font(.system(size: 20, design: .rounded))
+			
 			Button("Restart Game") {
 				TicTac.resetGame()
 			}
