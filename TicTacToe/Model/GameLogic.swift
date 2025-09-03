@@ -12,25 +12,6 @@ enum Player {
 	case O
 }
 
-class ScoreModel: ObservableObject {
-	@Published var xWins: Int = 0
-	@Published var oWins: Int = 0
-	
-	func addScore(for player: Player) {
-		switch player {
-		case .X:
-			xWins += 1
-		case .O:
-			oWins += 1
-		}
-	}
-	
-	func resetScores() {
-		xWins = 0
-		oWins = 0
-	}
-}
-
 class TicTacModel: ObservableObject {
 	
 	@Published var board:[Player?] = Array(repeating: nil, count: 9) // nil is either X or O, whenever a user presses a button
