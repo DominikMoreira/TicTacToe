@@ -17,12 +17,8 @@ struct ContentView: View {
 	
     var body: some View {
 		VStack(spacing: 16) {
-			// Titel
-			Text("TIC TAC TOE")
-				.font(.system(size: 40, weight: .bold, design: .rounded))
-			
-			// Spielstand
-			Text("Score \(Score.xWins) X : \(Score.oWins) O")
+			// Header-View
+			HeaderView(xWins: Score.xWins, oWins: Score.oWins)
 			
 			let col = Array(repeating: GridItem(.flexible(), spacing: 8, alignment: .center), count: 3)
 			
