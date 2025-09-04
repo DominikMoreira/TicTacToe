@@ -30,14 +30,13 @@ struct ContentView: View {
 			// Status-View (activePlayer - toggle)
 			StatusView(activePlayer: TicTac.activePlayer)
 			
-			// Restart button
-			Button("Restart Game") {
-				TicTac.resetGame()
-				Score.resetScores()
-			}
-			.buttonStyle(.borderedProminent)
-			.tint(.accentColor)
-			.controlSize(.large)
+			// Restart View
+			ControlsView(
+				onRestart: {
+					TicTac.resetGame()
+					Score.resetScores()
+				}
+			)
         }
 		.confettiCannon(trigger: $TicTac.confettiCount)
 		.padding(24)
