@@ -9,7 +9,7 @@ import SwiftUI
 
 struct BoardView: View {
 	let labels: [String]
-	let onTap: (Int) -> Void // -- check what does this mean
+	let onTap: (Int) -> Void
 	
 	private let columns = Array(repeating: GridItem(.flexible(), spacing: 8, alignment: .center), count: 3)
 	
