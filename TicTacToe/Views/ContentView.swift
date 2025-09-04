@@ -20,28 +20,15 @@ struct ContentView: View {
 			// Header-View
 			HeaderView(xWins: Score.xWins, oWins: Score.oWins)
 			
-			let col = Array(repeating: GridItem(.flexible(), spacing: 8, alignment: .center), count: 3)
-			
-			LazyVGrid(columns: col, spacing: 8, content: {
-				ForEach(0..<9) { i in
-					Button(action: {
-						TicTac.buttonPressed(i: i)
-					}, label: {
-						Text(TicTac.buttonLabel(i: i))
-							.frame(width: 100, height: 100)
-							.background(.blue)
-							.font(.system(size: 40, weight: .heavy, design: .rounded))
-							.foregroundStyle(.white)
-					})
-					.buttonStyle(.plain)
-
-				}
-			})
+			// Board-View
+			BoardView(
+				labels: (0..<9).map { TicTac.buttonLabel(i: $0)},
+				onTap: { i in TicTac.buttonPressed(i: i) }
+			)
 			.padding()
 			
-			// Spieler der am Zug ist.
-			Text("Spieler \(TicTac.activePlayer) drückt")
-				.font(.system(size: 20, design: .rounded))
+			// Status-View (activePlayer - toggle)
+			StatusView(activePlayer: TicTac.activePlayer)
 			
 			// Restart button
 			Button("Restart Game") {
