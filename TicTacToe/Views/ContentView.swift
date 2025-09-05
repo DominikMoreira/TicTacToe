@@ -39,8 +39,9 @@ struct ContentView: View {
 			)
         }
 		.confettiCannon(trigger: $TicTac.confettiCount)
-		.padding(24)
+		.padding(8)
 		.frame(minWidth: 480, idealWidth: 520, minHeight: 560)
+		.background(Color.white)
 		
 		// Alert: Spieler hat gewonnen
 		.alert("Spieler \(TicTac.activePlayer) hat gewonnen!", isPresented: $TicTac.hasWon) {
