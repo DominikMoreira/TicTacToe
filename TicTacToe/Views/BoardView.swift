@@ -52,6 +52,8 @@ struct BoardView: View {
 					.allowsHitTesting(false)
 			}
 			.frame(width: side, height: side)
+			.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+
 		}
     }
 }
