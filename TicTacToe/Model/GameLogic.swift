@@ -20,13 +20,20 @@ class TicTacModel: ObservableObject {
 	@Published var hasWon:Bool = false
 	@Published var isDrawFlag:Bool = false
 	@Published var confettiCount : Int = 0
+	
 	var didCelebrate = false
+	var onFirstMove: (() -> Void)?
+	private var hasStarted: Bool = false
 	
 	// Button pressed
 	func buttonPressed(i: Int) {
 		guard board[i] == nil && winner == nil else {
 			// guard ist ein „umgekehrtes if“: Es kümmert sich zuerst um die Fehlerfälle, damit der Hauptfluss frei bleibt.
 			return
+		}
+		if !hasStarted {
+			hasStarted = true
+			onFirstMove?()
 		}
 		
 		board[i] = activePlayer // setzt X oder O in die Zelle
@@ -64,6 +71,7 @@ class TicTacModel: ObservableObject {
 		winner = nil
 		hasWon = false
 		isDrawFlag = false
+		hasStarted = false
 	}
 	
 	// Check for Winner
