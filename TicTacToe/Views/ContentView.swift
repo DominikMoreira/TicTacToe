@@ -9,7 +9,6 @@ import SwiftUI
 import ConfettiSwiftUI
 
 struct ContentView: View {
-	
 	@State private var confettiCount: Int = 0
 	
 	@ObservedObject var TicTac = TicTacModel()
@@ -25,14 +24,14 @@ struct ContentView: View {
     var body: some View {
 		VStack(spacing: 16) {
 			// Header-View
-			HeaderView(xWins: Score.xWins, oWins: Score.oWins)
+			HeaderView(xWins: Score.xWins, oWins: Score.oWins, activePlayer: TicTac.activePlayer)
 			
 			// Timer
 			TimerView(clock: Timer)
 			
 			// Board-View
 			BoardView(
-				labels: (0..<9).map { TicTac.buttonLabel(i: $0)},
+				TicTac: TicTac,
 				onTap: { i in TicTac.buttonPressed(i: i) }
 			)
 			.padding()

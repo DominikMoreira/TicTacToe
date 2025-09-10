@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct BoardView: View {
-	let labels: [String]
+	@ObservedObject var TicTac: TicTacModel
 	let onTap: (Int) -> Void
 
 	private let spacing: CGFloat = 0
@@ -27,21 +27,26 @@ struct BoardView: View {
 					
 				// 3x3 white Buttons Grid on top
 				LazyVGrid(columns: columns, spacing: spacing) {
-					ForEach(labels.indices, id: \.self) { i in
-						Button {
-							onTap(i)
-						} label: {
+					ForEach(0..<9, id: \.self) { i in
+						Button { onTap(i) } label: {
 							ZStack {
-								// Cell-background
-								RoundedRectangle(cornerRadius: 6)
-									.fill(Color.white)
-								
-								// Content of the cell: "X", "O" or empty
-								Text(labels[i])
+								RoundedRectangle(cornerRadius: 6).fill(Color.white)
+
+								Text(TicTac.buttonLabel(i: i))
 									.font(.system(size: side / 6, weight: .bold, design: .rounded))
 									.foregroundColor(.black)
 							}
-							.aspectRatio(1, contentMode: .fit) // fix: force cell to be a square
+							.aspectRatio(1, contentMode: .fit)
+
+							// Give drop direct to the Tic-Tac model
+							.dropDestination(for: String.self) { items, location in
+								if items.isEmpty {
+									return false
+								}
+								let value =  items[0]
+								
+								return handleDrop(value, at: i)
+							}
 						}
 						.buttonStyle(.plain)
 					}
@@ -56,6 +61,27 @@ struct BoardView: View {
 
 		}
     }
+	private func handleDrop(_ value: String, at index: Int) -> Bool {
+		// 1. allow only "X" or "O"
+		let isValidPiece = (value == "X" || value == "O")
+		if !isValidPiece { return false }
+		
+		// 2. only if cell is Empty
+		let cellIsEmpty = TicTac.buttonLabel(i: index).isEmpty
+		let gameIsActive = (TicTac.winner == nil)
+		if !cellIsEmpty || !gameIsActive { return false }
+		
+		// 3. Only the activePlayer is allowed to drop its figure
+		let isXsTurn = (TicTac.activePlayer == .X)
+		let isOsTurn = (TicTac.activePlayer == .O)
+		
+		if value == "X" && !isXsTurn { return false }
+		if value == "O" && !isOsTurn { return false }
+		
+		// 4. Everything ok -> exec normal move
+		TicTac.buttonPressed(i: index)
+		return true
+	}
 }
 
 
