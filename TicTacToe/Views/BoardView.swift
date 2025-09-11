@@ -34,7 +34,7 @@ struct BoardView: View {
 
 								Text(TicTac.buttonLabel(i: i))
 									.font(.system(size: side / 6, weight: .bold, design: .rounded))
-									.foregroundColor(.black)
+									.foregroundColor(TicTac.colorForCell(i: i))
 							}
 							.aspectRatio(1, contentMode: .fit)
 
@@ -60,6 +60,13 @@ struct BoardView: View {
 			.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
 
 		}
+		Button("Submit Move") {
+			if let index = TicTac.pendingMoveIndex {
+				TicTac.buttonPressed(i: index)
+				TicTac.pendingMoveIndex = nil
+			}
+		}
+		.disabled(TicTac.pendingMoveIndex == nil)
     }
 	private func handleDrop(_ value: String, at index: Int) -> Bool {
 		// 1. allow only "X" or "O"
@@ -78,8 +85,8 @@ struct BoardView: View {
 		if value == "X" && !isXsTurn { return false }
 		if value == "O" && !isOsTurn { return false }
 		
-		// 4. Everything ok -> exec normal move
-		TicTac.buttonPressed(i: index)
+		// 4. Store the pending move
+		TicTac.pendingMoveIndex = index
 		return true
 	}
 }

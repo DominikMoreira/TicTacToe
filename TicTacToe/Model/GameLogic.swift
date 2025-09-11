@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import SwiftUI
 
 enum Player {
 	case X
@@ -24,6 +25,7 @@ class TicTacModel: ObservableObject {
 	var didCelebrate = false
 	var onFirstMove: (() -> Void)?
 	private var hasStarted: Bool = false
+	var pendingMoveIndex: Int? = nil // store the index of the cell where the piece was dropped but not yet confirmed.
 	
 	// Button pressed
 	func buttonPressed(i: Int) {
@@ -61,6 +63,10 @@ class TicTacModel: ObservableObject {
 		if let player = board[i] {
 			return player == .X ? "X" : "O" // kürzere Schreibweise -> Ternärer Operator: if player x -> x sonst o
 		}
+		
+		if let pending = pendingMoveIndex, pending == i {
+			return activePlayer == .X ? "X" : "O"
+		}
 		return ""
 	}
 	
@@ -94,5 +100,15 @@ class TicTacModel: ObservableObject {
 	func isDraw(board: [Player?]) -> Bool {
 		let full = board.allSatisfy { $0 != nil }
 		return full
+	}
+	
+	func colorForCell(i: Int) -> Color {
+		if let pending = pendingMoveIndex, pending == i {
+			return activePlayer == .X ? .blue : .red
+		}
+		if let player = board[i] {
+			return player == .X ? .blue : .red
+		}
+		return .gray
 	}
 }
