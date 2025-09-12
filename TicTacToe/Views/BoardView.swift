@@ -9,6 +9,7 @@ import SwiftUI
 
 struct BoardView: View {
 	@ObservedObject var TicTac: TicTacModel
+	let inputMode: InputMode
 	let onTap: (Int) -> Void
 
 	private let spacing: CGFloat = 0
@@ -28,10 +29,14 @@ struct BoardView: View {
 				// 3x3 white Buttons Grid on top
 				LazyVGrid(columns: columns, spacing: spacing) {
 					ForEach(0..<9, id: \.self) { i in
-						Button { onTap(i) } label: {
+						Button {
+							if inputMode == .tap {
+								onTap(i)
+							}
+						} label: {
 							ZStack {
-								RoundedRectangle(cornerRadius: 6).fill(Color.white)
-
+								RoundedRectangle(cornerRadius: 6)
+									.fill(Color.white)
 								Text(TicTac.buttonLabel(i: i))
 									.font(.system(size: side / 6, weight: .bold, design: .rounded))
 									.foregroundColor(TicTac.colorForCell(i: i))
@@ -40,6 +45,7 @@ struct BoardView: View {
 
 							// Give drop direct to the Tic-Tac model
 							.dropDestination(for: String.self) { items, location in
+								guard inputMode == .drag else { return false }
 								if items.isEmpty {
 									return false
 								}
@@ -60,13 +66,6 @@ struct BoardView: View {
 			.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
 
 		}
-		Button("Submit Move") {
-			if let index = TicTac.pendingMoveIndex {
-				TicTac.buttonPressed(i: index)
-				TicTac.pendingMoveIndex = nil
-			}
-		}
-		.disabled(TicTac.pendingMoveIndex == nil)
     }
 	private func handleDrop(_ value: String, at index: Int) -> Bool {
 		// 1. allow only "X" or "O"

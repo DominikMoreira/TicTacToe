@@ -8,9 +8,15 @@
 import SwiftUI
 import ConfettiSwiftUI
 
+enum InputMode {
+	case tap
+	case drag
+}
+
 struct ContentView: View {
 	@State private var confettiCount: Int = 0
-	
+	@State private var inputMode: InputMode = .tap
+
 	@ObservedObject var TicTac = TicTacModel()
 	@ObservedObject var Score = ScoreModel()
 	@ObservedObject var Timer = TimerModel()
@@ -28,14 +34,31 @@ struct ContentView: View {
 			
 			// Timer
 			TimerView(clock: Timer)
-			
+
+			Picker("Modus", selection: $inputMode) {
+				Text("Klick").tag(InputMode.tap);
+				Text("Drag").tag(InputMode.drag)
+					.pickerStyle(.segmented);
+			}
+
 			// Board-View
 			BoardView(
 				TicTac: TicTac,
+				inputMode: inputMode,
 				onTap: { i in TicTac.buttonPressed(i: i) }
 			)
 			.padding()
-			
+
+			if inputMode == .drag {
+				Button("Submit Move") {
+					if let index = TicTac.pendingMoveIndex {
+						TicTac.buttonPressed(i: index)
+						TicTac.pendingMoveIndex = nil
+					}
+				}
+				.disabled(TicTac.pendingMoveIndex == nil)
+			}
+
 			// Status-View (activePlayer - toggle)
 			StatusView(activePlayer: TicTac.activePlayer)
 			
