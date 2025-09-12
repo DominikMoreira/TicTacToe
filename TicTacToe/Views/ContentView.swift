@@ -50,13 +50,23 @@ struct ContentView: View {
 			.padding()
 
 			if inputMode == .drag {
-				Button("Submit Move") {
-					if let index = TicTac.pendingMoveIndex {
-						TicTac.buttonPressed(i: index)
-						TicTac.pendingMoveIndex = nil
+				VStack(spacing: 12) {
+					// Submit Button
+					Button("Submit Move") {
+						TicTac.commitTempMoves()
 					}
+					.disabled(!TicTac.hasPendingMoves)
+					.buttonStyle(.borderedProminent)
+					.tint(.green)
+
+					// Clear Button
+					Button("Clear Moves") {
+						TicTac.clearTempMoves()
+					}
+					.disabled(!TicTac.hasPendingMoves)
+					.buttonStyle(.borderedProminent)
+					.tint(.orange)
 				}
-				.disabled(TicTac.pendingMoveIndex == nil)
 			}
 
 			// Status-View (activePlayer - toggle)

@@ -21,11 +21,13 @@ class TicTacModel: ObservableObject {
 	@Published var hasWon:Bool = false
 	@Published var isDrawFlag:Bool = false
 	@Published var confettiCount : Int = 0
-	
+	@Published var tempBoard: [Player?] = Array(repeating: nil, count: 9)
+	@Published var hasPendingMoves: Bool = false
+	private var moveHistory: [(index: Int, player: Player)] = [] // für später
+
 	var didCelebrate = false
 	var onFirstMove: (() -> Void)?
 	private var hasStarted: Bool = false
-	var pendingMoveIndex: Int? = nil // store the index of the cell where the piece was dropped but not yet confirmed.
 	
 	// Button pressed
 	func buttonPressed(i: Int) {
@@ -60,24 +62,30 @@ class TicTacModel: ObservableObject {
 	
 	// Label of Button
 	func buttonLabel(i: Int) -> String {
+		// 1. - checking the real board
 		if let player = board[i] {
-			return player == .X ? "X" : "O" // kürzere Schreibweise -> Ternärer Operator: if player x -> x sonst o
+			return player == .X ? "X" : "O"
+		}
+
+		// 2. - checking the temp board
+		if let tempPlayer = tempBoard[i] {
+			return tempPlayer == .X ? "X" : "O"
 		}
 		
-		if let pending = pendingMoveIndex, pending == i {
-			return activePlayer == .X ? "X" : "O"
-		}
 		return ""
 	}
 	
 	// Reset Game
 	func resetGame() {
 		board = Array(repeating: nil, count: 9)
+		tempBoard = Array(repeating: nil, count: 9)
 		activePlayer = .X
 		winner = nil
 		hasWon = false
 		isDrawFlag = false
 		hasStarted = false
+		hasPendingMoves = false
+		moveHistory.removeAll()
 	}
 	
 	// Check for Winner
@@ -103,12 +111,45 @@ class TicTacModel: ObservableObject {
 	}
 	
 	func colorForCell(i: Int) -> Color {
-		if let pending = pendingMoveIndex, pending == i {
-			return activePlayer == .X ? .blue : .red
-		}
 		if let player = board[i] {
 			return player == .X ? .blue : .red
 		}
+
+		if let tempPlayer = tempBoard[i] {
+			let baseColor = tempPlayer == .X ? Color.blue : Color.red
+			return baseColor.opacity(0.6) // Transparancy 60% for temp moves
+		}
 		return .gray
+	}
+
+	func addTempMove(at index: Int) {
+		guard tempBoard[index] == nil && board[index] == nil else { return }
+
+		tempBoard[index] = activePlayer
+		hasPendingMoves = true
+		moveHistory.append((index: index, player: activePlayer))
+	}
+
+	func removeTempMove(at index: Int) {
+		guard tempBoard[index] != nil && board[index] == nil else { return }
+
+		tempBoard[index] = nil
+		moveHistory.removeAll { $0.index == index }
+		hasPendingMoves = !moveHistory.isEmpty
+	}
+
+	func clearTempMoves() {
+		tempBoard = board
+		moveHistory.removeAll()
+		hasPendingMoves = false
+	}
+
+	func commitTempMoves() {
+		guard hasPendingMoves else { return }
+
+		if let lastMove = moveHistory.last {
+			buttonPressed(i: lastMove.index)
+		}
+		clearTempMoves()
 	}
 }

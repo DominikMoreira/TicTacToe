@@ -11,7 +11,7 @@ struct StatusView: View {
 	let activePlayer: Player
 	
     var body: some View {
-        Text("Spieler \(activePlayer) drückt")
+        Text("Spieler \(activePlayer) ist dran")
 			.font(.system(size: 24, design: .rounded))
     }
 }
