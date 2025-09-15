@@ -30,8 +30,10 @@ struct ContentView: View {
     var body: some View {
 		VStack(spacing: 16) {
 			// Header-View
-			HeaderView(xWins: Score.xWins, oWins: Score.oWins, activePlayer: TicTac.activePlayer)
-			
+			HeaderView(xWins: Score.xWins,
+					   oWins: Score.oWins,
+					   activePlayer: TicTac.activePlayer)
+
 			// Timer
 			TimerView(clock: Timer)
 
@@ -108,6 +110,11 @@ struct ContentView: View {
 				Timer.reset()
 				Timer.startTimer(active: .X)
 			}
+			Button("Replay") {
+				Score.addScore(for: TicTac.activePlayer)
+				let events = TicTac.buildReplayEvents(from: TicTac.moveHistory)
+				Task { await TicTac.replaySimple(events: events) }
+			}
 		}
 		// Alert: Draw
 		.alert("Unentschieden", isPresented: $TicTac.isDrawFlag) {
@@ -115,6 +122,11 @@ struct ContentView: View {
 				TicTac.resetGame()
 				Timer.reset()
 				Timer.startTimer(active: .X)
+			}
+			Button("Replay") {
+				Score.addScore(for: TicTac.activePlayer)
+				let events = TicTac.buildReplayEvents(from: TicTac.moveHistory)
+				Task { await TicTac.replaySimple(events: events) }
 			}
 		}
     }

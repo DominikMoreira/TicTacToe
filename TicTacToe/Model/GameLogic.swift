@@ -13,6 +13,14 @@ enum Player {
 	case O
 }
 
+enum ReplayEvent {
+	case tempPlace(index: Int, player: Player)
+	case remove(index: Int)
+	case place(index: Int, player: Player)
+
+}
+
+@MainActor
 class TicTacModel: ObservableObject {
 	
 	@Published var board:[Player?] = Array(repeating: nil, count: 9) // nil is either X or O, whenever a user presses a button
@@ -23,7 +31,7 @@ class TicTacModel: ObservableObject {
 	@Published var confettiCount : Int = 0
 	@Published var tempBoard: [Player?] = Array(repeating: nil, count: 9)
 	@Published var hasPendingMoves: Bool = false
-	private var moveHistory: [(index: Int, player: Player)] = [] // für später
+	@Published var moveHistory: [(index: Int, player: Player)] = []
 
 	var didCelebrate = false
 	var onFirstMove: (() -> Void)?
@@ -87,7 +95,7 @@ class TicTacModel: ObservableObject {
 		hasPendingMoves = false
 		moveHistory.removeAll()
 	}
-	
+
 	// Check for Winner
 	func checkWinner() -> Bool {
 		
@@ -140,7 +148,6 @@ class TicTacModel: ObservableObject {
 
 	func clearTempMoves() {
 		tempBoard = board
-		moveHistory.removeAll()
 		hasPendingMoves = false
 	}
 
@@ -151,5 +158,58 @@ class TicTacModel: ObservableObject {
 			buttonPressed(i: lastMove.index)
 		}
 		clearTempMoves()
+	}
+
+	// build events from history
+	func buildReplayEvents(from moveHistory: [(index: Int, player: Player)]) -> [ReplayEvent] {
+		var events: [ReplayEvent] = []
+		var i = 0
+
+		while i < moveHistory.count {
+			let cur = moveHistory[i]
+
+			// is there a next entry?
+			if i + 1 < moveHistory.count {
+				let next = moveHistory[i+1]
+
+				if cur.player == next.player {
+					// same person = tempMove
+					if cur.index != next.index {
+						events.append(.tempPlace(index: cur.index, player: cur.player))
+						events.append(.remove(index: cur.index))
+					}
+					events.append(.place(index: next.index, player: next.player))
+					i += 2
+					continue
+				}
+			}
+			// regular move: player toggled
+			events.append(.place(index: cur.index, player: cur.player))
+			i += 1
+		}
+		return events
+	}
+
+	func replaySimple(events: [ReplayEvent]) async {
+		// clean state
+		board = Array(repeating: nil, count: 9)
+		tempBoard = Array(repeating: nil, count: 9)
+
+		for ev in events {
+			// pause between steps
+			try? await Task.sleep(for: .seconds(0.5))
+
+			withAnimation(.easeInOut(duration: 0.25)) {
+				switch ev {
+				case .tempPlace(let idx, let player):
+					tempBoard[idx] = player
+				case .remove(let idx):
+					tempBoard[idx] = nil
+				case .place(let idx, let player):
+					tempBoard[idx] = nil
+					board[idx] = player
+				}
+			}
+		}
 	}
 }
