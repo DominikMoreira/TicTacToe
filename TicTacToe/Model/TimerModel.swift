@@ -17,7 +17,8 @@ class TimerModel: ObservableObject {
 	@Published var current: Player = .X
 	@Published var xRemaining: Int
 	@Published var oRemaining: Int
-	
+	@Published var isTimeout: Bool = false
+
 	private var timer: Timer?
 	
 	init(startingSeconds: Int = 60) {
@@ -42,6 +43,7 @@ class TimerModel: ObservableObject {
 		timer?.invalidate()
 		timer = nil
 		isRunning = false
+		isTimeout = true
 	}
 	
 	func switchPlayer() {
@@ -55,7 +57,6 @@ class TimerModel: ObservableObject {
 	func reset() {
 		xRemaining = startingSeconds
 		oRemaining = startingSeconds
-		pause()
 	}
 	
 	private func armTimer() {

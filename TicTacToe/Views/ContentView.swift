@@ -129,6 +129,15 @@ struct ContentView: View {
 				Task { await TicTac.replaySimple(events: events) }
 			}
 		}
+
+		// alert: Timeout
+		.alert("TIMEOUT", isPresented: $Timer.isTimeout) {
+			Button("Neustart") {
+				TicTac.resetGame()
+				Timer.reset()
+				Timer.startTimer(active: .X)
+			}
+		}
     }
 }
 
