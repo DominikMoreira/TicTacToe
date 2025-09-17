@@ -16,11 +16,12 @@ enum InputMode {
 struct ContentView: View {
 	@State private var confettiCount: Int = 0
 	@State private var inputMode: InputMode = .tap
+	@State private var selectedGameMode: InputMode? = nil
+	@State private var isShowingModeSelector: Bool = true
 
 	@ObservedObject var TicTac = TicTacModel()
 	@ObservedObject var Score = ScoreModel()
 	@ObservedObject var Timer = TimerModel()
-	
 	init() {
 		TicTac.onFirstMove = { [weak Timer] in
 			Timer?.startTimer(active: .X) // explizit bei X starten
@@ -28,72 +29,75 @@ struct ContentView: View {
 	}
 	
     var body: some View {
-		VStack(spacing: 16) {
-			// Header-View
-			HeaderView(xWins: Score.xWins,
-					   oWins: Score.oWins,
-					   activePlayer: TicTac.activePlayer)
+		ZStack {
+			if let gameMode = selectedGameMode {
+				VStack(spacing: 16) {
+					// Header-View
+					HeaderView(xWins: Score.xWins,
+							   oWins: Score.oWins,
+							   activePlayer: TicTac.activePlayer)
 
-			// Timer
-			TimerView(clock: Timer)
+					// Timer
+					TimerView(clock: Timer)
 
-			Picker("Modus", selection: $inputMode) {
-				Text("Klick").tag(InputMode.tap);
-				Text("Drag").tag(InputMode.drag)
-					.pickerStyle(.segmented);
-			}
+					// Board-View
+					BoardView(
+						TicTac: TicTac,
+						inputMode: gameMode,
+						onTap: { i in TicTac.buttonPressed(i: i) }
+					)
+					.padding()
 
-			// Board-View
-			BoardView(
-				TicTac: TicTac,
-				inputMode: inputMode,
-				onTap: { i in TicTac.buttonPressed(i: i) }
-			)
-			.padding()
-
-			if inputMode == .drag {
-				VStack(spacing: 12) {
-					// Submit Button
-					Button("Submit Move") {
-						TicTac.commitTempMoves()
+					if gameMode == .drag {
+						VStack(spacing: 12) {
+							// Submit Button
+							Button("Submit Move") {
+								TicTac.commitTempMoves()
+							}
+							.disabled(!TicTac.hasPendingMoves)
+							.buttonStyle(.borderedProminent)
+							.tint(.green)
+						}
 					}
-					.disabled(!TicTac.hasPendingMoves)
-					.buttonStyle(.borderedProminent)
-					.tint(.green)
-				}
-			}
 
-			// Status-View (activePlayer - toggle)
-			StatusView(activePlayer: TicTac.activePlayer)
-			
-			// Restart View
-			ControlsView(
-				onRestart: {
-					TicTac.resetGame()
-					Score.resetScores()
-					Timer.reset()
-					Timer.startTimer(active: .X)
+					// Status-View (activePlayer - toggle)
+					StatusView(activePlayer: TicTac.activePlayer)
+
+					// Restart View
+					ControlsView(
+						onRestart: {
+							TicTac.resetGame()
+							Score.resetScores()
+							Timer.reset()
+							Timer.startTimer(active: .X)
+
+							selectedGameMode = nil
+							isShowingModeSelector = true
+						}
+					)
 				}
-			)
-        }
-		.confettiCannon(trigger: $TicTac.confettiCount)
-		.padding(8)
-		.frame(minWidth: 480, idealWidth: 520, minHeight: 560)
-		.background(Color.white)
-		
+				.confettiCannon(trigger: $TicTac.confettiCount)
+				.padding(8)
+				.frame(minWidth: 480, idealWidth: 520, minHeight: 560)
+				.background(Color.white)
+			}
+		}
+		.sheet(isPresented: $isShowingModeSelector) {
+			GameModeSelectionView(selectedMode: $selectedGameMode, isPresented: $isShowingModeSelector)
+		}
 		// Start clock with player x
 		.onAppear {
 			guard !Timer.isRunning else { return }
 			Timer.startTimer(active: .X)
 		}
-		
+
 		// Toggle clock
 		.onChange(of: TicTac.activePlayer) {
 			if Timer.isRunning {
 				Timer.switchPlayer()
 			}
 		}
-		
+
 		// Alert: Spieler hat gewonnen
 		.alert("Spieler \(TicTac.activePlayer) hat gewonnen!", isPresented: $TicTac.hasWon) {
 			Button("Neustart") {
