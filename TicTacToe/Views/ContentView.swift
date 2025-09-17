@@ -60,14 +60,6 @@ struct ContentView: View {
 					.disabled(!TicTac.hasPendingMoves)
 					.buttonStyle(.borderedProminent)
 					.tint(.green)
-
-					// Clear Button
-					Button("Clear Moves") {
-						TicTac.clearTempMoves()
-					}
-					.disabled(!TicTac.hasPendingMoves)
-					.buttonStyle(.borderedProminent)
-					.tint(.orange)
 				}
 			}
 
