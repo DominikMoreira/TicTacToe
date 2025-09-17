@@ -8,7 +8,7 @@
 import Foundation
 import SwiftUI
 
-enum Player {
+enum Player: String, Codable {
 	case X
 	case O
 }
@@ -18,6 +18,15 @@ enum ReplayEvent {
 	case remove(index: Int)
 	case place(index: Int, player: Player)
 
+}
+
+struct GamePiece: Codable, Transferable {
+	var player: Player
+	var sourceIndex: Int?
+
+	static var transferRepresentation: some TransferRepresentation {
+		CodableRepresentation(contentType: .data)
+	}
 }
 
 @MainActor
@@ -211,5 +220,31 @@ class TicTacModel: ObservableObject {
 				}
 			}
 		}
+	}
+
+	func handleDrop(of move: GamePiece, at destinationIndex: Int) {
+		guard board[destinationIndex] == nil, tempBoard[destinationIndex] == nil else {
+			return
+		}
+
+		// build movehistory
+		let cellHasTempPiece = (tempBoard[destinationIndex] != nil)
+		if cellHasTempPiece {
+			removeTempMove(at: destinationIndex)
+		} else {
+			addTempMove(at: destinationIndex)
+		}
+
+		if let sourceIndex = move.sourceIndex {
+			guard tempBoard[sourceIndex] == move.player else { return }
+			tempBoard[sourceIndex] = nil
+			tempBoard[destinationIndex] = move.player
+		}
+		else {
+			guard move.player == self.activePlayer else { return }
+			tempBoard[destinationIndex] = move.player
+			hasPendingMoves = true
+		}
+
 	}
 }

@@ -17,7 +17,7 @@ struct BoardView: View {
 		Array(repeating: GridItem(.flexible(), spacing: spacing, alignment: .center), count: 3)
 	}
 
-    var body: some View {
+	var body: some View {
 		GeometryReader { geo in
 			let side = min(geo.size.width, geo.size.height)
 			
@@ -49,16 +49,27 @@ struct BoardView: View {
 							}
 							.aspectRatio(1, contentMode: .fit)
 
-							// Give drop direct to the Tic-Tac model
-							.dropDestination(for: String.self) { items, location in
-								guard inputMode == .drag else { return false }
-								if items.isEmpty {
-									return false
-								}
-								let value =  items[0]
-								
-								return handleDrop(value, at: i)
+							// Every cell is a destination for the GamePiece
+							.dropDestination(for: GamePiece.self) { items, location in
+								guard let move = items.first else { return false }
+
+								TicTac.handleDrop(of: move, at: i)
+								return true
 							}
+							// Make Cell draggable when a temporary piece is on it
+							.draggable(
+								GamePiece(player: TicTac.tempBoard[i] ?? TicTac.activePlayer, sourceIndex: i)
+							) {
+								// Preview of dragged piece
+								Text(TicTac.buttonLabel(i: i))
+									.font(.system(size: side / 6, weight: .bold, design: .rounded))
+									.padding()
+									.foregroundColor(TicTac.colorForCell(i: i))
+									.background(.thinMaterial)
+									.cornerRadius(10)
+							}
+							// make cell only draggable if a gamepiece is on it
+							.disabled(TicTac.tempBoard[i] == nil)
 						}
 						.buttonStyle(.plain)
 						.draggable(TicTac.buttonLabel(i: i)) {
@@ -77,36 +88,6 @@ struct BoardView: View {
 			.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
 
 		}
-    }
-	private func handleDrop(_ value: String, at index: Int) -> Bool {
-		guard inputMode == .drag else { return false }
-
-		// 1. allow only "X" or "O"
-		let isValidPiece = (value == "X" || value == "O")
-		if !isValidPiece { return false }
-
-		let gameIsActive = (TicTac.winner == nil)
-		guard gameIsActive else { return false }
-
-		// 2. check if players turn
-		let isCurrentPlayersPiece = (value == "X" && TicTac.activePlayer == .X) ||
-									(value == "O" && TicTac.activePlayer == .O)
-
-		guard isCurrentPlayersPiece else { return false }
-
-		// 3. check status of cell
-		let cellHasCommittedPiece = (TicTac.board[index] != nil)
-		if cellHasCommittedPiece { return false }
-
-		// 4. Store the temporary move
-		let cellHasTempPiece = (TicTac.tempBoard[index] != nil)
-
-		if cellHasTempPiece {
-			TicTac.removeTempMove(at: index)
-		} else {
-			TicTac.addTempMove(at: index)
-		}
-		return true
 	}
 }
 
