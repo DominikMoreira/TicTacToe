@@ -11,47 +11,101 @@ struct HeaderView: View {
 	let xWins: Int
 	let oWins: Int
 	let activePlayer: Player
-	
-    var body: some View {
+	let inputMode: InputMode
+
+	var body: some View {
 		VStack(spacing: 8) {
 			Text("TIC TAC TOE")
 				.font(.system(size:40, weight: .bold, design: .rounded))
-			Text("Score \(xWins) X:\(oWins) O")
-			
+				.padding(.top)
+
 			// Draggable pieces
-			HStack(spacing: 40) {
-				VStack {
-					Text("X")
-						.font(.system(size: 40, weight: .bold, design: .rounded))
-						.foregroundColor(.blue)
-						.frame(width: 60, height: 60)
-						.background(.blue.opacity(0.15))
-						.cornerRadius(12)
-						.draggable(GamePiece(player: .X, sourceIndex: nil))
-						.disabled(activePlayer != .X)
-					Text("Drag X")
-						.font(.caption)
-						.foregroundColor(.secondary)
+			if inputMode == .drag {
+				HStack(spacing: 40) {
+					VStack {
+						Text("X")
+							.font(.system(size: 40, weight: .bold, design: .rounded))
+							.foregroundColor(.blue)
+							.frame(width: 60, height: 60)
+							.background(.blue.opacity(0.15))
+							.cornerRadius(12)
+							.draggable(GamePiece(player: .X, sourceIndex: nil))
+							.disabled(activePlayer != .X)
+						Text("Drag X")
+							.font(.caption)
+							.foregroundColor(.secondary)
+					}
+
+
+					VStack {
+						Text("O")
+							.font(.system(size: 40, weight: .bold, design: .rounded))
+							.foregroundColor(.red)
+							.frame(width: 60, height: 60)
+							.background(.red.opacity(0.15))
+							.cornerRadius(12)
+							.draggable(GamePiece(player: .O, sourceIndex: nil))
+							.disabled(activePlayer != .O)
+						Text("Drag O")
+							.font(.caption)
+							.foregroundColor(.secondary)
+					}
+					scoreView
 				}
-				
-				VStack {
-					Text("O")
-						.font(.system(size: 40, weight: .bold, design: .rounded))
-						.foregroundColor(.red)
-						.frame(width: 60, height: 60)
-						.background(.red.opacity(0.15))
-						.cornerRadius(12)
-						.draggable(GamePiece(player: .O, sourceIndex: nil))
-						.disabled(activePlayer != .O)
-					Text("Drag O")
-						.font(.caption)
-						.foregroundColor(.secondary)
+			} else {
+				HStack {
+					Spacer()
+					scoreView
+					Spacer()
 				}
 			}
 		}
-    }
+		.padding(.horizontal)
+	}
+
+	var scoreView: some View {
+		VStack(spacing: 12) {
+			Text("Score")
+				.font(.title2)
+				.fontWeight(.semibold)
+				.underline()
+			HStack(spacing: 20) {
+				VStack {
+					Text("X")
+						.font(.headline)
+						.foregroundColor(.blue)
+						.underline()
+					Text("\(xWins)")
+						.font(.title3)
+						.fontWeight(.medium)
+				}
+				.padding()
+				.background(Color.blue.opacity(0.1))
+				.cornerRadius(12)
+
+				VStack {
+					Text("O")
+						.font(.headline)
+						.foregroundColor(.red)
+						.underline()
+					Text("\(oWins)")
+						.font(.title3)
+						.fontWeight(.medium)
+				}
+				.padding()
+				.background(Color.red.opacity(0.1))
+				.cornerRadius(12)
+			}
+		}
+		.padding()
+		.background(
+			RoundedRectangle(cornerRadius: 16)
+				.stroke(Color.gray.opacity(0.4), lineWidth: 1)
+				.background(Color.white).cornerRadius(16)
+		)
+	}
 }
 
 #Preview {
-	HeaderView(xWins:0, oWins:1, activePlayer: .X)
+	HeaderView(xWins:0, oWins:1, activePlayer: .X, inputMode: .drag)
 }

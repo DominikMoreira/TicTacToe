@@ -35,7 +35,8 @@ struct ContentView: View {
 					// Header-View
 					HeaderView(xWins: Score.xWins,
 							   oWins: Score.oWins,
-							   activePlayer: TicTac.activePlayer)
+							   activePlayer: TicTac.activePlayer,
+							   inputMode: gameMode)
 
 					// Timer
 					TimerView(clock: Timer)
