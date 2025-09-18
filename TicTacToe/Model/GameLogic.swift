@@ -58,7 +58,10 @@ class TicTacModel: ObservableObject {
 		}
 		
 		board[i] = activePlayer // setzt X oder O in die Zelle
-		
+
+		// replay
+		moveHistory.append( (index: i, player: activePlayer) )
+
 		if checkWinner() {
 			winner = activePlayer
 			hasWon = true
