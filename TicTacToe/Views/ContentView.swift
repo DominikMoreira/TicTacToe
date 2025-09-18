@@ -100,8 +100,8 @@ struct ContentView: View {
 		}
 
 		// Alert: Spieler hat gewonnen
-		.alert("Spieler \(TicTac.activePlayer) hat gewonnen!", isPresented: $TicTac.hasWon) {
-			Button("Neustart") {
+		.alert("Player \(TicTac.activePlayer) won!", isPresented: $TicTac.hasWon) {
+			Button("New Game") {
 				Score.addScore(for: TicTac.activePlayer)
 				TicTac.resetGame()
 				Timer.reset()
@@ -114,8 +114,8 @@ struct ContentView: View {
 			}
 		}
 		// Alert: Draw
-		.alert("Unentschieden", isPresented: $TicTac.isDrawFlag) {
-			Button("Neustart") {
+		.alert("Draw", isPresented: $TicTac.isDrawFlag) {
+			Button("New Game") {
 				TicTac.resetGame()
 				Timer.reset()
 				Timer.startTimer(active: .X)
@@ -129,7 +129,7 @@ struct ContentView: View {
 
 		// alert: Timeout
 		.alert("TIMEOUT", isPresented: $Timer.isTimeout) {
-			Button("Neustart") {
+			Button("New Game") {
 				TicTac.resetGame()
 				Timer.reset()
 				Timer.startTimer(active: .X)
