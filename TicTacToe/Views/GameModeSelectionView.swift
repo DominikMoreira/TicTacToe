@@ -12,21 +12,35 @@ struct GameModeSelectionView: View {
 	@Binding var isPresented: Bool
 
 	var body: some View {
-		VStack {
+		VStack(spacing: 20) {
 			Text("Choose a game mode")
+				.font(.headline)
+				.padding(.top)
 
-			Button("Tap") {
-				selectedMode = .tap
-				isPresented = false
-			}
-			.padding()
+			HStack(spacing: 16) {
+				Button(action: {
+					selectedMode = .tap
+					isPresented = false
+				}) {
+					Text("Tap")
+						.frame(maxWidth: .infinity)
+				}
+				.buttonStyle(.borderedProminent)
+				.controlSize(.large)
 
-			Button("Drag & Drop") {
-				selectedMode = .drag
-				isPresented = false
+				Button(action: {
+					selectedMode = .drag
+					isPresented = false
+				}) {
+					Text("Drag & Drop")
+						.frame(maxWidth: .infinity)
+				}
+				.buttonStyle(.borderedProminent)
+				.controlSize(.large)
 			}
-			.padding()
+			.padding(.horizontal)
 		}
+		.padding()
 	}
 }
 
