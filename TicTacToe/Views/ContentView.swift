@@ -57,7 +57,8 @@ struct ContentView: View {
 							}
 							.disabled(!TicTac.hasPendingMoves)
 							.buttonStyle(.borderedProminent)
-							.tint(.green)
+							.tint(.teal)
+							.keyboardShortcut(.defaultAction)
 						}
 					}
 
