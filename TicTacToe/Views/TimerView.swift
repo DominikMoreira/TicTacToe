@@ -37,5 +37,5 @@ struct TimerView: View {
 }
 
 //#Preview {
-//	TimerView()
+//	TimerView(clock: .init(startingSeconds: 10))
 //}
