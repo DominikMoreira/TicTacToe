@@ -11,12 +11,12 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		8A14773E2E81419300F50855 /* TicTacToe-AppKit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "TicTacToe-AppKit.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		8A300E9B2E8193F00035DDF2 /* TicTacToe-AppKit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "TicTacToe-AppKit.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		8AAD81E92E65BE7300355FD8 /* TicTacToe.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TicTacToe.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		8A14773F2E81419300F50855 /* TicTacToe-AppKit */ = {
+		8A300E9C2E8193F00035DDF2 /* TicTacToe-AppKit */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = "TicTacToe-AppKit";
 			sourceTree = "<group>";
@@ -29,7 +29,7 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		8A14773B2E81419300F50855 /* Frameworks */ = {
+		8A300E982E8193F00035DDF2 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -51,7 +51,7 @@
 			isa = PBXGroup;
 			children = (
 				8AAD81EB2E65BE7300355FD8 /* TicTacToe */,
-				8A14773F2E81419300F50855 /* TicTacToe-AppKit */,
+				8A300E9C2E8193F00035DDF2 /* TicTacToe-AppKit */,
 				8AAD81EA2E65BE7300355FD8 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -60,7 +60,7 @@
 			isa = PBXGroup;
 			children = (
 				8AAD81E92E65BE7300355FD8 /* TicTacToe.app */,
-				8A14773E2E81419300F50855 /* TicTacToe-AppKit.app */,
+				8A300E9B2E8193F00035DDF2 /* TicTacToe-AppKit.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -68,26 +68,26 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		8A14773D2E81419300F50855 /* TicTacToe-AppKit */ = {
+		8A300E9A2E8193F00035DDF2 /* TicTacToe-AppKit */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 8A1477482E81419500F50855 /* Build configuration list for PBXNativeTarget "TicTacToe-AppKit" */;
+			buildConfigurationList = 8A300EA62E8193F10035DDF2 /* Build configuration list for PBXNativeTarget "TicTacToe-AppKit" */;
 			buildPhases = (
-				8A14773A2E81419300F50855 /* Sources */,
-				8A14773B2E81419300F50855 /* Frameworks */,
-				8A14773C2E81419300F50855 /* Resources */,
+				8A300E972E8193F00035DDF2 /* Sources */,
+				8A300E982E8193F00035DDF2 /* Frameworks */,
+				8A300E992E8193F00035DDF2 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				8A14773F2E81419300F50855 /* TicTacToe-AppKit */,
+				8A300E9C2E8193F00035DDF2 /* TicTacToe-AppKit */,
 			);
 			name = "TicTacToe-AppKit";
 			packageProductDependencies = (
 			);
 			productName = "TicTacToe-AppKit";
-			productReference = 8A14773E2E81419300F50855 /* TicTacToe-AppKit.app */;
+			productReference = 8A300E9B2E8193F00035DDF2 /* TicTacToe-AppKit.app */;
 			productType = "com.apple.product-type.application";
 		};
 		8AAD81E82E65BE7300355FD8 /* TicTacToe */ = {
@@ -120,11 +120,11 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1640;
+				LastSwiftUpdateCheck = 2600;
 				LastUpgradeCheck = 1640;
 				TargetAttributes = {
-					8A14773D2E81419300F50855 = {
-						CreatedOnToolsVersion = 16.4;
+					8A300E9A2E8193F00035DDF2 = {
+						CreatedOnToolsVersion = 26.0;
 					};
 					8AAD81E82E65BE7300355FD8 = {
 						CreatedOnToolsVersion = 16.4;
@@ -149,13 +149,13 @@
 			projectRoot = "";
 			targets = (
 				8AAD81E82E65BE7300355FD8 /* TicTacToe */,
-				8A14773D2E81419300F50855 /* TicTacToe-AppKit */,
+				8A300E9A2E8193F00035DDF2 /* TicTacToe-AppKit */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		8A14773C2E81419300F50855 /* Resources */ = {
+		8A300E992E8193F00035DDF2 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -172,7 +172,7 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		8A14773A2E81419300F50855 /* Sources */ = {
+		8A300E972E8193F00035DDF2 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -189,17 +189,18 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-		8A1477492E81419500F50855 /* Debug */ = {
+		8A300EA42E8193F10035DDF2 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = "TicTacToe-AppKit/TicTacToe_AppKit.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = H7UGFBUGV6;
+				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				INFOPLIST_KEY_NSMainNibFile = MainMenu;
@@ -208,26 +209,32 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "learn.TicTacToe-AppKit";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
 		};
-		8A14774A2E81419500F50855 /* Release */ = {
+		8A300EA52E8193F10035DDF2 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = "TicTacToe-AppKit/TicTacToe_AppKit.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = H7UGFBUGV6;
+				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				INFOPLIST_KEY_NSMainNibFile = MainMenu;
@@ -236,11 +243,16 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "learn.TicTacToe-AppKit";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
@@ -422,11 +434,11 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		8A1477482E81419500F50855 /* Build configuration list for PBXNativeTarget "TicTacToe-AppKit" */ = {
+		8A300EA62E8193F10035DDF2 /* Build configuration list for PBXNativeTarget "TicTacToe-AppKit" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				8A1477492E81419500F50855 /* Debug */,
-				8A14774A2E81419500F50855 /* Release */,
+				8A300EA42E8193F10035DDF2 /* Debug */,
+				8A300EA52E8193F10035DDF2 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
