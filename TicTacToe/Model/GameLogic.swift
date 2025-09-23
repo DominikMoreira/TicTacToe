@@ -10,32 +10,6 @@ import SwiftUI
 
 // AppKit
 import Combine
-import UniformTypeIdentifiers
-
-enum Player: String, Codable {
-	case X
-	case O
-}
-
-enum ReplayEvent {
-	case tempPlace(index: Int, player: Player)
-	case remove(index: Int)
-	case place(index: Int, player: Player)
-
-}
-
-nonisolated struct GamePiece: Codable {
-	var player: Player
-	var sourceIndex: Int?
-}
-
-#if canImport(SwiftUI)
-nonisolated extension GamePiece: Transferable {
-	static var transferRepresentation: some TransferRepresentation {
-		CodableRepresentation(contentType: .data)
-	}
-}
-#endif
 
 @MainActor
 class TicTacModel: ObservableObject {

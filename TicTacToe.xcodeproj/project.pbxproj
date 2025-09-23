@@ -20,7 +20,7 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Model/GameLogic.swift,
-				Model/GamePiece.swift,
+				Model/GameModels.swift,
 			);
 			target = 8A300E9A2E8193F00035DDF2 /* TicTacToe-AppKit */;
 		};
