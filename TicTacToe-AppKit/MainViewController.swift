@@ -11,7 +11,13 @@ class MainViewController: NSViewController {
 	private var tictac = TicTacModel()
 	let timerModel = TimerModel(startingSeconds: 30)
 	private var score = ScoreModel()
-	private var cancelables = Set<AnyCancellable>()
+	private var cancellables = Set<AnyCancellable>()
+	private let timeFormatter: DateComponentsFormatter = {
+		let formatter = DateComponentsFormatter()
+		formatter.allowedUnits = [.minute, .second]
+		formatter.zeroFormattingBehavior = .pad
+		return formatter
+	}()
 
 	// Outlets: references to UI Elements
 	@IBOutlet weak var statusLabel: NSTextField!
@@ -41,9 +47,18 @@ class MainViewController: NSViewController {
 	@IBAction func resetButtonTapped(_ sender: NSButton) {
 		print("Reset button tapped")
 		tictac.resetGame()
-		updateUI()
 //		score.resetScores()
 		timerModel.reset()
+
+
+		let startTimeFormatted = timeFormatter.string(from: TimeInterval(timerModel.startingSeconds)) ?? "0:00"
+		xTimerLabel.stringValue = startTimeFormatted
+		oTimerLabel.stringValue = startTimeFormatted
+		xTimerLabel.textColor = NSColor.systemGreen // X always starts
+		oTimerLabel.textColor = NSColor.labelColor
+
+		updateUI()
+
 		timerModel.startTimer(active: .X)
 	}
 	
@@ -79,18 +94,28 @@ class MainViewController: NSViewController {
 	}
 
 	private func setupSubscribers() {
-		timerModel.$xRemaining
+		Publishers.CombineLatest3(timerModel.$xRemaining, timerModel.$oRemaining, timerModel.$current) // combining 3 single publishers into one.
 			.receive(on: RunLoop.main)
-			.sink { [weak self] newTime in
-				self?.xTimerLabel?.stringValue = "Time X: \(newTime)"
-			}
-			.store(in: &cancelables)
+			.sink { [weak self] (xTime, oTime, activePlayer) in
+				guard let self = self else { return }
 
-		timerModel.$oRemaining
-			.receive(on: RunLoop.main)
-			.sink { [weak self] newTime in
-				self?.oTimerLabel?.stringValue = "Time O: \(newTime)"
+				// Format time using formatter
+				let xFormattedTime = self.timeFormatter.string(from: TimeInterval(xTime)) ?? "0:00"
+				let oFormattedTime = self.timeFormatter.string(from: TimeInterval(oTime)) ?? "0:00"
+
+				// update the label text
+				self.xTimerLabel.stringValue = xFormattedTime
+				self.oTimerLabel.stringValue = oFormattedTime
+
+				// Update text color based on the active player
+				if activePlayer == .X {
+					self.xTimerLabel.textColor = NSColor.systemGreen
+					self.oTimerLabel.textColor = NSColor.labelColor
+				} else {
+					self.xTimerLabel.textColor = NSColor.labelColor
+					self.oTimerLabel.textColor = NSColor.systemGreen
+				}
 			}
-			.store(in: &cancelables)
+			.store(in: &cancellables)
 	}
 }

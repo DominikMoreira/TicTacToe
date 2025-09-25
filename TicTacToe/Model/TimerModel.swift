@@ -60,6 +60,7 @@ class TimerModel: ObservableObject {
 	func reset() {
 		xRemaining = startingSeconds
 		oRemaining = startingSeconds
+		current = .X
 	}
 	
 	private func armTimer() {
