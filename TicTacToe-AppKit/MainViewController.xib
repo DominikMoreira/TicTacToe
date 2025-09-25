@@ -2,12 +2,13 @@
 <document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="24127" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES" customObjectInstantitationMethod="direct">
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="24127"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
         <customObject id="-2" userLabel="File's Owner" customClass="MainViewController" customModule="TicTacToe_AppKit" customModuleProvider="target">
             <connections>
-                <outlet property="statusLabel" destination="31j-2E-x0n" id="07X-Rv-TPW"/>
+                <outlet property="statusLabel" destination="8v4-hN-FKq" id="L6A-BV-iEV"/>
                 <outlet property="view" destination="Hz6-mo-xeY" id="0bl-1N-x8E"/>
             </connections>
         </customObject>
@@ -17,83 +18,156 @@
             <rect key="frame" x="0.0" y="0.0" width="480" height="272"/>
             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
             <subviews>
-                <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="xuM-c8-yeD">
-                    <rect key="frame" x="131" y="142" width="65" height="24"/>
+                <gridView fixedFrame="YES" xPlacement="leading" yPlacement="bottom" rowAlignment="none" translatesAutoresizingMaskIntoConstraints="NO" id="y6O-16-vSg">
+                    <rect key="frame" x="198" y="94" width="84" height="84"/>
+                    <rows>
+                        <gridRow id="uPP-Fx-zIF"/>
+                        <gridRow id="fLa-2u-wNR"/>
+                        <gridRow id="eDP-e0-kmM"/>
+                    </rows>
+                    <columns>
+                        <gridColumn id="t6O-jR-6UH"/>
+                        <gridColumn id="8Hp-3Y-EXK"/>
+                        <gridColumn id="CCS-9r-FBl"/>
+                    </columns>
+                    <gridCells>
+                        <gridCell row="uPP-Fx-zIF" column="t6O-jR-6UH" id="GHS-Us-iCg">
+                            <button key="contentView" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="8hO-XH-cPp">
+                                <rect key="frame" x="0.0" y="60" width="24" height="24"/>
+                                <buttonCell key="cell" type="push" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="Scj-zd-20v">
+                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                    <font key="font" metaFont="system"/>
+                                </buttonCell>
+                                <connections>
+                                    <action selector="boardButtonTapped:" target="-2" id="eda-ji-fHk"/>
+                                </connections>
+                            </button>
+                        </gridCell>
+                        <gridCell row="uPP-Fx-zIF" column="8Hp-3Y-EXK" id="W2u-Fs-ma9">
+                            <button key="contentView" tag="1" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="ABY-ex-OY0">
+                                <rect key="frame" x="30" y="60" width="24" height="24"/>
+                                <buttonCell key="cell" type="push" bezelStyle="rounded" alignment="center" borderStyle="border" tag="1" imageScaling="proportionallyDown" inset="2" id="aBq-mb-Uf6">
+                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                    <font key="font" metaFont="system"/>
+                                </buttonCell>
+                                <connections>
+                                    <action selector="boardButtonTapped:" target="-2" id="2Oh-TM-BIw"/>
+                                </connections>
+                            </button>
+                        </gridCell>
+                        <gridCell row="uPP-Fx-zIF" column="CCS-9r-FBl" id="lHW-PY-tdU">
+                            <button key="contentView" tag="2" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="cp0-I1-FDK">
+                                <rect key="frame" x="60" y="60" width="24" height="24"/>
+                                <buttonCell key="cell" type="push" bezelStyle="rounded" alignment="center" borderStyle="border" tag="2" imageScaling="proportionallyDown" inset="2" id="jMQ-M0-97d">
+                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                    <font key="font" metaFont="system"/>
+                                </buttonCell>
+                                <connections>
+                                    <action selector="boardButtonTapped:" target="-2" id="h3X-7d-0AB"/>
+                                </connections>
+                            </button>
+                        </gridCell>
+                        <gridCell row="fLa-2u-wNR" column="t6O-jR-6UH" id="cmH-sd-dng">
+                            <button key="contentView" tag="3" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="i1A-v1-ap8">
+                                <rect key="frame" x="0.0" y="30" width="24" height="24"/>
+                                <buttonCell key="cell" type="push" bezelStyle="rounded" alignment="center" borderStyle="border" tag="3" imageScaling="proportionallyDown" inset="2" id="1N0-M4-qRQ">
+                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                    <font key="font" metaFont="system"/>
+                                </buttonCell>
+                                <connections>
+                                    <action selector="boardButtonTapped:" target="-2" id="VIa-PJ-amH"/>
+                                </connections>
+                            </button>
+                        </gridCell>
+                        <gridCell row="fLa-2u-wNR" column="8Hp-3Y-EXK" id="inm-v8-abt">
+                            <button key="contentView" tag="4" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="imt-jM-Orm">
+                                <rect key="frame" x="30" y="30" width="24" height="24"/>
+                                <buttonCell key="cell" type="push" bezelStyle="rounded" alignment="center" borderStyle="border" tag="4" imageScaling="proportionallyDown" inset="2" id="aBj-Vo-Iuj">
+                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                    <font key="font" metaFont="system"/>
+                                </buttonCell>
+                                <connections>
+                                    <action selector="boardButtonTapped:" target="-2" id="2bu-4t-Hvx"/>
+                                </connections>
+                            </button>
+                        </gridCell>
+                        <gridCell row="fLa-2u-wNR" column="CCS-9r-FBl" id="JHM-kj-oQj">
+                            <button key="contentView" tag="5" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="32x-m5-Gpj">
+                                <rect key="frame" x="60" y="30" width="24" height="24"/>
+                                <buttonCell key="cell" type="push" bezelStyle="rounded" alignment="center" borderStyle="border" tag="5" imageScaling="proportionallyDown" inset="2" id="Hpl-f0-cj5">
+                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                    <font key="font" metaFont="system"/>
+                                </buttonCell>
+                                <connections>
+                                    <action selector="boardButtonTapped:" target="-2" id="IhR-ZX-6R7"/>
+                                </connections>
+                            </button>
+                        </gridCell>
+                        <gridCell row="eDP-e0-kmM" column="t6O-jR-6UH" id="xPw-Af-LY0">
+                            <button key="contentView" tag="6" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Gxe-Qm-7df">
+                                <rect key="frame" x="0.0" y="0.0" width="24" height="24"/>
+                                <buttonCell key="cell" type="push" bezelStyle="rounded" alignment="center" borderStyle="border" tag="6" imageScaling="proportionallyDown" inset="2" id="wRT-5h-jVq">
+                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                    <font key="font" metaFont="system"/>
+                                </buttonCell>
+                                <connections>
+                                    <action selector="boardButtonTapped:" target="-2" id="vod-kC-gXa"/>
+                                </connections>
+                            </button>
+                        </gridCell>
+                        <gridCell row="eDP-e0-kmM" column="8Hp-3Y-EXK" id="wqZ-fi-m3F">
+                            <button key="contentView" tag="7" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="CBg-Xa-DQh">
+                                <rect key="frame" x="30" y="0.0" width="24" height="24"/>
+                                <buttonCell key="cell" type="push" bezelStyle="rounded" alignment="center" borderStyle="border" tag="7" imageScaling="proportionallyDown" inset="2" id="9g9-l8-Fta">
+                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                    <font key="font" metaFont="system"/>
+                                </buttonCell>
+                                <connections>
+                                    <action selector="boardButtonTapped:" target="-2" id="HrT-lh-X9b"/>
+                                </connections>
+                            </button>
+                        </gridCell>
+                        <gridCell row="eDP-e0-kmM" column="CCS-9r-FBl" id="47J-zQ-ZrV">
+                            <button key="contentView" tag="8" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="jOb-nK-Vhm">
+                                <rect key="frame" x="60" y="0.0" width="24" height="24"/>
+                                <buttonCell key="cell" type="push" bezelStyle="rounded" alignment="center" borderStyle="border" tag="8" imageScaling="proportionallyDown" inset="2" id="rfQ-uk-cHX">
+                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                    <font key="font" metaFont="system"/>
+                                </buttonCell>
+                                <connections>
+                                    <action selector="boardButtonTapped:" target="-2" id="jgf-CI-zoG"/>
+                                </connections>
+                            </button>
+                        </gridCell>
+                    </gridCells>
+                </gridView>
+                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="8v4-hN-FKq">
+                    <rect key="frame" x="20" y="53" width="440" height="16"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                    <buttonCell key="cell" type="push" title="Button" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="8CD-VR-1zB">
-                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                        <font key="font" metaFont="system"/>
-                    </buttonCell>
-                    <connections>
-                        <action selector="gameButton:" target="-2" id="hYx-wg-fKc"/>
-                    </connections>
-                </button>
-                <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="9Kw-8V-iCL">
-                    <rect key="frame" x="208" y="142" width="65" height="24"/>
-                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                    <buttonCell key="cell" type="push" title="Button" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="ByN-9o-b7c">
-                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                        <font key="font" metaFont="system"/>
-                    </buttonCell>
-                    <connections>
-                        <action selector="gameButton:" target="-2" id="S8T-lY-610"/>
-                    </connections>
-                </button>
-                <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="kPL-Wb-otA">
-                    <rect key="frame" x="285" y="142" width="65" height="24"/>
-                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                    <buttonCell key="cell" type="push" title="Button" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="o3R-t9-WiU">
-                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                        <font key="font" metaFont="system"/>
-                    </buttonCell>
-                    <connections>
-                        <action selector="gameButton:" target="-2" id="JAp-VN-j7W"/>
-                    </connections>
-                </button>
-                <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="9VG-gm-cU9">
-                    <rect key="frame" x="131" y="106" width="65" height="24"/>
-                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                    <buttonCell key="cell" type="push" title="Button" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="Tyx-Xb-UTZ">
-                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                        <font key="font" metaFont="system"/>
-                    </buttonCell>
-                    <connections>
-                        <action selector="gameButton:" target="-2" id="yN3-if-RCP"/>
-                    </connections>
-                </button>
-                <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Mef-2V-Zp4">
-                    <rect key="frame" x="208" y="106" width="65" height="24"/>
-                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                    <buttonCell key="cell" type="push" title="Button" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="XfU-zp-D4n">
-                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                        <font key="font" metaFont="system"/>
-                    </buttonCell>
-                    <connections>
-                        <action selector="gameButton:" target="-2" id="GBW-Q9-cwg"/>
-                    </connections>
-                </button>
-                <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="wT3-Ql-91z">
-                    <rect key="frame" x="285" y="106" width="65" height="24"/>
-                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                    <buttonCell key="cell" type="push" title="Button" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="3cG-AI-Znk">
-                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                        <font key="font" metaFont="system"/>
-                    </buttonCell>
-                    <connections>
-                        <action selector="gameButton:" target="-2" id="SVU-My-cRX"/>
-                    </connections>
-                </button>
-                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="31j-2E-x0n">
-                    <rect key="frame" x="153" y="75" width="174" height="16"/>
-                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                    <textFieldCell key="cell" lineBreakMode="clipping" alignment="center" title="Spieler X ist an der Reihe!" id="HxW-5l-IC0">
-                        <font key="font" textStyle="headline" name=".SFNS-Bold"/>
-                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
-                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    <textFieldCell key="cell" lineBreakMode="clipping" alignment="center" title="Player X´s Turn" drawsBackground="YES" id="Ccr-Hf-yK8">
+                        <font key="font" usesAppearanceFont="YES"/>
+                        <color key="textColor" name="selectedMenuItemTextColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="AccentColor"/>
                     </textFieldCell>
                 </textField>
+                <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="twK-zO-syU">
+                    <rect key="frame" x="192" y="20" width="98" height="24"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <buttonCell key="cell" type="push" title="Reset Game" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="UME-kR-PSc">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="resetButtonTapped:" target="-2" id="GbC-eH-vMq"/>
+                    </connections>
+                </button>
             </subviews>
             <point key="canvasLocation" x="139" y="154"/>
         </customView>
     </objects>
+    <resources>
+        <namedColor name="AccentColor">
+            <color red="0.0" green="0.46000000000000002" blue="0.89000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
 </document>

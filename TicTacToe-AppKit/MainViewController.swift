@@ -10,33 +10,42 @@ import Combine
 class MainViewController: NSViewController {
 	private var tictac = TicTacModel()
 
+	// Outlets: references to UI Elements
 	@IBOutlet weak var statusLabel: NSTextField!
-	@IBAction func gameButton(_ sender: NSButton) {
-		tictac.buttonPressed(i: sender.tag)
+
+	// Actions: methods that run user interactions
+	@IBAction func boardButtonTapped(_ sender: NSButton) {
+		let buttonIndex = sender.tag
+		print("Button with tag \(buttonIndex) tapped")
+		tictac.buttonPressed(i: buttonIndex)
+		updateUI()
+
 	}
-
-
-
-	// Hier speichern wir unsere "Abonnements" auf die Änderungen der GameLogic
-	private var cancellables = Set<AnyCancellable>()
-
+	@IBAction func resetButtonTapped(_ sender: NSButton) {
+		print("Reset button tapped")
+	}
 	override func viewDidLoad() {
 		super.viewDidLoad()
-
-		// Richte die Kommunikation zwischen Controller und Model ein
-		bindToGameLogic()
-
 		// Do view setup here.
 	}
 
-	private func bindToGameLogic() {
-		// StatusLabel
-		tictac.$activePlayer
-			.receive(on: DispatchQueue.main)
-			.sink { [weak self] player in
-				self?.statusLabel.stringValue = "Player \(player.rawValue)'s turn"
-			}
-			.store(in: &cancellables)
+	// Update UI
+	func updateUI() {
+		for i in 0..<tictac.board.count {
+			let button = self.view.viewWithTag(i) as! NSButton
 
+			if let player = tictac.board[i] {
+				// There is a piece on the board at this position
+				let title = (player == .X) ? "X" : "O"
+				button.title = title
+				button.isEnabled = false
+			} else {
+				// This spot is empty
+				button.title = ""
+				button.isEnabled = true
+			}
+		}
+		// Update statuslabel as well
+//		statusLabel.stringValue = tictac.activePlayer
 	}
 }
