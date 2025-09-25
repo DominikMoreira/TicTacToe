@@ -9,17 +9,32 @@ import Combine
 
 class MainViewController: NSViewController {
 	private var tictac = TicTacModel()
-	private var timer = TimerModel()
+	let timerModel = TimerModel(startingSeconds: 30)
 	private var score = ScoreModel()
+	private var cancelables = Set<AnyCancellable>()
 
 	// Outlets: references to UI Elements
 	@IBOutlet weak var statusLabel: NSTextField!
+	@IBOutlet weak var xTimerLabel: NSTextField!
+	@IBOutlet weak var oTimerLabel: NSTextField!
 
 	// Actions: methods that run user interactions
 	@IBAction func boardButtonTapped(_ sender: NSButton) {
 		let buttonIndex = sender.tag
-		print("Button with tag \(buttonIndex) tapped")
+
+		// Start timer on first moves
+		if !timerModel.isRunning {
+			print("Start timer")
+			timerModel.startTimer(active: tictac.activePlayer)
+		}
+
+		// Button clicked
 		tictac.buttonPressed(i: buttonIndex)
+
+		// switch timer to next player
+		timerModel.switchPlayer()
+
+		// update UI
 		updateUI()
 	}
 
@@ -28,13 +43,15 @@ class MainViewController: NSViewController {
 		tictac.resetGame()
 		updateUI()
 //		score.resetScores()
-//		timer.reset()
-//		timer.startTimer(active: .X)
+		timerModel.reset()
+		timerModel.startTimer(active: .X)
 	}
 	
 	override func viewDidLoad() {
 		super.viewDidLoad()
 		// Do view setup here.
+		setupSubscribers()
+		updateUI()
 	}
 
 	// Update UI
@@ -55,5 +72,25 @@ class MainViewController: NSViewController {
 		}
 		// Update statuslabel as well
 		statusLabel.stringValue = "Player \(tictac.activePlayer.rawValue)´s Turn"
+
+		// update Timerlabels
+		xTimerLabel?.stringValue = "Time X: \(timerModel.xRemaining)"
+		oTimerLabel?.stringValue = "Time O: \(timerModel.oRemaining)"
+	}
+
+	private func setupSubscribers() {
+		timerModel.$xRemaining
+			.receive(on: RunLoop.main)
+			.sink { [weak self] newTime in
+				self?.xTimerLabel?.stringValue = "Time X: \(newTime)"
+			}
+			.store(in: &cancelables)
+
+		timerModel.$oRemaining
+			.receive(on: RunLoop.main)
+			.sink { [weak self] newTime in
+				self?.oTimerLabel?.stringValue = "Time O: \(newTime)"
+			}
+			.store(in: &cancelables)
 	}
 }
