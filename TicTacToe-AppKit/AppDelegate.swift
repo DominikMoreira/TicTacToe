@@ -13,24 +13,24 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 	@IBOutlet var window: NSWindow!
 	private var mainViewController: MainViewController!
 
-
 	func applicationDidFinishLaunching(_ aNotification: Notification) {
-			// 1. Erstelle eine Instanz unseres ViewControllers aus der XIB-Datei.
-			mainViewController = MainViewController()
+		guard let contentView = window.contentView else {
+			return
+		}
+		mainViewController = MainViewController()
+		mainViewController.view.frame = contentView.bounds
+		mainViewController.view.translatesAutoresizingMaskIntoConstraints = false
 
-			// 2. Erstelle das Hauptfenster der App.
-			window = NSWindow(
-				contentRect: NSRect(x: 0, y: 0, width: 480, height: 300),
-				styleMask: [.titled, .closable, .miniaturizable, .resizable],
-				backing: .buffered,
-				defer: false)
+		contentView.addSubview(mainViewController.view)
+		mainViewController.view.centerXAnchor.constraint(equalTo: contentView.centerXAnchor).isActive = true
+		mainViewController.view.centerYAnchor.constraint(equalTo: contentView.centerYAnchor).isActive = true
+		mainViewController.view.leadingAnchor.constraint(equalTo: contentView.leadingAnchor).isActive = true
+		mainViewController.view.trailingAnchor.constraint(equalTo: contentView.trailingAnchor).isActive = true
+		mainViewController.view.topAnchor.constraint(equalTo: contentView.topAnchor).isActive = true
+		mainViewController.view.bottomAnchor.constraint(equalTo: contentView.bottomAnchor).isActive = true
 
-			// 3. Setze den Inhalt des Fensters auf die Ansicht deines Controllers.
-			window.contentView = mainViewController.view
+		Bundle.main.loadNibNamed("Empty", owner: self, topLevelObjects: nil)
 
-			window.center() // Zentriert das Fenster auf dem Bildschirm.
-			window.title = "Tic Tac Toe AppKit App"
-			window.makeKeyAndOrderFront(nil) // Zeigt das Fenster an.
 	}
 
 	func applicationWillTerminate(_ aNotification: Notification) {

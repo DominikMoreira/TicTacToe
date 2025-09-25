@@ -18,7 +18,7 @@
             <rect key="frame" x="0.0" y="0.0" width="480" height="272"/>
             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
             <subviews>
-                <gridView fixedFrame="YES" xPlacement="leading" yPlacement="bottom" rowAlignment="none" translatesAutoresizingMaskIntoConstraints="NO" id="y6O-16-vSg">
+                <gridView xPlacement="leading" yPlacement="bottom" rowAlignment="none" translatesAutoresizingMaskIntoConstraints="NO" id="y6O-16-vSg">
                     <rect key="frame" x="198" y="94" width="84" height="84"/>
                     <rows>
                         <gridRow id="uPP-Fx-zIF"/>
@@ -141,18 +141,16 @@
                         </gridCell>
                     </gridCells>
                 </gridView>
-                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="8v4-hN-FKq">
-                    <rect key="frame" x="20" y="53" width="440" height="16"/>
-                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="8v4-hN-FKq">
+                    <rect key="frame" x="20" y="49" width="440" height="24"/>
                     <textFieldCell key="cell" lineBreakMode="clipping" alignment="center" title="Player X´s Turn" drawsBackground="YES" id="Ccr-Hf-yK8">
-                        <font key="font" usesAppearanceFont="YES"/>
+                        <font key="font" metaFont="system" size="20"/>
                         <color key="textColor" name="selectedMenuItemTextColor" catalog="System" colorSpace="catalog"/>
                         <color key="backgroundColor" name="AccentColor"/>
                     </textFieldCell>
                 </textField>
-                <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="twK-zO-syU">
-                    <rect key="frame" x="192" y="20" width="98" height="24"/>
-                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="twK-zO-syU">
+                    <rect key="frame" x="20" y="21" width="440" height="24"/>
                     <buttonCell key="cell" type="push" title="Reset Game" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="UME-kR-PSc">
                         <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                         <font key="font" metaFont="system"/>
@@ -162,6 +160,16 @@
                     </connections>
                 </button>
             </subviews>
+            <constraints>
+                <constraint firstAttribute="trailing" secondItem="twK-zO-syU" secondAttribute="trailing" constant="20" id="40i-Zt-PRq"/>
+                <constraint firstItem="8v4-hN-FKq" firstAttribute="centerY" secondItem="Hz6-mo-xeY" secondAttribute="centerY" constant="75" id="FTy-pO-hV8"/>
+                <constraint firstItem="twK-zO-syU" firstAttribute="leading" secondItem="Hz6-mo-xeY" secondAttribute="leading" constant="20" id="IfL-gc-BwN"/>
+                <constraint firstItem="twK-zO-syU" firstAttribute="centerY" secondItem="Hz6-mo-xeY" secondAttribute="centerY" constant="103" id="asR-UL-rLS"/>
+                <constraint firstItem="y6O-16-vSg" firstAttribute="centerY" secondItem="Hz6-mo-xeY" secondAttribute="centerY" id="fAo-AC-nKp"/>
+                <constraint firstItem="y6O-16-vSg" firstAttribute="centerX" secondItem="Hz6-mo-xeY" secondAttribute="centerX" id="kCM-q2-C2T"/>
+                <constraint firstItem="8v4-hN-FKq" firstAttribute="leading" secondItem="Hz6-mo-xeY" secondAttribute="leading" constant="20" id="oVs-B2-uWi"/>
+                <constraint firstAttribute="trailing" secondItem="8v4-hN-FKq" secondAttribute="trailing" constant="20" id="ynz-Op-nO9"/>
+            </constraints>
             <point key="canvasLocation" x="139" y="154"/>
         </customView>
     </objects>

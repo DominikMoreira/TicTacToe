@@ -7,6 +7,9 @@
 
 import Foundation
 
+// AppKit
+import Combine
+
 class ScoreModel: ObservableObject {
 	@Published var xWins: Int = 0
 	@Published var oWins: Int = 0

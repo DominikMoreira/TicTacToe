@@ -7,6 +7,9 @@
 
 import Foundation
 
+// AppKit
+import Combine
+
 class TimerModel: ObservableObject {
 	// Configs
 	let startingSeconds: Int

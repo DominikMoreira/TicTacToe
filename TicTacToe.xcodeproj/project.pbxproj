@@ -21,6 +21,8 @@
 			membershipExceptions = (
 				Model/GameLogic.swift,
 				Model/GameModels.swift,
+				Model/ScoreModel.swift,
+				Model/TimerModel.swift,
 			);
 			target = 8A300E9A2E8193F00035DDF2 /* TicTacToe-AppKit */;
 		};

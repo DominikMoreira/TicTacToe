@@ -8,6 +8,9 @@
 import Foundation
 import UniformTypeIdentifiers
 
+// AppKit
+import Combine
+
 enum Player: String, Codable {
 	case X
 	case O

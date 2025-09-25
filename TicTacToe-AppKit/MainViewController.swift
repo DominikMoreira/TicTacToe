@@ -9,6 +9,8 @@ import Combine
 
 class MainViewController: NSViewController {
 	private var tictac = TicTacModel()
+	private var timer = TimerModel()
+	private var score = ScoreModel()
 
 	// Outlets: references to UI Elements
 	@IBOutlet weak var statusLabel: NSTextField!
@@ -19,11 +21,17 @@ class MainViewController: NSViewController {
 		print("Button with tag \(buttonIndex) tapped")
 		tictac.buttonPressed(i: buttonIndex)
 		updateUI()
-
 	}
+
 	@IBAction func resetButtonTapped(_ sender: NSButton) {
 		print("Reset button tapped")
+		tictac.resetGame()
+		updateUI()
+//		score.resetScores()
+//		timer.reset()
+//		timer.startTimer(active: .X)
 	}
+	
 	override func viewDidLoad() {
 		super.viewDidLoad()
 		// Do view setup here.
@@ -46,6 +54,6 @@ class MainViewController: NSViewController {
 			}
 		}
 		// Update statuslabel as well
-//		statusLabel.stringValue = tictac.activePlayer
+		statusLabel.stringValue = "Player \(tictac.activePlayer.rawValue)´s Turn"
 	}
 }
