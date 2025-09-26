@@ -11,32 +11,49 @@
         <window title="Window" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" releasedWhenClosed="NO" frameAutosaveName="" animationBehavior="default" id="tT0-zr-sFe">
             <windowStyleMask key="styleMask" titled="YES" closable="YES" miniaturizable="YES" resizable="YES"/>
             <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
-            <rect key="contentRect" x="-1724" y="86" width="480" height="270"/>
-            <rect key="screenRect" x="-1920" y="-152" width="1920" height="1169"/>
+            <rect key="contentRect" x="-1724" y="86" width="746" height="484"/>
+            <rect key="screenRect" x="-3008" y="-759" width="3008" height="1661"/>
             <view key="contentView" id="eLo-P7-jWv">
-                <rect key="frame" x="0.0" y="0.0" width="480" height="270"/>
+                <rect key="frame" x="0.0" y="0.0" width="746" height="484"/>
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
-                    <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="xfT-x4-YVm">
-                        <rect key="frame" x="208" y="123" width="65" height="24"/>
-                        <autoresizingMask key="autoresizingMask" flexibleMinY="YES"/>
-                        <buttonCell key="cell" type="push" title="Button" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="faP-wq-vCt">
-                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                            <font key="font" metaFont="system"/>
-                        </buttonCell>
-                    </button>
-                    <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="dUw-dH-zlo">
-                        <rect key="frame" x="20" y="193" width="440" height="24"/>
+                    <box fixedFrame="YES" title="Score" translatesAutoresizingMaskIntoConstraints="NO" id="Ymm-lR-W9c">
+                        <rect key="frame" x="107" y="70" width="532" height="344"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                        <textFieldCell key="cell" lineBreakMode="clipping" borderStyle="bezel" alignment="center" title="Label" bezelStyle="round" id="wwd-54-3i7">
-                            <font key="font" metaFont="system"/>
-                            <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
-                            <color key="backgroundColor" name="systemTealColor" catalog="System" colorSpace="catalog"/>
-                        </textFieldCell>
-                    </textField>
+                        <view key="contentView" id="Cnk-h6-v0B">
+                            <rect key="frame" x="0.0" y="0.0" width="532" height="332"/>
+                            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                            <subviews>
+                                <stackView distribution="fill" orientation="horizontal" alignment="centerY" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="WKq-al-TSm">
+                                    <rect key="frame" x="10" y="10" width="512" height="312"/>
+                                    <subviews>
+                                        <box boxType="custom" translatesAutoresizingMaskIntoConstraints="NO" id="KQr-ii-pMj">
+                                            <rect key="frame" x="0.0" y="131" width="512" height="50"/>
+                                            <view key="contentView" id="ErN-k4-EeN">
+                                                <rect key="frame" x="1" y="1" width="510" height="48"/>
+                                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                            </view>
+                                        </box>
+                                    </subviews>
+                                    <visibilityPriorities>
+                                        <integer value="1000"/>
+                                    </visibilityPriorities>
+                                    <customSpacing>
+                                        <real value="3.4028234663852886e+38"/>
+                                    </customSpacing>
+                                </stackView>
+                            </subviews>
+                            <constraints>
+                                <constraint firstAttribute="bottom" secondItem="WKq-al-TSm" secondAttribute="bottom" constant="10" id="N21-ln-jtf"/>
+                                <constraint firstAttribute="trailing" secondItem="WKq-al-TSm" secondAttribute="trailing" constant="10" id="S9e-k0-het"/>
+                                <constraint firstItem="WKq-al-TSm" firstAttribute="top" secondItem="Cnk-h6-v0B" secondAttribute="top" constant="10" id="hp6-xb-dxT"/>
+                                <constraint firstItem="WKq-al-TSm" firstAttribute="leading" secondItem="Cnk-h6-v0B" secondAttribute="leading" constant="10" id="zGx-AA-axB"/>
+                            </constraints>
+                        </view>
+                    </box>
                 </subviews>
             </view>
-            <point key="canvasLocation" x="-142" y="18"/>
+            <point key="canvasLocation" x="-351" y="-114"/>
         </window>
     </objects>
 </document>

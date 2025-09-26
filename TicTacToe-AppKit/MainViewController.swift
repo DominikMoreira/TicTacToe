@@ -23,6 +23,11 @@ class MainViewController: NSViewController {
 	@IBOutlet weak var statusLabel: NSTextField!
 	@IBOutlet weak var xTimerLabel: NSTextField!
 	@IBOutlet weak var oTimerLabel: NSTextField!
+	@IBOutlet weak var xScoreBox: NSBox!
+	@IBOutlet weak var oScoreBox: NSBox!
+	@IBOutlet weak var xScoreLabel: NSTextField!
+	@IBOutlet weak var oScoreLabel: NSTextField!
+	@IBOutlet weak var scoreBox: NSBox!
 
 	// Actions: methods that run user interactions
 	@IBAction func boardButtonTapped(_ sender: NSButton) {
@@ -67,6 +72,13 @@ class MainViewController: NSViewController {
 		// Do view setup here.
 		setupSubscribers()
 		updateUI()
+
+		// Score box preparation
+		scoreBox.cornerRadius = 10.0
+		xScoreBox.fillColor = NSColor(calibratedRed: 0.8, green: 0.9, blue: 1.0, alpha: 1.0)
+		xScoreBox.cornerRadius = 10.0
+		oScoreBox.fillColor = NSColor(calibratedRed: 1.0, green: 0.85, blue: 0.85, alpha: 1.0)
+		oScoreBox.cornerRadius = 10.0
 	}
 
 	// Update UI
