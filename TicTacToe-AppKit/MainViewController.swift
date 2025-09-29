@@ -66,9 +66,8 @@ class MainViewController: NSViewController {
 	}
 
 	@IBAction func resetButtonTapped(_ sender: NSButton) {
-		print("Reset button tapped")
 		tictacModel.resetGame()
-//		score.resetScores()
+		scoreModel.resetScores()
 		timerModel.reset()
 
 
@@ -184,7 +183,6 @@ class MainViewController: NSViewController {
 		// handle response of buttons
 		if response == .alertFirstButtonReturn {
 			// NEW GAME
-			print("BUTTON NEW GAME KLICKED")
 			tictacModel.resetGame()
 			timerModel.reset()
 			timerModel.startTimer(active: .X)
