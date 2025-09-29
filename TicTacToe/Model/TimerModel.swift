@@ -24,7 +24,7 @@ class TimerModel: ObservableObject {
 
 	private var timer: Timer?
 	
-	init(startingSeconds: Int = 60) {
+	init(startingSeconds: Int = 10) {
 		self.startingSeconds = startingSeconds
 		self.xRemaining = startingSeconds
 		self.oRemaining = startingSeconds

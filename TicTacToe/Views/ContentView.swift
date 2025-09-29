@@ -111,30 +111,32 @@ struct ContentView: View {
 				timer.switchPlayer()
 			}
 		}
-
-		// Alert: Spieler hat gewonnen
-		.alert("Player \(ticTac.activePlayer) won!", isPresented: $ticTac.hasWon) {
-			Button("New Game") {
-				ticTac.resetGame()
-				timer.reset()
-				timer.startTimer(active: .X)
-			}
-			Button("Replay") {
-				let events = ticTac.buildReplayEvents(from: ticTac.moveHistory)
-				Task { await ticTac.replaySimple(events: events) }
-			}
-		}
-		// Alert: Draw
-		.alert("Draw", isPresented: $ticTac.isDrawFlag) {
-			Button("New Game") {
-				ticTac.resetGame()
-				timer.reset()
-				timer.startTimer(active: .X)
-			}
-			Button("Replay") {
-				score.addScore(for: ticTac.activePlayer)
-				let events = ticTac.buildReplayEvents(from: ticTac.moveHistory)
-				Task { await ticTac.replaySimple(events: events) }
+		.alert(item: $ticTac.activeAlert) { alertType in
+			switch alertType {
+			case .playerWon:
+				return Alert(
+					title: Text(alertType.title),
+					primaryButton: .default(Text("New Game")) {
+						ticTac.resetGame()
+						timer.reset()
+						timer.startTimer(active: .X)
+					},
+					secondaryButton: .default(Text("Replay")) {
+						let events = ticTac.buildReplayEvents(from: ticTac.moveHistory)
+						Task { await ticTac.replaySimple(events: events) }
+					}
+				)
+			case .draw:
+				return Alert(
+					title: Text(alertType.title),
+					primaryButton: .default(Text("New Game")) { /* ... */ },
+					secondaryButton: .default(Text("Replay")) { /* ... */ }
+				)
+			case .timeout: // TODO: don´t work yet
+				return Alert(
+					title: Text(alertType.title),
+					dismissButton: .default(Text("New Game")) { /* ... */ }
+				)
 			}
 		}
 
