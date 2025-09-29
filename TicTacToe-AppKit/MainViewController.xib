@@ -13,9 +13,7 @@
                 <outlet property="oScoreLabel" destination="knD-Cv-UPp" id="UnC-zc-hZM"/>
                 <outlet property="oTimerLabel" destination="BbJ-A2-E58" id="gQM-lF-oCh"/>
                 <outlet property="scoreBox" destination="JqE-nZ-YfR" id="vfj-GA-2CX"/>
-                <outlet property="scoreContainerBox" destination="JqE-nZ-YfR" id="5a3-cW-JKo"/>
                 <outlet property="statusLabel" destination="8v4-hN-FKq" id="L6A-BV-iEV"/>
-                <outlet property="timerLabel" destination="2cA-pW-pol" id="a3J-ke-VWd"/>
                 <outlet property="view" destination="Hz6-mo-xeY" id="0bl-1N-x8E"/>
                 <outlet property="xScoreBox" destination="LXi-co-ERL" id="1yA-JH-A7g"/>
                 <outlet property="xScoreLabel" destination="gvx-ij-vpV" id="jJS-ZC-nAn"/>
