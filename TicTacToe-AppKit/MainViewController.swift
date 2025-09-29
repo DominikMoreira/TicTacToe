@@ -86,6 +86,7 @@ class MainViewController: NSViewController {
 		super.viewDidLoad()
 		// Do view setup here.
 		setupSubscribers()
+		setupBoardSubscriber()
 		setupAlertSubscriber()
 		updateUI()
 
@@ -100,16 +101,27 @@ class MainViewController: NSViewController {
 	// Update UI
 	func updateUI() {
 		for i in 0..<tictacModel.board.count {
-			let button = self.view.viewWithTag(i) as! NSButton
+			guard let button = self.view.viewWithTag(i) as? NSButton else { continue }
 
-			if let player = tictacModel.board[i] {
-				// There is a piece on the board at this position
+			// temp move
+			if let player = tictacModel.tempBoard[i] {
 				let title = (player == .X) ? "X" : "O"
 				button.title = title
+				button.bezelColor = .systemYellow
 				button.isEnabled = false
-			} else {
-				// This spot is empty
+			}
+
+			// final move of the board
+			else if let player = tictacModel.board[i] {
+				let title = (player == .X) ? "X" : "O"
+				button.title = title
+				button.bezelColor = .controlColor
+				button.isEnabled = false
+			}
+
+			else {
 				button.title = ""
+				button.bezelColor = .controlColor
 				button.isEnabled = true
 			}
 		}
@@ -191,11 +203,20 @@ class MainViewController: NSViewController {
 		if response == .alertSecondButtonReturn {
 			// REPLAY
 			print("BUTTON REPLAY KLICKED")
-			updateUI()
 			let events = tictacModel.buildReplayEvents(from: tictacModel.moveHistory)
 			Task { await tictacModel.replaySimple(events: events)}
 
 		}
 		tictacModel.activeAlert = nil
+	}
+
+	private func setupBoardSubscriber() {
+		// combine publisher board + tempboard ---> if one changes, the sink block is executed
+		Publishers.CombineLatest(tictacModel.$board, tictacModel.$tempBoard)
+			.receive(on: RunLoop.main)
+			.sink { [weak self] (board, tempBoard) in
+				self?.updateUI()
+			}
+			.store(in: &cancellables)
 	}
 }
