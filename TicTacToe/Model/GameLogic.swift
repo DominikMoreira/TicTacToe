@@ -15,6 +15,7 @@ import Combine
 class TicTacModel: ObservableObject {
 	// Models
 	private let scoreModel: ScoreModel
+	var timerModel: TimerModel
 
 	@Published var board:[Player?] = Array(repeating: nil, count: 9) // nil is either X or O, whenever a user presses a button
 	@Published var activePlayer:Player = .X // Durch @Published wird bei einer Wertänderung ein Ereignis ausgesendet, auf das SwiftUI reagieren kann und die View neu zeichnet.
@@ -25,6 +26,7 @@ class TicTacModel: ObservableObject {
 	@Published var tempBoard: [Player?] = Array(repeating: nil, count: 9)
 	@Published var hasPendingMoves: Bool = false
 	@Published var moveHistory: [(index: Int, player: Player)] = []
+	@Published var activeAlert: GameAlert? = nil // new alert refactor
 
 	var didCelebrate = false
 	var onFirstMove: (() -> Void)?
@@ -32,6 +34,7 @@ class TicTacModel: ObservableObject {
 
 	init(scoreModel: ScoreModel) {
 		self.scoreModel = scoreModel
+		self.timerModel = TimerModel()
 	}
 	
 	// Button pressed
@@ -52,12 +55,14 @@ class TicTacModel: ObservableObject {
 
 		if checkWinner() {
 			winner = activePlayer
+			activeAlert = .playerWon(player: activePlayer)
 			hasWon = true
 			print("Winner is: \(activePlayer)")
 			didCelebrate = false
 		} else if board.allSatisfy({ $0 != nil }) {
 			// Kein Gewinner und Brett voll -> Unentschieden
 			isDrawFlag = true
+			activeAlert = .draw
 			print("DRAW")
 		} else {
 			if activePlayer == .X {

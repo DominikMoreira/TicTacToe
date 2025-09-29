@@ -16,7 +16,7 @@ class MainViewController: NSViewController {
 		// create BusinessLogic Models
 		self.scoreModel = ScoreModel()
 		self.tictacModel = TicTacModel(scoreModel: self.scoreModel)
-		self.timerModel = TimerModel(startingSeconds: 30)
+		self.timerModel = TimerModel(startingSeconds: 10)
 
 		// call init of app delegate?
 		super.init(nibName: nil, bundle: nil)
@@ -87,6 +87,7 @@ class MainViewController: NSViewController {
 		super.viewDidLoad()
 		// Do view setup here.
 		setupSubscribers()
+		setupAlertSubscriber()
 		updateUI()
 
 		// Score box preparation
@@ -117,8 +118,8 @@ class MainViewController: NSViewController {
 		statusLabel.stringValue = "Player \(tictacModel.activePlayer.rawValue)´s Turn"
 
 		// update Timerlabels
-		xTimerLabel?.stringValue = "Time X: \(timerModel.xRemaining)"
-		oTimerLabel?.stringValue = "Time O: \(timerModel.oRemaining)"
+		xTimerLabel?.stringValue = "\(timerModel.xRemaining)"
+		oTimerLabel?.stringValue = "\(timerModel.oRemaining)"
 
 		// update scores
 		xScoreLabel.stringValue = "\(scoreModel.xWins)"
@@ -149,5 +150,54 @@ class MainViewController: NSViewController {
 				}
 			}
 			.store(in: &cancellables)
+	}
+
+	private func setupAlertSubscriber() {
+		tictacModel.$activeAlert
+			.receive(on: RunLoop.main)
+			.sink { [weak self] gameAlert in
+				// if gameAlert is not nil -> show alert
+				if let alertType = gameAlert {
+					self?.showAlert(for: alertType)
+				}
+			}
+			.store(in: &cancellables)
+	}
+
+	private func showAlert(for alertType: GameAlert) {
+		let alert = NSAlert()
+		alert.messageText = alertType.title
+
+		switch alertType {
+		case .playerWon:
+			alert.addButton(withTitle: "NEW GAME")
+			alert.addButton(withTitle: "REPLAY")
+		case .draw:
+			alert.addButton(withTitle: "NEW GAME")
+			alert.addButton(withTitle: "REPLAY")
+		case .timeout:
+			alert.addButton(withTitle: "NEW GAME")
+		}
+
+		let response = alert.runModal()
+
+		// handle response of buttons
+		if response == .alertFirstButtonReturn {
+			// NEW GAME
+			print("BUTTON NEW GAME KLICKED")
+			tictacModel.resetGame()
+			timerModel.reset()
+			timerModel.startTimer(active: .X)
+			updateUI()
+		}
+		if response == .alertSecondButtonReturn {
+			// REPLAY
+			print("BUTTON REPLAY KLICKED")
+			updateUI()
+			let events = tictacModel.buildReplayEvents(from: tictacModel.moveHistory)
+			Task { await tictacModel.replaySimple(events: events)}
+
+		}
+		tictacModel.activeAlert = nil
 	}
 }
