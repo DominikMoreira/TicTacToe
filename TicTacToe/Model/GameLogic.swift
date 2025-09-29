@@ -13,7 +13,9 @@ import Combine
 
 @MainActor
 class TicTacModel: ObservableObject {
-	
+	// Models
+	private let scoreModel: ScoreModel
+
 	@Published var board:[Player?] = Array(repeating: nil, count: 9) // nil is either X or O, whenever a user presses a button
 	@Published var activePlayer:Player = .X // Durch @Published wird bei einer Wertänderung ein Ereignis ausgesendet, auf das SwiftUI reagieren kann und die View neu zeichnet.
 	@Published var winner:Player? = nil
@@ -27,6 +29,10 @@ class TicTacModel: ObservableObject {
 	var didCelebrate = false
 	var onFirstMove: (() -> Void)?
 	private var hasStarted: Bool = false
+
+	init(scoreModel: ScoreModel) {
+		self.scoreModel = scoreModel
+	}
 	
 	// Button pressed
 	func buttonPressed(i: Int) {
@@ -103,6 +109,7 @@ class TicTacModel: ObservableObject {
 		if won && !didCelebrate {
 			didCelebrate = true
 			confettiCount += 1
+			scoreModel.addScore(for: self.activePlayer)
 		}
 		return won
 	}

@@ -8,9 +8,25 @@ import Cocoa
 import Combine
 
 class MainViewController: NSViewController {
-	private var tictac = TicTacModel()
-	let timerModel = TimerModel(startingSeconds: 30)
-	private var score = ScoreModel()
+	private let scoreModel: ScoreModel
+	private let tictacModel: TicTacModel
+	private let timerModel: TimerModel
+
+	init() {
+		// create BusinessLogic Models
+		self.scoreModel = ScoreModel()
+		self.tictacModel = TicTacModel(scoreModel: self.scoreModel)
+		self.timerModel = TimerModel(startingSeconds: 30)
+
+		// call init of app delegate?
+		super.init(nibName: nil, bundle: nil)
+	}
+
+	@available(*, unavailable)
+	required init?(coder: NSCoder) {
+		fatalError("...")
+	}
+
 	private var cancellables = Set<AnyCancellable>()
 	private let timeFormatter: DateComponentsFormatter = {
 		let formatter = DateComponentsFormatter()
@@ -36,11 +52,11 @@ class MainViewController: NSViewController {
 		// Start timer on first moves
 		if !timerModel.isRunning {
 			print("Start timer")
-			timerModel.startTimer(active: tictac.activePlayer)
+			timerModel.startTimer(active: tictacModel.activePlayer)
 		}
 
 		// Button clicked
-		tictac.buttonPressed(i: buttonIndex)
+		tictacModel.buttonPressed(i: buttonIndex)
 
 		// switch timer to next player
 		timerModel.switchPlayer()
@@ -51,7 +67,7 @@ class MainViewController: NSViewController {
 
 	@IBAction func resetButtonTapped(_ sender: NSButton) {
 		print("Reset button tapped")
-		tictac.resetGame()
+		tictacModel.resetGame()
 //		score.resetScores()
 		timerModel.reset()
 
@@ -83,10 +99,10 @@ class MainViewController: NSViewController {
 
 	// Update UI
 	func updateUI() {
-		for i in 0..<tictac.board.count {
+		for i in 0..<tictacModel.board.count {
 			let button = self.view.viewWithTag(i) as! NSButton
 
-			if let player = tictac.board[i] {
+			if let player = tictacModel.board[i] {
 				// There is a piece on the board at this position
 				let title = (player == .X) ? "X" : "O"
 				button.title = title
@@ -98,11 +114,15 @@ class MainViewController: NSViewController {
 			}
 		}
 		// Update statuslabel as well
-		statusLabel.stringValue = "Player \(tictac.activePlayer.rawValue)´s Turn"
+		statusLabel.stringValue = "Player \(tictacModel.activePlayer.rawValue)´s Turn"
 
 		// update Timerlabels
 		xTimerLabel?.stringValue = "Time X: \(timerModel.xRemaining)"
 		oTimerLabel?.stringValue = "Time O: \(timerModel.oRemaining)"
+
+		// update scores
+		xScoreLabel.stringValue = "\(scoreModel.xWins)"
+		oScoreLabel.stringValue = "\(scoreModel.oWins)"
 	}
 
 	private func setupSubscribers() {

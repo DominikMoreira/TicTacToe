@@ -19,12 +19,24 @@ struct ContentView: View {
 	@State private var selectedGameMode: InputMode? = nil
 	@State private var isShowingModeSelector: Bool = true
 
-	@ObservedObject var TicTac = TicTacModel()
-	@ObservedObject var Score = ScoreModel()
-	@ObservedObject var Timer = TimerModel()
+	// State objects
+	@StateObject private var score: ScoreModel
+	@StateObject private var ticTac: TicTacModel
+	@StateObject private var timer: TimerModel
+
 	init() {
-		TicTac.onFirstMove = { [weak Timer] in
-			Timer?.startTimer(active: .X) // explizit bei X starten
+		let scoreModel = ScoreModel()
+		let tictacModel = TicTacModel(scoreModel: scoreModel)
+		let timerModel = TimerModel()
+
+		// connect to state objects
+		_score = StateObject(wrappedValue: scoreModel)
+		_ticTac = StateObject(wrappedValue: tictacModel)
+		_timer = StateObject(wrappedValue: timerModel)
+
+		// start timer via tictac
+		tictacModel.onFirstMove = { [weak timerModel] in
+			timerModel?.startTimer(active: .X)
 		}
 	}
 	
@@ -33,19 +45,19 @@ struct ContentView: View {
 			if let gameMode = selectedGameMode {
 				VStack(spacing: 16) {
 					// Header-View
-					HeaderView(xWins: Score.xWins,
-							   oWins: Score.oWins,
-							   activePlayer: TicTac.activePlayer,
+					HeaderView(xWins: score.xWins,
+							   oWins: score.oWins,
+							   activePlayer: ticTac.activePlayer,
 							   inputMode: gameMode)
 
 					// Timer
-					TimerView(clock: Timer)
+					TimerView(clock: timer)
 
 					// Board-View
 					BoardView(
-						TicTac: TicTac,
+						TicTac: ticTac,
 						inputMode: gameMode,
-						onTap: { i in TicTac.buttonPressed(i: i) }
+						onTap: { i in ticTac.buttonPressed(i: i) }
 					)
 					.padding()
 
@@ -53,9 +65,9 @@ struct ContentView: View {
 						VStack(spacing: 12) {
 							// Submit Button
 							Button("Submit Move") {
-								TicTac.commitTempMoves()
+								ticTac.commitTempMoves()
 							}
-							.disabled(!TicTac.hasPendingMoves)
+							.disabled(!ticTac.hasPendingMoves)
 							.buttonStyle(.borderedProminent)
 							.tint(.teal)
 							.keyboardShortcut(.defaultAction)
@@ -63,22 +75,22 @@ struct ContentView: View {
 					}
 
 					// Status-View (activePlayer - toggle)
-					StatusView(activePlayer: TicTac.activePlayer)
+					StatusView(activePlayer: ticTac.activePlayer)
 
 					// Restart View
 					ControlsView(
 						onRestart: {
-							TicTac.resetGame()
-							Score.resetScores()
-							Timer.reset()
-							Timer.startTimer(active: .X)
+							ticTac.resetGame()
+							score.resetScores()
+							timer.reset()
+							timer.startTimer(active: .X)
 
 							selectedGameMode = nil
 							isShowingModeSelector = true
 						}
 					)
 				}
-				.confettiCannon(trigger: $TicTac.confettiCount)
+				.confettiCannon(trigger: $ticTac.confettiCount)
 				.padding(8)
 				.frame(minWidth: 480, idealWidth: 520, minHeight: 560)
 				.background(Color.white)
@@ -89,51 +101,49 @@ struct ContentView: View {
 		}
 		// Start clock with player x
 		.onAppear {
-			guard !Timer.isRunning else { return }
-			Timer.startTimer(active: .X)
+			guard !timer.isRunning else { return }
+			timer.startTimer(active: .X)
 		}
 
 		// Toggle clock
-		.onChange(of: TicTac.activePlayer) {
-			if Timer.isRunning {
-				Timer.switchPlayer()
+		.onChange(of: ticTac.activePlayer) {
+			if timer.isRunning {
+				timer.switchPlayer()
 			}
 		}
 
 		// Alert: Spieler hat gewonnen
-		.alert("Player \(TicTac.activePlayer) won!", isPresented: $TicTac.hasWon) {
+		.alert("Player \(ticTac.activePlayer) won!", isPresented: $ticTac.hasWon) {
 			Button("New Game") {
-				Score.addScore(for: TicTac.activePlayer)
-				TicTac.resetGame()
-				Timer.reset()
-				Timer.startTimer(active: .X)
+				ticTac.resetGame()
+				timer.reset()
+				timer.startTimer(active: .X)
 			}
 			Button("Replay") {
-				Score.addScore(for: TicTac.activePlayer)
-				let events = TicTac.buildReplayEvents(from: TicTac.moveHistory)
-				Task { await TicTac.replaySimple(events: events) }
+				let events = ticTac.buildReplayEvents(from: ticTac.moveHistory)
+				Task { await ticTac.replaySimple(events: events) }
 			}
 		}
 		// Alert: Draw
-		.alert("Draw", isPresented: $TicTac.isDrawFlag) {
+		.alert("Draw", isPresented: $ticTac.isDrawFlag) {
 			Button("New Game") {
-				TicTac.resetGame()
-				Timer.reset()
-				Timer.startTimer(active: .X)
+				ticTac.resetGame()
+				timer.reset()
+				timer.startTimer(active: .X)
 			}
 			Button("Replay") {
-				Score.addScore(for: TicTac.activePlayer)
-				let events = TicTac.buildReplayEvents(from: TicTac.moveHistory)
-				Task { await TicTac.replaySimple(events: events) }
+				score.addScore(for: ticTac.activePlayer)
+				let events = ticTac.buildReplayEvents(from: ticTac.moveHistory)
+				Task { await ticTac.replaySimple(events: events) }
 			}
 		}
 
 		// alert: Timeout
-		.alert("TIMEOUT", isPresented: $Timer.isTimeout) {
+		.alert("TIMEOUT", isPresented: $timer.isTimeout) {
 			Button("New Game") {
-				TicTac.resetGame()
-				Timer.reset()
-				Timer.startTimer(active: .X)
+				ticTac.resetGame()
+				timer.reset()
+				timer.startTimer(active: .X)
 			}
 		}
     }
