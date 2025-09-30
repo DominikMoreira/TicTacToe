@@ -11,26 +11,28 @@ import Cocoa
 class AppDelegate: NSObject, NSApplicationDelegate {
 
 	@IBOutlet var window: NSWindow!
+
 	private var mainViewController: MainViewController!
+	private var modeSelectionViewController: ModeSelectionViewController!
 
 	func applicationDidFinishLaunching(_ aNotification: Notification) {
-		guard let contentView = window.contentView else {
-			return
-		}
+		showModeSelection()
+	}
+
+	private func showModeSelection() {
+		modeSelectionViewController = ModeSelectionViewController()
+		modeSelectionViewController.delegate = self
+		window.contentViewController = modeSelectionViewController
+		window.title = "Choose Mode"
+	}
+
+	private func showMainGame(selectedMode: String) {
+		print("Starting game with mode: \(selectedMode)")
+
 		mainViewController = MainViewController()
-		mainViewController.view.frame = contentView.bounds
-		mainViewController.view.translatesAutoresizingMaskIntoConstraints = false
 
-		contentView.addSubview(mainViewController.view)
-		mainViewController.view.centerXAnchor.constraint(equalTo: contentView.centerXAnchor).isActive = true
-		mainViewController.view.centerYAnchor.constraint(equalTo: contentView.centerYAnchor).isActive = true
-		mainViewController.view.leadingAnchor.constraint(equalTo: contentView.leadingAnchor).isActive = true
-		mainViewController.view.trailingAnchor.constraint(equalTo: contentView.trailingAnchor).isActive = true
-		mainViewController.view.topAnchor.constraint(equalTo: contentView.topAnchor).isActive = true
-		mainViewController.view.bottomAnchor.constraint(equalTo: contentView.bottomAnchor).isActive = true
-
-		Bundle.main.loadNibNamed("Empty", owner: self, topLevelObjects: nil)
-
+		window.contentViewController = mainViewController
+		window.title = "TicTacToe"
 	}
 
 	func applicationWillTerminate(_ aNotification: Notification) {
@@ -40,7 +42,11 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 	func applicationSupportsSecureRestorableState(_ app: NSApplication) -> Bool {
 		return true
 	}
+}
 
-
+extension AppDelegate: ModeSelectionDelegate {
+	func didSelectMode(mode: String) {
+		showMainGame(selectedMode: mode)
+	}
 }
 
