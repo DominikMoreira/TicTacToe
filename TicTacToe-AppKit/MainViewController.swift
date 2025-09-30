@@ -44,6 +44,17 @@ class MainViewController: NSViewController {
 	@IBOutlet weak var xScoreLabel: NSTextField!
 	@IBOutlet weak var oScoreLabel: NSTextField!
 	@IBOutlet weak var scoreBox: NSBox!
+	@IBOutlet weak var boardGridView: NSGridView!
+
+	@IBOutlet weak var button0: NSButton!
+	@IBOutlet weak var button1: NSButton!
+	@IBOutlet weak var button2: NSButton!
+	@IBOutlet weak var button3: NSButton!
+	@IBOutlet weak var button4: NSButton!
+	@IBOutlet weak var button5: NSButton!
+	@IBOutlet weak var button6: NSButton!
+	@IBOutlet weak var button7: NSButton!
+	@IBOutlet weak var button8: NSButton!
 
 	// Actions: methods that run user interactions
 	@IBAction func boardButtonTapped(_ sender: NSButton) {
@@ -88,6 +99,19 @@ class MainViewController: NSViewController {
 		setupSubscribers()
 		setupBoardSubscriber()
 		setupAlertSubscriber()
+
+		// Grid layout
+		boardGridView.layer?.backgroundColor = NSColor.black.cgColor
+		button0.layer?.backgroundColor = NSColor.white.cgColor
+		button1.layer?.backgroundColor = NSColor.white.cgColor
+		button2.layer?.backgroundColor = NSColor.white.cgColor
+		button3.layer?.backgroundColor = NSColor.white.cgColor
+		button4.layer?.backgroundColor = NSColor.white.cgColor
+		button5.layer?.backgroundColor = NSColor.white.cgColor
+		button6.layer?.backgroundColor = NSColor.white.cgColor
+		button7.layer?.backgroundColor = NSColor.white.cgColor
+		button8.layer?.backgroundColor = NSColor.white.cgColor
+
 		updateUI()
 
 		// Score box preparation
