@@ -195,24 +195,6 @@
                         </gridCell>
                     </gridCells>
                 </gridView>
-                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="8v4-hN-FKq">
-                    <rect key="frame" x="20" y="385" width="634" height="24"/>
-                    <textFieldCell key="cell" lineBreakMode="clipping" alignment="center" title="Player X´s Turn" drawsBackground="YES" id="Ccr-Hf-yK8">
-                        <font key="font" metaFont="system" size="20"/>
-                        <color key="textColor" name="selectedMenuItemTextColor" catalog="System" colorSpace="catalog"/>
-                        <color key="backgroundColor" name="AccentColor"/>
-                    </textFieldCell>
-                </textField>
-                <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="twK-zO-syU">
-                    <rect key="frame" x="20" y="357" width="634" height="24"/>
-                    <buttonCell key="cell" type="push" title="Reset Game" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="UME-kR-PSc">
-                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                        <font key="font" metaFont="system"/>
-                    </buttonCell>
-                    <connections>
-                        <action selector="resetButtonTapped:" target="-2" id="GbC-eH-vMq"/>
-                    </connections>
-                </button>
                 <stackView distribution="fill" orientation="horizontal" alignment="centerY" spacing="163" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="l4Q-jj-533">
                     <rect key="frame" x="117" y="579" width="441" height="34"/>
                     <subviews>
@@ -375,17 +357,35 @@
                         <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                     </textFieldCell>
                 </textField>
+                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="8v4-hN-FKq">
+                    <rect key="frame" x="20" y="354" width="634" height="24"/>
+                    <textFieldCell key="cell" lineBreakMode="clipping" alignment="center" title="Player X´s Turn" drawsBackground="YES" id="Ccr-Hf-yK8">
+                        <font key="font" metaFont="system" size="20"/>
+                        <color key="textColor" name="selectedMenuItemTextColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="AccentColor"/>
+                    </textFieldCell>
+                </textField>
+                <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="twK-zO-syU">
+                    <rect key="frame" x="20" y="326" width="634" height="24"/>
+                    <buttonCell key="cell" type="push" title="Reset Game" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="UME-kR-PSc">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="resetButtonTapped:" target="-2" id="GbC-eH-vMq"/>
+                    </connections>
+                </button>
             </subviews>
             <constraints>
                 <constraint firstAttribute="trailing" secondItem="twK-zO-syU" secondAttribute="trailing" constant="20" id="40i-Zt-PRq"/>
                 <constraint firstItem="JqE-nZ-YfR" firstAttribute="centerX" secondItem="Hz6-mo-xeY" secondAttribute="centerX" id="6Fi-aE-mRH"/>
                 <constraint firstItem="Llj-1q-nIC" firstAttribute="centerX" secondItem="Hz6-mo-xeY" secondAttribute="centerX" id="6eA-eo-MCJ"/>
                 <constraint firstItem="y6O-16-vSg" firstAttribute="top" secondItem="l4Q-jj-533" secondAttribute="bottom" constant="32" id="AFk-yh-i2S"/>
-                <constraint firstItem="8v4-hN-FKq" firstAttribute="centerY" secondItem="Hz6-mo-xeY" secondAttribute="centerY" constant="75" id="FTy-pO-hV8"/>
+                <constraint firstItem="8v4-hN-FKq" firstAttribute="centerY" secondItem="Hz6-mo-xeY" secondAttribute="centerY" constant="105.5" id="FTy-pO-hV8"/>
                 <constraint firstItem="twK-zO-syU" firstAttribute="leading" secondItem="Hz6-mo-xeY" secondAttribute="leading" constant="20" id="IfL-gc-BwN"/>
                 <constraint firstItem="Llj-1q-nIC" firstAttribute="centerY" secondItem="Hz6-mo-xeY" secondAttribute="centerY" constant="-364.5" id="Jqp-iP-3Kq"/>
                 <constraint firstItem="GJg-fS-7w4" firstAttribute="centerY" secondItem="Hz6-mo-xeY" secondAttribute="centerY" constant="-407.5" id="Jt2-Tk-fir"/>
-                <constraint firstItem="twK-zO-syU" firstAttribute="centerY" secondItem="Hz6-mo-xeY" secondAttribute="centerY" constant="103" id="asR-UL-rLS"/>
+                <constraint firstItem="twK-zO-syU" firstAttribute="centerY" secondItem="Hz6-mo-xeY" secondAttribute="centerY" constant="133.5" id="asR-UL-rLS"/>
                 <constraint firstItem="JqE-nZ-YfR" firstAttribute="centerY" secondItem="Hz6-mo-xeY" secondAttribute="centerY" constant="-303.5" id="dRE-Up-hIn"/>
                 <constraint firstItem="GJg-fS-7w4" firstAttribute="centerX" secondItem="Hz6-mo-xeY" secondAttribute="centerX" id="dek-mx-Z6t"/>
                 <constraint firstItem="l4Q-jj-533" firstAttribute="centerX" secondItem="Hz6-mo-xeY" secondAttribute="centerX" id="eTb-Ci-vDc"/>
