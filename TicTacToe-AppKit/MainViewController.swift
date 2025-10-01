@@ -152,10 +152,6 @@ class MainViewController: NSViewController {
 		// Update statuslabel as well
 		statusLabel.stringValue = "Player \(tictacModel.activePlayer.rawValue)´s Turn"
 
-		// update Timerlabels
-		xTimerLabel?.stringValue = "\(timerModel.xRemaining)"
-		oTimerLabel?.stringValue = "\(timerModel.oRemaining)"
-
 		// update scores
 		xScoreLabel.stringValue = "\(scoreModel.xWins)"
 		oScoreLabel.stringValue = "\(scoreModel.oWins)"
