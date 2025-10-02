@@ -7,6 +7,8 @@
 
 import Cocoa
 
+private let dragDataType = NSPasteboard.PasteboardType("com.dominikwunderlich.tictactoe.draganddrop")
+
 class DragAndDropViewController: NSViewController, NSCollectionViewDelegate, NSCollectionViewDataSource {
 	@IBOutlet weak var collectionView: NSCollectionView!
 
@@ -28,10 +30,11 @@ class DragAndDropViewController: NSViewController, NSCollectionViewDelegate, NSC
 		let nib = NSNib(nibNamed: "DragAndDropCellItem", bundle: nil)
 		collectionView.register(nib, forItemWithIdentifier: NSUserInterfaceItemIdentifier("DragAndDropCellItem"))
 
+		// allow dragging for collectionView
+		collectionView.setDraggingSourceOperationMask(.move, forLocal: true)
 	}
-}
 
-extension DragAndDropViewController {
+	// Data source
 	func numberOfSections(in collectionView: NSCollectionView) -> Int {
 		return 1
 	}
@@ -48,4 +51,18 @@ extension DragAndDropViewController {
 			// item.gamePiece = yourGameModel.piece(at: indexPath.item)
 			return item
 		}
+
+	// Dragging
+	func collectionView(_ collectionView: NSCollectionView, pasteboardWriterForItemAt indexPath: IndexPath) -> NSPasteboardWriting? {
+		print("Start dragging for cell at Index \(indexPath.item)")
+
+		// create package
+		let pasteBoardItem = NSPasteboardItem()
+
+		// Put index into package
+		pasteBoardItem.setString("\(indexPath.item)", forType: dragDataType)
+
+		// return package
+		return pasteBoardItem
+	}
 }
