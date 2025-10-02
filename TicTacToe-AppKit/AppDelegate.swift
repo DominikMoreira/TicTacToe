@@ -14,6 +14,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
 	private var mainViewController: MainViewController!
 	private var modeSelectionViewController: ModeSelectionViewController!
+	private var dragAndDropViewController: DragAndDropViewController!
 
 	func applicationDidFinishLaunching(_ aNotification: Notification) {
 		showModeSelection()
@@ -28,11 +29,16 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
 	private func showMainGame(selectedMode: String) {
 		print("Starting game with mode: \(selectedMode)")
+		if selectedMode == "tap" {
+			mainViewController = MainViewController()
 
-		mainViewController = MainViewController()
-
-		window.contentViewController = mainViewController
-		window.title = "TicTacToe"
+			window.contentViewController = mainViewController
+			window.title = "Tic Tac Toe - Tap"
+		} else {
+			dragAndDropViewController = DragAndDropViewController()
+			window.contentViewController = dragAndDropViewController
+			window.title = "Tic Tac Toe - Drag and Drop"
+		}
 	}
 
 	func applicationWillTerminate(_ aNotification: Notification) {
