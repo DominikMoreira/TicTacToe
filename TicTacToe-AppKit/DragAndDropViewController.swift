@@ -6,13 +6,20 @@
 //
 
 import Cocoa
+import Combine
 
-private let dragDataType = NSPasteboard.PasteboardType("com.dominikwunderlich.tictactoe.draganddrop")
+private let gamePieceDragDataType = NSPasteboard.PasteboardType("com.dominikwunderlich.tictactoe.gamepiece")
 
 class DragAndDropViewController: NSViewController, NSCollectionViewDelegate, NSCollectionViewDataSource {
 	@IBOutlet weak var collectionView: NSCollectionView!
 	@IBOutlet var boardBackground: NSView!
-	
+	@IBOutlet weak var gamePieceBoxPlayerX: DraggableView!
+	@IBOutlet weak var gamePieceBoxPlayerO: DraggableView!
+
+	// Logic from TicTacModel
+	private let gameModel = TicTacModel(scoreModel: ScoreModel())
+	private var cancellables = Set<AnyCancellable>()
+
 	override func viewDidLoad() {
 		super.viewDidLoad()
 		// Do view setup here.
@@ -37,39 +44,73 @@ class DragAndDropViewController: NSViewController, NSCollectionViewDelegate, NSC
 		let nib = NSNib(nibNamed: "DragAndDropCellItem", bundle: nil)
 		collectionView.register(nib, forItemWithIdentifier: NSUserInterfaceItemIdentifier("DragAndDropCellItem"))
 
-		// allow dragging for collectionView
-		collectionView.setDraggingSourceOperationMask(.move, forLocal: true)
+		// register CollectionView to watch for GamePieces
+		collectionView.registerForDraggedTypes([(gamePieceDragDataType)])
+
+		// watch for changes of the Published properties by the GameLogic
+		gameModel.$board.sink { [weak self] _ in
+			self?.collectionView.reloadData()
+		}.store(in: &cancellables)
+
+		// Setup gamePieceBoxes
+		gamePieceBoxPlayerX.wantsLayer = true
+		gamePieceBoxPlayerX.layer?.backgroundColor = NSColor.systemBlue.cgColor
+		gamePieceBoxPlayerO.wantsLayer = true
+		gamePieceBoxPlayerO.layer?.backgroundColor = NSColor.systemRed.cgColor
+
+//		// allow dragging for collectionView
+//		collectionView.setDraggingSourceOperationMask(.move, forLocal: true)
 	}
 
 	// Data source
-	func numberOfSections(in collectionView: NSCollectionView) -> Int {
-		return 1
-	}
+//	func numberOfSections(in collectionView: NSCollectionView) -> Int {
+//		return 1
+//	}
 
 	func collectionView(_ collectionView: NSCollectionView, numberOfItemsInSection section: Int) -> Int {
-		return 9
+		return gameModel.board.count
 	}
 
 	func collectionView(_ collectionView: NSCollectionView, itemForRepresentedObjectAt indexPath: IndexPath) -> NSCollectionViewItem {
-			let item = collectionView.makeItem(withIdentifier: NSUserInterfaceItemIdentifier("DragAndDropCellItem"), for: indexPath) as! DragAndDropCellItem
-
-			// Hier würdest du normalerweise basierend auf deinem GameLogic-Modell
-			// entscheiden, ob ein 'X', 'O' oder nichts angezeigt wird.
-			// item.gamePiece = yourGameModel.piece(at: indexPath.item)
-			return item
+		let item = collectionView.makeItem(withIdentifier: NSUserInterfaceItemIdentifier("DragAndDropCellItem"), for: indexPath) as! DragAndDropCellItem
+		if let player  = gameModel.board[indexPath.item] {
+			// place to change label and color
+			item.view.layer?.backgroundColor = (player == .X) ? NSColor.systemBlue.cgColor : NSColor.systemRed.cgColor
+		} else {
+			item.view.layer?.backgroundColor = NSColor.lightGray.cgColor
 		}
+		return item
+	}
 
-	// Dragging
-	func collectionView(_ collectionView: NSCollectionView, pasteboardWriterForItemAt indexPath: IndexPath) -> NSPasteboardWriting? {
-		print("Start dragging for cell at Index \(indexPath.item)")
+	// MARK: - Drop-Logic
+	func collectionView(_ collectionView: NSCollectionView, validateDrop
+						draggingInfo: NSDraggingInfo, proposedIndexPath: AutoreleasingUnsafeMutablePointer<NSIndexPath>,
+						dropOperation: UnsafeMutablePointer<NSCollectionView.DropOperation>) -> NSDragOperation {
+		if gameModel.board[proposedIndexPath.pointee.item] == nil {
+			dropOperation.pointee = .on
+			return .copy
+		}
+		return [] // Field occupied - no drop
+	}
 
-		// create package
-		let pasteBoardItem = NSPasteboardItem()
-
-		// Put index into package
-		pasteBoardItem.setString("\(indexPath.item)", forType: dragDataType)
-
-		// return package
-		return pasteBoardItem
+	func collectionView(_ collectionView: NSCollectionView, acceptDrop
+						draggingInfo: NSDraggingInfo, indexPath: IndexPath,
+						dropOperation: NSCollectionView.DropOperation) -> Bool {
+		print("DEBUG: acceptDrop wird aufgerufen")
+		guard let data = draggingInfo.draggingPasteboard.data(forType: gamePieceDragDataType),
+			  let gamePiece = try? JSONDecoder().decode(GamePiece.self, from: data) else {
+			return false
+		}
+//
+//		// Handle Drop in TicTacModel
+//		print("GamePiece = \(gamePiece)")
+//		gameModel.handleDrop(of: gamePiece, at: indexPath.item)
+		// current workaround until placing temp-moves is implemented -
+		// we place the moves in the tempboard and call "commitTempMove" right after it as the move has been submitted before.
+		let wasPrepared = gameModel.prepareTempDrop(of: gamePiece, at: indexPath.item)
+		if wasPrepared {
+			gameModel.commitTempMoves()
+		}
+		return true
 	}
 }

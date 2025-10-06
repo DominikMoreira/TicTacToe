@@ -36,7 +36,7 @@ class TicTacModel: ObservableObject {
 		self.scoreModel = scoreModel
 		self.timerModel = TimerModel()
 	}
-	
+
 	// Button pressed
 	func buttonPressed(i: Int) {
 		guard board[i] == nil && winner == nil else {
@@ -47,7 +47,7 @@ class TicTacModel: ObservableObject {
 			hasStarted = true
 			onFirstMove?()
 		}
-		
+
 		board[i] = activePlayer // setzt X oder O in die Zelle
 
 		// replay
@@ -72,7 +72,7 @@ class TicTacModel: ObservableObject {
 			}
 		}
 	}
-	
+
 	// Label of Button
 	func buttonLabel(i: Int) -> String {
 		// 1. - checking the real board
@@ -84,10 +84,10 @@ class TicTacModel: ObservableObject {
 		if let tempPlayer = tempBoard[i] {
 			return tempPlayer == .X ? "X" : "O"
 		}
-		
+
 		return ""
 	}
-	
+
 	// Reset Game
 	func resetGame() {
 		board = Array(repeating: nil, count: 9)
@@ -103,13 +103,13 @@ class TicTacModel: ObservableObject {
 
 	// Check for Winner
 	func checkWinner() -> Bool {
-		
+
 		let winTuples: [(Int, Int, Int)] = [(0,1,2), (3,4,5), (6,7,8), (0,3,6), (1,4,7), (2,5,8), (0,4,8), (2,4,6)]
-		
+
 		let won =  winTuples.contains { (a, b, c) in
 			board[a] == activePlayer && board[b] == activePlayer && board[c] == activePlayer
 		}
-		
+
 		// Confetti-Cannon
 		if won && !didCelebrate {
 			didCelebrate = true
@@ -118,12 +118,12 @@ class TicTacModel: ObservableObject {
 		}
 		return won
 	}
-	
+
 	func isDraw(board: [Player?]) -> Bool {
 		let full = board.allSatisfy { $0 != nil }
 		return full
 	}
-	
+
 	func colorForCell(i: Int) -> Color {
 		if let player = board[i] {
 			return player == .X ? .blue : .red
@@ -220,6 +220,8 @@ class TicTacModel: ObservableObject {
 	}
 
 	func handleDrop(of move: GamePiece, at destinationIndex: Int) {
+		print("DEBUG: Gamepiece = \(move), destinationIndex = \(destinationIndex)")
+		print("XXX DEBUG: handledrop")
 		guard board[destinationIndex] == nil, tempBoard[destinationIndex] == nil else {
 			return
 		}
@@ -242,6 +244,17 @@ class TicTacModel: ObservableObject {
 			tempBoard[destinationIndex] = move.player
 			hasPendingMoves = true
 		}
+	}
 
+	// Delete after moveHistory has been implemented in Appkit-Drop Mode
+	func prepareTempDrop(of move: GamePiece, at destinationIndex: Int) -> Bool {
+		guard board[destinationIndex] == nil,
+			  tempBoard[destinationIndex] == nil,
+			  move.player == self.activePlayer else {
+			return false // Gib ein 'false' zurück, wenn der Zug ungültig ist
+		}
+		addTempMove(at: destinationIndex)
+
+		return true
 	}
 }

@@ -9,6 +9,8 @@
             <connections>
                 <outlet property="boardBackground" destination="Hz6-mo-xeY" id="z9M-hm-ZZR"/>
                 <outlet property="collectionView" destination="gwx-U5-ThL" id="KPW-Zz-Fxa"/>
+                <outlet property="gamePieceBoxPlayerO" destination="R4e-LX-g4F" id="5IN-WF-5dB"/>
+                <outlet property="gamePieceBoxPlayerX" destination="3RK-kB-NHh" id="Znp-2f-LQE"/>
                 <outlet property="view" destination="jlK-NM-Uq8" id="UoS-Fp-73d"/>
             </connections>
         </customObject>
@@ -18,7 +20,7 @@
             <rect key="frame" x="0.0" y="0.0" width="534" height="465"/>
             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
             <subviews>
-                <customView identifier="DragAndDropViewControllerID" wantsLayer="YES" id="Hz6-mo-xeY">
+                <customView identifier="DragAndDropViewControllerID" wantsLayer="YES" id="Hz6-mo-xeY" userLabel="BoardView">
                     <rect key="frame" x="112" y="79" width="310" height="308"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <subviews>
@@ -58,6 +60,42 @@
                     <shadow key="shadow">
                         <color key="color" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                     </shadow>
+                </customView>
+                <customView wantsLayer="YES" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="3RK-kB-NHh" customClass="DraggableView" customModule="TicTacToe_AppKit" customModuleProvider="target">
+                    <rect key="frame" x="14" y="373" width="80" height="80"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <subviews>
+                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Whu-IO-im8">
+                            <rect key="frame" x="26" y="18" width="28" height="43"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <textFieldCell key="cell" lineBreakMode="clipping" title="X" id="adg-BI-d5k">
+                                <font key="font" metaFont="system" size="36"/>
+                                <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                            </textFieldCell>
+                        </textField>
+                    </subviews>
+                    <userDefinedRuntimeAttributes>
+                        <userDefinedRuntimeAttribute type="string" keyPath="playerString" value="X"/>
+                    </userDefinedRuntimeAttributes>
+                </customView>
+                <customView wantsLayer="YES" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="R4e-LX-g4F" customClass="DraggableView" customModule="TicTacToe_AppKit" customModuleProvider="target">
+                    <rect key="frame" x="14" y="278" width="80" height="80"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <subviews>
+                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="2he-fd-HBh">
+                            <rect key="frame" x="27" y="17" width="31" height="43"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <textFieldCell key="cell" lineBreakMode="clipping" title="O" id="56C-Bq-d6f">
+                                <font key="font" metaFont="system" size="36"/>
+                                <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                            </textFieldCell>
+                        </textField>
+                    </subviews>
+                    <userDefinedRuntimeAttributes>
+                        <userDefinedRuntimeAttribute type="string" keyPath="playerString" value="O"/>
+                    </userDefinedRuntimeAttributes>
                 </customView>
             </subviews>
             <point key="canvasLocation" x="-44" y="-306.5"/>
