@@ -11,20 +11,27 @@ private let dragDataType = NSPasteboard.PasteboardType("com.dominikwunderlich.ti
 
 class DragAndDropViewController: NSViewController, NSCollectionViewDelegate, NSCollectionViewDataSource {
 	@IBOutlet weak var collectionView: NSCollectionView!
-
+	@IBOutlet var boardBackground: NSView!
+	
 	override func viewDidLoad() {
 		super.viewDidLoad()
 		// Do view setup here.
 		print("DragAndDropViewController loaded")
 
+		// Custom View
+		boardBackground.wantsLayer = true
+		boardBackground.layer?.backgroundColor = NSColor.black.cgColor
+
+		collectionView.backgroundColors = [NSColor.clear]
 		collectionView.delegate = self
 		collectionView.dataSource = self
 
 		// Layout
 		let flowLayout = NSCollectionViewFlowLayout()
 		flowLayout.itemSize = NSSize(width: 100.0, height: 100.0)
-		flowLayout.minimumInteritemSpacing = 5.0
-		flowLayout.minimumLineSpacing = 5.0
+		flowLayout.minimumInteritemSpacing = 4.0
+		flowLayout.minimumLineSpacing = 4.0
+		flowLayout.sectionInset = .init(top: 0, left: 0, bottom: 0, right: 0)
 		collectionView.collectionViewLayout = flowLayout
 
 		let nib = NSNib(nibNamed: "DragAndDropCellItem", bundle: nil)

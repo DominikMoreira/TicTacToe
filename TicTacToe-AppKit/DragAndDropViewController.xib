@@ -7,50 +7,60 @@
     <objects>
         <customObject id="-2" userLabel="File's Owner" customClass="DragAndDropViewController" customModule="TicTacToe_AppKit" customModuleProvider="target">
             <connections>
+                <outlet property="boardBackground" destination="Hz6-mo-xeY" id="z9M-hm-ZZR"/>
                 <outlet property="collectionView" destination="gwx-U5-ThL" id="KPW-Zz-Fxa"/>
-                <outlet property="view" destination="Hz6-mo-xeY" id="0bl-1N-x8E"/>
+                <outlet property="view" destination="jlK-NM-Uq8" id="UoS-Fp-73d"/>
             </connections>
         </customObject>
         <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
         <customObject id="-3" userLabel="Application" customClass="NSObject"/>
-        <customView identifier="DragAndDropViewControllerID" id="Hz6-mo-xeY">
-            <rect key="frame" x="0.0" y="0.0" width="480" height="272"/>
+        <customView id="jlK-NM-Uq8">
+            <rect key="frame" x="0.0" y="0.0" width="534" height="465"/>
             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
             <subviews>
-                <scrollView wantsLayer="YES" autohidesScrollers="YES" horizontalLineScroll="10" horizontalPageScroll="10" verticalLineScroll="10" verticalPageScroll="10" usesPredominantAxisScrolling="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cbl-TB-3Yz">
-                    <rect key="frame" x="0.0" y="0.0" width="480" height="272"/>
-                    <clipView key="contentView" id="Lcx-1V-gLB">
-                        <rect key="frame" x="1" y="1" width="478" height="270"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <subviews>
-                            <collectionView selectable="YES" allowsMultipleSelection="YES" id="gwx-U5-ThL">
-                                <rect key="frame" x="0.0" y="0.0" width="478" height="158"/>
-                                <autoresizingMask key="autoresizingMask" widthSizable="YES"/>
-                                <collectionViewFlowLayout key="collectionViewLayout" minimumInteritemSpacing="10" minimumLineSpacing="10" id="20R-AS-URD">
-                                    <size key="itemSize" width="128" height="128"/>
-                                    <edgeInsets key="sectionInset" left="10" right="10" top="10" bottom="10"/>
-                                </collectionViewFlowLayout>
-                                <color key="primaryBackgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
-                            </collectionView>
-                        </subviews>
-                    </clipView>
-                    <scroller key="horizontalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" horizontal="YES" id="wt3-ns-nvL">
-                        <rect key="frame" x="1" y="254" width="471" height="17"/>
-                        <autoresizingMask key="autoresizingMask"/>
-                    </scroller>
-                    <scroller key="verticalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" doubleValue="1" horizontal="NO" id="b1o-gm-msv">
-                        <rect key="frame" x="234" y="1" width="15" height="143"/>
-                        <autoresizingMask key="autoresizingMask"/>
-                    </scroller>
-                </scrollView>
+                <customView identifier="DragAndDropViewControllerID" wantsLayer="YES" id="Hz6-mo-xeY">
+                    <rect key="frame" x="112" y="79" width="310" height="308"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <subviews>
+                        <scrollView wantsLayer="YES" autohidesScrollers="YES" horizontalLineScroll="10" horizontalPageScroll="10" verticalLineScroll="10" verticalPageScroll="10" hasHorizontalScroller="NO" usesPredominantAxisScrolling="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cbl-TB-3Yz">
+                            <rect key="frame" x="0.0" y="0.0" width="310" height="308"/>
+                            <clipView key="contentView" id="Lcx-1V-gLB">
+                                <rect key="frame" x="1" y="1" width="308" height="306"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                <subviews>
+                                    <collectionView selectable="YES" allowsMultipleSelection="YES" id="gwx-U5-ThL">
+                                        <rect key="frame" x="0.0" y="0.0" width="308" height="306"/>
+                                        <autoresizingMask key="autoresizingMask" widthSizable="YES"/>
+                                        <collectionViewFlowLayout key="collectionViewLayout" minimumInteritemSpacing="10" minimumLineSpacing="10" id="20R-AS-URD">
+                                            <size key="itemSize" width="128" height="128"/>
+                                            <edgeInsets key="sectionInset" left="10" right="10" top="10" bottom="10"/>
+                                        </collectionViewFlowLayout>
+                                        <color key="primaryBackgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                    </collectionView>
+                                </subviews>
+                            </clipView>
+                            <scroller key="horizontalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" horizontal="YES" id="wt3-ns-nvL">
+                                <rect key="frame" x="-100" y="-100" width="471" height="17"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                            </scroller>
+                            <scroller key="verticalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" doubleValue="1" horizontal="NO" id="b1o-gm-msv">
+                                <rect key="frame" x="302" y="1" width="17" height="306"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                            </scroller>
+                        </scrollView>
+                    </subviews>
+                    <constraints>
+                        <constraint firstAttribute="bottom" secondItem="cbl-TB-3Yz" secondAttribute="bottom" id="Uy8-Ku-iVC"/>
+                        <constraint firstAttribute="trailing" secondItem="cbl-TB-3Yz" secondAttribute="trailing" id="WPk-vg-xwI"/>
+                        <constraint firstItem="cbl-TB-3Yz" firstAttribute="top" secondItem="Hz6-mo-xeY" secondAttribute="top" id="rZy-uy-31H"/>
+                        <constraint firstItem="cbl-TB-3Yz" firstAttribute="leading" secondItem="Hz6-mo-xeY" secondAttribute="leading" id="rad-rK-mrV"/>
+                    </constraints>
+                    <shadow key="shadow">
+                        <color key="color" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                    </shadow>
+                </customView>
             </subviews>
-            <constraints>
-                <constraint firstAttribute="bottom" secondItem="cbl-TB-3Yz" secondAttribute="bottom" id="Uy8-Ku-iVC"/>
-                <constraint firstAttribute="trailing" secondItem="cbl-TB-3Yz" secondAttribute="trailing" id="WPk-vg-xwI"/>
-                <constraint firstItem="cbl-TB-3Yz" firstAttribute="top" secondItem="Hz6-mo-xeY" secondAttribute="top" id="rZy-uy-31H"/>
-                <constraint firstItem="cbl-TB-3Yz" firstAttribute="leading" secondItem="Hz6-mo-xeY" secondAttribute="leading" id="rad-rK-mrV"/>
-            </constraints>
-            <point key="canvasLocation" x="140" y="154"/>
+            <point key="canvasLocation" x="-44" y="-306.5"/>
         </customView>
     </objects>
 </document>
