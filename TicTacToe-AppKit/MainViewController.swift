@@ -35,6 +35,11 @@ class MainViewController: NSViewController {
 		return formatter
 	}()
 
+	@IBOutlet weak var boardContainerView: NSView!
+	private var tapBoardVC: TapBoardViewController?
+	private var dragAndDropVC: DragAndDropViewController?
+	private var activeBoardController: NSViewController?
+
 	// Outlets: references to UI Elements
 	@IBOutlet weak var statusLabel: NSTextField!
 	@IBOutlet weak var xTimerLabel: NSTextField!
@@ -44,37 +49,6 @@ class MainViewController: NSViewController {
 	@IBOutlet weak var xScoreLabel: NSTextField!
 	@IBOutlet weak var oScoreLabel: NSTextField!
 	@IBOutlet weak var scoreBox: NSBox!
-	@IBOutlet weak var boardGridView: NSGridView!
-
-	@IBOutlet weak var button0: NSButton!
-	@IBOutlet weak var button1: NSButton!
-	@IBOutlet weak var button2: NSButton!
-	@IBOutlet weak var button3: NSButton!
-	@IBOutlet weak var button4: NSButton!
-	@IBOutlet weak var button5: NSButton!
-	@IBOutlet weak var button6: NSButton!
-	@IBOutlet weak var button7: NSButton!
-	@IBOutlet weak var button8: NSButton!
-
-	// Actions: methods that run user interactions
-	@IBAction func boardButtonTapped(_ sender: NSButton) {
-		let buttonIndex = sender.tag
-
-		// Start timer on first moves
-		if !timerModel.isRunning {
-			print("Start timer")
-			timerModel.startTimer(active: tictacModel.activePlayer)
-		}
-
-		// Button clicked
-		tictacModel.buttonPressed(i: buttonIndex)
-
-		// switch timer to next player
-		timerModel.switchPlayer()
-
-		// update UI
-		updateUI()
-	}
 
 	@IBAction func resetButtonTapped(_ sender: NSButton) {
 		tictacModel.resetGame()
@@ -92,25 +66,42 @@ class MainViewController: NSViewController {
 
 		timerModel.startTimer(active: .X)
 	}
-	
+
+	func setupBoard(for mode: String) {
+		// clear existing controller (if applicable)
+		if let activeController = activeBoardController {
+			activeController.view.removeFromSuperview()
+			activeController.removeFromParent()
+		}
+		// setup controller based of mode
+		if mode == "tap" {
+			let boardVC = TapBoardViewController()
+			boardVC.delegate = self
+			self.tapBoardVC = boardVC
+			activeBoardController = boardVC
+		} else { // drag
+			let boardVC = DragAndDropViewController(gameModel: self.tictacModel)
+			boardVC.delegate = self
+			self.dragAndDropVC = boardVC
+			activeBoardController = boardVC
+		}
+		guard let activeController = activeBoardController else { return }
+
+		// add new Controller as Child
+		addChild(activeController)
+		boardContainerView.addSubview(activeController.view)
+
+		// adjust view of child to size of container
+		activeController.view.frame = boardContainerView.bounds
+		activeController.view.autoresizingMask = [.width, .height]
+	}
+
 	override func viewDidLoad() {
 		super.viewDidLoad()
 		// Do view setup here.
 		setupSubscribers()
 		setupBoardSubscriber()
 		setupAlertSubscriber()
-
-		// Grid layout
-		boardGridView.layer?.backgroundColor = NSColor.black.cgColor
-		button0.layer?.backgroundColor = NSColor.white.cgColor
-		button1.layer?.backgroundColor = NSColor.white.cgColor
-		button2.layer?.backgroundColor = NSColor.white.cgColor
-		button3.layer?.backgroundColor = NSColor.white.cgColor
-		button4.layer?.backgroundColor = NSColor.white.cgColor
-		button5.layer?.backgroundColor = NSColor.white.cgColor
-		button6.layer?.backgroundColor = NSColor.white.cgColor
-		button7.layer?.backgroundColor = NSColor.white.cgColor
-		button8.layer?.backgroundColor = NSColor.white.cgColor
 
 		updateUI()
 
@@ -124,37 +115,21 @@ class MainViewController: NSViewController {
 
 	// Update UI
 	func updateUI() {
-		for i in 0..<tictacModel.board.count {
-			guard let button = self.view.viewWithTag(i) as? NSButton else { continue }
-
-			// temp move
-			if let player = tictacModel.tempBoard[i] {
-				let title = (player == .X) ? "X" : "O"
-				button.title = title
-				button.bezelColor = .systemYellow
-				button.isEnabled = false
-			}
-
-			// final move of the board
-			else if let player = tictacModel.board[i] {
-				let title = (player == .X) ? "X" : "O"
-				button.title = title
-				button.bezelColor = .controlColor
-				button.isEnabled = false
-			}
-
-			else {
-				button.title = ""
-				button.bezelColor = .controlColor
-				button.isEnabled = true
-			}
-		}
 		// Update statuslabel as well
 		statusLabel.stringValue = "Player \(tictacModel.activePlayer.rawValue)´s Turn"
 
 		// update scores
 		xScoreLabel.stringValue = "\(scoreModel.xWins)"
 		oScoreLabel.stringValue = "\(scoreModel.oWins)"
+
+		// Pass board data to child controller
+		if let tapBoard = self.tapBoardVC {
+			tapBoard.updateBoard(board: tictacModel.board, tempBoard: tictacModel.tempBoard)
+		}
+		// Hier müsstest du später auch den DragAndDropVC aktualisieren, z.B. durch `reloadData()`
+		if let dragBoard = self.dragAndDropVC {
+			// dragBoard.collectionView.reloadData()
+		}
 	}
 
 	private func setupSubscribers() {
@@ -238,5 +213,33 @@ class MainViewController: NSViewController {
 				self?.updateUI()
 			}
 			.store(in: &cancellables)
+	}
+}
+
+extension MainViewController: TapBoardDelegate {
+	func didTapButton(at index: Int) {
+		print("Button an Index \(index) wurde im Child getappt!")
+
+		if !timerModel.isRunning {
+			timerModel.startTimer(active: tictacModel.activePlayer)
+		}
+		tictacModel.buttonPressed(i: index)
+		timerModel.switchPlayer()
+		// Das updateUI() muss jetzt den Child-Controller informieren
+		// updateUI()
+	}
+}
+
+extension MainViewController: DragAndDropDelegate {
+	func didDropPiece(at index: Int) {
+		print("Spielstein wurde auf Index \(index) gedroppt!")
+
+		// Hier kommt jetzt dieselbe Logik wie beim Button-Tap rein!
+		if !timerModel.isRunning {
+			timerModel.startTimer(active: tictacModel.activePlayer)
+		}
+		// Rufe die zentrale Spiellogik im tictacModel auf
+		tictacModel.buttonPressed(i: index) // Wir können dieselbe Methode wiederverwenden!
+		timerModel.switchPlayer()
 	}
 }

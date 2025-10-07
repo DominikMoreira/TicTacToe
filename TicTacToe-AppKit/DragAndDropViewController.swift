@@ -8,16 +8,33 @@
 import Cocoa
 import Combine
 
+protocol DragAndDropDelegate: AnyObject {
+	func didDropPiece(at index: Int)
+}
+
 private let gamePieceDragDataType = NSPasteboard.PasteboardType("com.dominikwunderlich.tictactoe.gamepiece")
 
 class DragAndDropViewController: NSViewController, NSCollectionViewDelegate, NSCollectionViewDataSource {
+	weak var delegate: DragAndDropDelegate?
+
 	@IBOutlet weak var collectionView: NSCollectionView!
 	@IBOutlet var boardBackground: NSView!
 	@IBOutlet weak var gamePieceBoxPlayerX: DraggableView!
 	@IBOutlet weak var gamePieceBoxPlayerO: DraggableView!
 
 	// Logic from TicTacModel
-	private let gameModel = TicTacModel(scoreModel: ScoreModel())
+	private let gameModel: TicTacModel
+
+	init(gameModel: TicTacModel) {
+		self.gameModel = gameModel
+		super.init(nibName: "DragAndDropViewController", bundle: nil)
+	}
+
+	@available(*, unavailable)
+	required init?(coder: NSCoder) {
+		fatalError("init(coder:) has not been implemented")
+	}
+
 	private var cancellables = Set<AnyCancellable>()
 
 	override func viewDidLoad() {
@@ -58,14 +75,7 @@ class DragAndDropViewController: NSViewController, NSCollectionViewDelegate, NSC
 		gamePieceBoxPlayerO.wantsLayer = true
 		gamePieceBoxPlayerO.layer?.backgroundColor = NSColor.systemRed.cgColor
 
-//		// allow dragging for collectionView
-//		collectionView.setDraggingSourceOperationMask(.move, forLocal: true)
 	}
-
-	// Data source
-//	func numberOfSections(in collectionView: NSCollectionView) -> Int {
-//		return 1
-//	}
 
 	func collectionView(_ collectionView: NSCollectionView, numberOfItemsInSection section: Int) -> Int {
 		return gameModel.board.count
@@ -101,16 +111,16 @@ class DragAndDropViewController: NSViewController, NSCollectionViewDelegate, NSC
 			  let gamePiece = try? JSONDecoder().decode(GamePiece.self, from: data) else {
 			return false
 		}
-//
-//		// Handle Drop in TicTacModel
-//		print("GamePiece = \(gamePiece)")
-//		gameModel.handleDrop(of: gamePiece, at: indexPath.item)
-		// current workaround until placing temp-moves is implemented -
-		// we place the moves in the tempboard and call "commitTempMove" right after it as the move has been submitted before.
-		let wasPrepared = gameModel.prepareTempDrop(of: gamePiece, at: indexPath.item)
-		if wasPrepared {
-			gameModel.commitTempMoves()
+		// VORHER: Direkter Aufruf der Spiellogik
+		// gameModel.handleDrop(of: gamePiece, at: indexPath.item)
+
+		// NEU: Informiere den Delegate über den Drop
+		// Wir prüfen hier noch, ob der Zug vom richtigen Spieler kommt.
+		if gamePiece.player == gameModel.activePlayer {
+			delegate?.didDropPiece(at: indexPath.item)
+			return true
 		}
-		return true
+
+		return false
 	}
 }

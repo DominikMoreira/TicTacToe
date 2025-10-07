@@ -9,16 +9,7 @@
     <objects>
         <customObject id="-2" userLabel="File's Owner" customClass="MainViewController" customModule="TicTacToe_AppKit" customModuleProvider="target">
             <connections>
-                <outlet property="boardGridView" destination="y6O-16-vSg" id="UFI-X1-MTd"/>
-                <outlet property="button0" destination="8hO-XH-cPp" id="La1-q3-Ueg"/>
-                <outlet property="button1" destination="ABY-ex-OY0" id="XMs-g5-1pT"/>
-                <outlet property="button2" destination="cp0-I1-FDK" id="E09-ha-tyJ"/>
-                <outlet property="button3" destination="i1A-v1-ap8" id="uTG-ge-tet"/>
-                <outlet property="button4" destination="imt-jM-Orm" id="Cc0-8z-I05"/>
-                <outlet property="button5" destination="32x-m5-Gpj" id="pOw-ZM-XY5"/>
-                <outlet property="button6" destination="Gxe-Qm-7df" id="XU4-pd-ttt"/>
-                <outlet property="button7" destination="CBg-Xa-DQh" id="1nw-4V-D25"/>
-                <outlet property="button8" destination="jOb-nK-Vhm" id="v0y-Yq-zSj"/>
+                <outlet property="boardContainerView" destination="ACH-Sm-TRB" id="osL-jy-PSF"/>
                 <outlet property="oScoreBox" destination="wYJ-1f-j0G" id="OeC-EB-0Rk"/>
                 <outlet property="oScoreLabel" destination="knD-Cv-UPp" id="UnC-zc-hZM"/>
                 <outlet property="oTimerLabel" destination="BbJ-A2-E58" id="gQM-lF-oCh"/>
@@ -36,165 +27,6 @@
             <rect key="frame" x="0.0" y="0.0" width="674" height="943"/>
             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
             <subviews>
-                <gridView wantsLayer="YES" xPlacement="leading" yPlacement="bottom" rowAlignment="none" rowSpacing="1" columnSpacing="1" translatesAutoresizingMaskIntoConstraints="NO" id="y6O-16-vSg">
-                    <rect key="frame" x="262" y="397" width="150" height="150"/>
-                    <constraints>
-                        <constraint firstItem="imt-jM-Orm" firstAttribute="width" secondItem="8hO-XH-cPp" secondAttribute="width" id="2OV-af-nDp"/>
-                        <constraint firstItem="32x-m5-Gpj" firstAttribute="top" secondItem="cp0-I1-FDK" secondAttribute="bottom" constant="1" id="2ex-MM-CRv"/>
-                        <constraint firstItem="imt-jM-Orm" firstAttribute="top" secondItem="ABY-ex-OY0" secondAttribute="bottom" constant="1" id="31h-Z5-1o0"/>
-                        <constraint firstItem="Gxe-Qm-7df" firstAttribute="width" secondItem="8hO-XH-cPp" secondAttribute="width" id="41y-C0-Zub"/>
-                        <constraint firstItem="cp0-I1-FDK" firstAttribute="top" secondItem="y6O-16-vSg" secondAttribute="top" constant="1" id="7NQ-SI-fqU"/>
-                        <constraint firstItem="Gxe-Qm-7df" firstAttribute="top" secondItem="i1A-v1-ap8" secondAttribute="bottom" constant="1" id="88F-m2-sQJ"/>
-                        <constraint firstAttribute="height" constant="150" id="9ip-fp-YZb"/>
-                        <constraint firstItem="imt-jM-Orm" firstAttribute="top" secondItem="ABY-ex-OY0" secondAttribute="bottom" constant="1" id="Fse-I4-Sdf"/>
-                        <constraint firstAttribute="width" constant="150" id="G7h-Kc-ujx"/>
-                        <constraint firstItem="i1A-v1-ap8" firstAttribute="height" secondItem="8hO-XH-cPp" secondAttribute="height" id="JCt-bb-O3S"/>
-                        <constraint firstItem="imt-jM-Orm" firstAttribute="height" secondItem="8hO-XH-cPp" secondAttribute="height" id="JPl-oy-1Ku"/>
-                        <constraint firstItem="jOb-nK-Vhm" firstAttribute="width" secondItem="8hO-XH-cPp" secondAttribute="width" id="JQF-7f-SLg"/>
-                        <constraint firstItem="Gxe-Qm-7df" firstAttribute="height" secondItem="8hO-XH-cPp" secondAttribute="height" id="N0m-e5-dvd"/>
-                        <constraint firstItem="cp0-I1-FDK" firstAttribute="width" secondItem="8hO-XH-cPp" secondAttribute="width" id="ROS-SH-XV7"/>
-                        <constraint firstItem="i1A-v1-ap8" firstAttribute="width" secondItem="8hO-XH-cPp" secondAttribute="width" id="UuA-jW-RMJ"/>
-                        <constraint firstItem="ABY-ex-OY0" firstAttribute="leading" secondItem="8hO-XH-cPp" secondAttribute="trailing" constant="1" id="V2j-es-Ciw"/>
-                        <constraint firstAttribute="trailing" secondItem="cp0-I1-FDK" secondAttribute="trailing" constant="1" id="WTN-jX-8mf"/>
-                        <constraint firstItem="jOb-nK-Vhm" firstAttribute="height" secondItem="8hO-XH-cPp" secondAttribute="height" id="WZN-5g-v3K"/>
-                        <constraint firstItem="i1A-v1-ap8" firstAttribute="top" secondItem="8hO-XH-cPp" secondAttribute="bottom" constant="1" id="bhz-mE-6V3"/>
-                        <constraint firstItem="cp0-I1-FDK" firstAttribute="leading" secondItem="ABY-ex-OY0" secondAttribute="trailing" constant="1" id="d1A-kH-9nl"/>
-                        <constraint firstItem="32x-m5-Gpj" firstAttribute="height" secondItem="8hO-XH-cPp" secondAttribute="height" id="eCM-LQ-Rar"/>
-                        <constraint firstItem="CBg-Xa-DQh" firstAttribute="width" secondItem="8hO-XH-cPp" secondAttribute="width" id="ese-rY-lTJ"/>
-                        <constraint firstItem="ABY-ex-OY0" firstAttribute="height" secondItem="8hO-XH-cPp" secondAttribute="height" id="g8Q-wo-Ilh"/>
-                        <constraint firstItem="ABY-ex-OY0" firstAttribute="width" secondItem="8hO-XH-cPp" secondAttribute="width" id="h6M-FQ-zDw"/>
-                        <constraint firstItem="i1A-v1-ap8" firstAttribute="top" secondItem="8hO-XH-cPp" secondAttribute="bottom" constant="1" id="irp-qS-ley"/>
-                        <constraint firstItem="cp0-I1-FDK" firstAttribute="height" secondItem="8hO-XH-cPp" secondAttribute="height" id="isu-ba-hfr"/>
-                        <constraint firstItem="32x-m5-Gpj" firstAttribute="width" secondItem="8hO-XH-cPp" secondAttribute="width" id="jfw-LN-m3Q"/>
-                        <constraint firstItem="i1A-v1-ap8" firstAttribute="top" secondItem="8hO-XH-cPp" secondAttribute="bottom" constant="1" id="mde-HJ-yjL"/>
-                        <constraint firstItem="32x-m5-Gpj" firstAttribute="top" secondItem="cp0-I1-FDK" secondAttribute="bottom" constant="1" id="oqR-F7-rlr"/>
-                        <constraint firstItem="imt-jM-Orm" firstAttribute="top" secondItem="ABY-ex-OY0" secondAttribute="bottom" constant="1" id="oxu-ai-OfO"/>
-                        <constraint firstItem="8hO-XH-cPp" firstAttribute="top" secondItem="y6O-16-vSg" secondAttribute="top" constant="1" id="qbt-Yf-RVF"/>
-                        <constraint firstItem="ABY-ex-OY0" firstAttribute="top" secondItem="y6O-16-vSg" secondAttribute="top" constant="1" id="ux6-jY-iRI"/>
-                        <constraint firstItem="CBg-Xa-DQh" firstAttribute="height" secondItem="8hO-XH-cPp" secondAttribute="height" id="zel-x3-6YX"/>
-                        <constraint firstItem="32x-m5-Gpj" firstAttribute="top" secondItem="cp0-I1-FDK" secondAttribute="bottom" constant="1" id="zgj-Xf-Syb"/>
-                    </constraints>
-                    <rows>
-                        <gridRow id="uPP-Fx-zIF"/>
-                        <gridRow id="fLa-2u-wNR"/>
-                        <gridRow id="eDP-e0-kmM"/>
-                    </rows>
-                    <columns>
-                        <gridColumn id="t6O-jR-6UH"/>
-                        <gridColumn id="8Hp-3Y-EXK"/>
-                        <gridColumn id="CCS-9r-FBl"/>
-                    </columns>
-                    <gridCells>
-                        <gridCell row="uPP-Fx-zIF" column="t6O-jR-6UH" id="GHS-Us-iCg">
-                            <button key="contentView" wantsLayer="YES" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="8hO-XH-cPp">
-                                <rect key="frame" x="0.0" y="100" width="49" height="49"/>
-                                <buttonCell key="cell" type="push" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="Scj-zd-20v">
-                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                    <font key="font" metaFont="system"/>
-                                </buttonCell>
-                                <connections>
-                                    <action selector="boardButtonTapped:" target="-2" id="eda-ji-fHk"/>
-                                </connections>
-                            </button>
-                        </gridCell>
-                        <gridCell row="uPP-Fx-zIF" column="8Hp-3Y-EXK" id="W2u-Fs-ma9">
-                            <button key="contentView" wantsLayer="YES" tag="1" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="ABY-ex-OY0">
-                                <rect key="frame" x="50" y="100" width="49" height="49"/>
-                                <buttonCell key="cell" type="push" bezelStyle="rounded" alignment="center" borderStyle="border" tag="1" imageScaling="proportionallyDown" inset="2" id="aBq-mb-Uf6">
-                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                    <font key="font" metaFont="system"/>
-                                </buttonCell>
-                                <connections>
-                                    <action selector="boardButtonTapped:" target="-2" id="2Oh-TM-BIw"/>
-                                </connections>
-                            </button>
-                        </gridCell>
-                        <gridCell row="uPP-Fx-zIF" column="CCS-9r-FBl" id="lHW-PY-tdU">
-                            <button key="contentView" wantsLayer="YES" tag="2" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="cp0-I1-FDK">
-                                <rect key="frame" x="100" y="100" width="49" height="49"/>
-                                <buttonCell key="cell" type="push" bezelStyle="rounded" alignment="center" borderStyle="border" tag="2" imageScaling="proportionallyDown" inset="2" id="jMQ-M0-97d">
-                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                    <font key="font" metaFont="system"/>
-                                </buttonCell>
-                                <connections>
-                                    <action selector="boardButtonTapped:" target="-2" id="h3X-7d-0AB"/>
-                                </connections>
-                            </button>
-                        </gridCell>
-                        <gridCell row="fLa-2u-wNR" column="t6O-jR-6UH" id="cmH-sd-dng">
-                            <button key="contentView" wantsLayer="YES" tag="3" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="i1A-v1-ap8">
-                                <rect key="frame" x="0.0" y="50" width="49" height="49"/>
-                                <buttonCell key="cell" type="push" bezelStyle="rounded" alignment="center" borderStyle="border" tag="3" imageScaling="proportionallyDown" inset="2" id="1N0-M4-qRQ">
-                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                    <font key="font" metaFont="system"/>
-                                </buttonCell>
-                                <connections>
-                                    <action selector="boardButtonTapped:" target="-2" id="VIa-PJ-amH"/>
-                                </connections>
-                            </button>
-                        </gridCell>
-                        <gridCell row="fLa-2u-wNR" column="8Hp-3Y-EXK" id="inm-v8-abt">
-                            <button key="contentView" wantsLayer="YES" tag="4" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="imt-jM-Orm">
-                                <rect key="frame" x="50" y="50" width="49" height="49"/>
-                                <buttonCell key="cell" type="push" bezelStyle="rounded" alignment="center" borderStyle="border" tag="4" imageScaling="proportionallyDown" inset="2" id="aBj-Vo-Iuj">
-                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                    <font key="font" metaFont="system"/>
-                                </buttonCell>
-                                <connections>
-                                    <action selector="boardButtonTapped:" target="-2" id="2bu-4t-Hvx"/>
-                                </connections>
-                            </button>
-                        </gridCell>
-                        <gridCell row="fLa-2u-wNR" column="CCS-9r-FBl" id="JHM-kj-oQj">
-                            <button key="contentView" wantsLayer="YES" tag="5" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="32x-m5-Gpj">
-                                <rect key="frame" x="100" y="50" width="49" height="49"/>
-                                <buttonCell key="cell" type="push" bezelStyle="rounded" alignment="center" borderStyle="border" tag="5" imageScaling="proportionallyDown" inset="2" id="Hpl-f0-cj5">
-                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                    <font key="font" metaFont="system"/>
-                                </buttonCell>
-                                <connections>
-                                    <action selector="boardButtonTapped:" target="-2" id="IhR-ZX-6R7"/>
-                                </connections>
-                            </button>
-                        </gridCell>
-                        <gridCell row="eDP-e0-kmM" column="t6O-jR-6UH" id="xPw-Af-LY0">
-                            <button key="contentView" wantsLayer="YES" tag="6" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Gxe-Qm-7df">
-                                <rect key="frame" x="0.0" y="0.0" width="49" height="49"/>
-                                <buttonCell key="cell" type="push" bezelStyle="rounded" alignment="center" borderStyle="border" tag="6" imageScaling="proportionallyDown" inset="2" id="wRT-5h-jVq">
-                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                    <font key="font" metaFont="system"/>
-                                </buttonCell>
-                                <connections>
-                                    <action selector="boardButtonTapped:" target="-2" id="vod-kC-gXa"/>
-                                </connections>
-                            </button>
-                        </gridCell>
-                        <gridCell row="eDP-e0-kmM" column="8Hp-3Y-EXK" id="wqZ-fi-m3F">
-                            <button key="contentView" wantsLayer="YES" tag="7" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="CBg-Xa-DQh">
-                                <rect key="frame" x="50" y="0.0" width="49" height="49"/>
-                                <buttonCell key="cell" type="push" bezelStyle="rounded" alignment="center" borderStyle="border" tag="7" imageScaling="proportionallyDown" inset="2" id="9g9-l8-Fta">
-                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                    <font key="font" metaFont="system"/>
-                                </buttonCell>
-                                <connections>
-                                    <action selector="boardButtonTapped:" target="-2" id="HrT-lh-X9b"/>
-                                </connections>
-                            </button>
-                        </gridCell>
-                        <gridCell row="eDP-e0-kmM" column="CCS-9r-FBl" id="47J-zQ-ZrV">
-                            <button key="contentView" wantsLayer="YES" tag="8" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="jOb-nK-Vhm">
-                                <rect key="frame" x="100" y="0.0" width="49" height="49"/>
-                                <buttonCell key="cell" type="push" bezelStyle="rounded" alignment="center" borderStyle="border" tag="8" imageScaling="proportionallyDown" inset="2" id="rfQ-uk-cHX">
-                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                    <font key="font" metaFont="system"/>
-                                </buttonCell>
-                                <connections>
-                                    <action selector="boardButtonTapped:" target="-2" id="jgf-CI-zoG"/>
-                                </connections>
-                            </button>
-                        </gridCell>
-                    </gridCells>
-                </gridView>
                 <stackView distribution="fill" orientation="horizontal" alignment="centerY" spacing="163" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="l4Q-jj-533">
                     <rect key="frame" x="117" y="579" width="441" height="34"/>
                     <subviews>
@@ -358,7 +190,7 @@
                     </textFieldCell>
                 </textField>
                 <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="8v4-hN-FKq">
-                    <rect key="frame" x="20" y="354" width="634" height="24"/>
+                    <rect key="frame" x="20" y="48" width="634" height="24"/>
                     <textFieldCell key="cell" lineBreakMode="clipping" alignment="center" title="Player X´s Turn" drawsBackground="YES" id="Ccr-Hf-yK8">
                         <font key="font" metaFont="system" size="20"/>
                         <color key="textColor" name="selectedMenuItemTextColor" catalog="System" colorSpace="catalog"/>
@@ -366,7 +198,7 @@
                     </textFieldCell>
                 </textField>
                 <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="twK-zO-syU">
-                    <rect key="frame" x="20" y="326" width="634" height="24"/>
+                    <rect key="frame" x="20" y="20" width="634" height="24"/>
                     <buttonCell key="cell" type="push" title="Reset Game" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="UME-kR-PSc">
                         <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                         <font key="font" metaFont="system"/>
@@ -375,22 +207,28 @@
                         <action selector="resetButtonTapped:" target="-2" id="GbC-eH-vMq"/>
                     </connections>
                 </button>
+                <customView translatesAutoresizingMaskIntoConstraints="NO" id="ACH-Sm-TRB">
+                    <rect key="frame" x="112" y="96" width="450" height="450"/>
+                </customView>
             </subviews>
             <constraints>
+                <constraint firstItem="ACH-Sm-TRB" firstAttribute="leading" secondItem="8v4-hN-FKq" secondAttribute="trailing" constant="-542" id="2LU-bY-lmS"/>
+                <constraint firstItem="l4Q-jj-533" firstAttribute="top" secondItem="Hz6-mo-xeY" secondAttribute="top" constant="330" id="3Lt-fV-UrB"/>
                 <constraint firstAttribute="trailing" secondItem="twK-zO-syU" secondAttribute="trailing" constant="20" id="40i-Zt-PRq"/>
                 <constraint firstItem="JqE-nZ-YfR" firstAttribute="centerX" secondItem="Hz6-mo-xeY" secondAttribute="centerX" id="6Fi-aE-mRH"/>
                 <constraint firstItem="Llj-1q-nIC" firstAttribute="centerX" secondItem="Hz6-mo-xeY" secondAttribute="centerX" id="6eA-eo-MCJ"/>
-                <constraint firstItem="y6O-16-vSg" firstAttribute="top" secondItem="l4Q-jj-533" secondAttribute="bottom" constant="32" id="AFk-yh-i2S"/>
-                <constraint firstItem="8v4-hN-FKq" firstAttribute="centerY" secondItem="Hz6-mo-xeY" secondAttribute="centerY" constant="105.5" id="FTy-pO-hV8"/>
+                <constraint firstItem="8v4-hN-FKq" firstAttribute="centerY" secondItem="Hz6-mo-xeY" secondAttribute="centerY" constant="411.5" id="FTy-pO-hV8"/>
                 <constraint firstItem="twK-zO-syU" firstAttribute="leading" secondItem="Hz6-mo-xeY" secondAttribute="leading" constant="20" id="IfL-gc-BwN"/>
+                <constraint firstItem="ACH-Sm-TRB" firstAttribute="leading" secondItem="Hz6-mo-xeY" secondAttribute="leading" constant="112" id="JYE-38-8M1"/>
                 <constraint firstItem="Llj-1q-nIC" firstAttribute="centerY" secondItem="Hz6-mo-xeY" secondAttribute="centerY" constant="-364.5" id="Jqp-iP-3Kq"/>
                 <constraint firstItem="GJg-fS-7w4" firstAttribute="centerY" secondItem="Hz6-mo-xeY" secondAttribute="centerY" constant="-407.5" id="Jt2-Tk-fir"/>
-                <constraint firstItem="twK-zO-syU" firstAttribute="centerY" secondItem="Hz6-mo-xeY" secondAttribute="centerY" constant="133.5" id="asR-UL-rLS"/>
+                <constraint firstItem="ACH-Sm-TRB" firstAttribute="top" secondItem="l4Q-jj-533" secondAttribute="bottom" constant="33" id="Qwi-Dr-GNs"/>
+                <constraint firstItem="twK-zO-syU" firstAttribute="centerY" secondItem="Hz6-mo-xeY" secondAttribute="centerY" constant="439.5" id="asR-UL-rLS"/>
                 <constraint firstItem="JqE-nZ-YfR" firstAttribute="centerY" secondItem="Hz6-mo-xeY" secondAttribute="centerY" constant="-303.5" id="dRE-Up-hIn"/>
                 <constraint firstItem="GJg-fS-7w4" firstAttribute="centerX" secondItem="Hz6-mo-xeY" secondAttribute="centerX" id="dek-mx-Z6t"/>
                 <constraint firstItem="l4Q-jj-533" firstAttribute="centerX" secondItem="Hz6-mo-xeY" secondAttribute="centerX" id="eTb-Ci-vDc"/>
-                <constraint firstItem="y6O-16-vSg" firstAttribute="centerY" secondItem="Hz6-mo-xeY" secondAttribute="centerY" id="fAo-AC-nKp"/>
-                <constraint firstItem="y6O-16-vSg" firstAttribute="centerX" secondItem="Hz6-mo-xeY" secondAttribute="centerX" id="kCM-q2-C2T"/>
+                <constraint firstItem="8v4-hN-FKq" firstAttribute="top" secondItem="ACH-Sm-TRB" secondAttribute="bottom" constant="24" id="nKh-rw-QHp"/>
+                <constraint firstItem="l4Q-jj-533" firstAttribute="centerX" secondItem="ACH-Sm-TRB" secondAttribute="centerX" id="o5v-aN-VC1"/>
                 <constraint firstItem="8v4-hN-FKq" firstAttribute="leading" secondItem="Hz6-mo-xeY" secondAttribute="leading" constant="20" id="oVs-B2-uWi"/>
                 <constraint firstAttribute="trailing" secondItem="8v4-hN-FKq" secondAttribute="trailing" constant="20" id="ynz-Op-nO9"/>
             </constraints>
