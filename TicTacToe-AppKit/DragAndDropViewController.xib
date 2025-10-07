@@ -66,11 +66,10 @@
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <subviews>
                         <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Whu-IO-im8">
-                            <rect key="frame" x="26" y="18" width="28" height="43"/>
+                            <rect key="frame" x="-2" y="0.0" width="84" height="80"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                            <textFieldCell key="cell" lineBreakMode="clipping" title="X" id="adg-BI-d5k">
-                                <font key="font" metaFont="system" size="36"/>
-                                <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                            <textFieldCell key="cell" lineBreakMode="clipping" alignment="center" title="X" id="adg-BI-d5k">
+                                <font key="font" metaFont="systemBold" size="60"/>
                                 <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                             </textFieldCell>
                         </textField>
@@ -84,11 +83,10 @@
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <subviews>
                         <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="2he-fd-HBh">
-                            <rect key="frame" x="27" y="17" width="31" height="43"/>
+                            <rect key="frame" x="-2" y="0.0" width="84" height="80"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                            <textFieldCell key="cell" lineBreakMode="clipping" title="O" id="56C-Bq-d6f">
-                                <font key="font" metaFont="system" size="36"/>
-                                <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                            <textFieldCell key="cell" lineBreakMode="clipping" alignment="center" title="O" id="56C-Bq-d6f">
+                                <font key="font" metaFont="systemBold" size="60"/>
                                 <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                             </textFieldCell>
                         </textField>
