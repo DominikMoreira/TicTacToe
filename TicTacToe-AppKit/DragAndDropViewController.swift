@@ -64,17 +64,15 @@ class DragAndDropViewController: NSViewController, NSCollectionViewDelegate, NSC
 		// register CollectionView to watch for GamePieces
 		collectionView.registerForDraggedTypes([(gamePieceDragDataType)])
 
-		// watch for changes of the Published properties by the GameLogic
-		gameModel.$board.sink { [weak self] _ in
-			self?.collectionView.reloadData()
-		}.store(in: &cancellables)
-
 		// Setup gamePieceBoxes
 		gamePieceBoxPlayerX.wantsLayer = true
 		gamePieceBoxPlayerX.layer?.backgroundColor = NSColor.systemBlue.cgColor
 		gamePieceBoxPlayerO.wantsLayer = true
 		gamePieceBoxPlayerO.layer?.backgroundColor = NSColor.systemRed.cgColor
+	}
 
+	func updateBoard(board: [Player?], tempBoard: [Player?]) {
+		collectionView.reloadData()
 	}
 
 	func collectionView(_ collectionView: NSCollectionView, numberOfItemsInSection section: Int) -> Int {
@@ -86,6 +84,10 @@ class DragAndDropViewController: NSViewController, NSCollectionViewDelegate, NSC
 		if let player  = gameModel.board[indexPath.item] {
 			// place to change label and color
 			item.view.layer?.backgroundColor = (player == .X) ? NSColor.systemBlue.cgColor : NSColor.systemRed.cgColor
+		} else if let tempPlayer = gameModel.tempBoard[indexPath.item] {
+			// Optional: visualize temp moves with a lighter color similar to SwiftUI version
+			let color = (tempPlayer == .X) ? NSColor.systemBlue.withAlphaComponent(0.6) : NSColor.systemRed.withAlphaComponent(0.6)
+			item.view.layer?.backgroundColor = color.cgColor
 		} else {
 			item.view.layer?.backgroundColor = NSColor.lightGray.cgColor
 		}
@@ -103,19 +105,14 @@ class DragAndDropViewController: NSViewController, NSCollectionViewDelegate, NSC
 		return [] // Field occupied - no drop
 	}
 
+	// Accept Drop
 	func collectionView(_ collectionView: NSCollectionView, acceptDrop
 						draggingInfo: NSDraggingInfo, indexPath: IndexPath,
 						dropOperation: NSCollectionView.DropOperation) -> Bool {
-		print("DEBUG: acceptDrop wird aufgerufen")
 		guard let data = draggingInfo.draggingPasteboard.data(forType: gamePieceDragDataType),
 			  let gamePiece = try? JSONDecoder().decode(GamePiece.self, from: data) else {
 			return false
 		}
-		// VORHER: Direkter Aufruf der Spiellogik
-		// gameModel.handleDrop(of: gamePiece, at: indexPath.item)
-
-		// NEU: Informiere den Delegate über den Drop
-		// Wir prüfen hier noch, ob der Zug vom richtigen Spieler kommt.
 		if gamePiece.player == gameModel.activePlayer {
 			delegate?.didDropPiece(at: indexPath.item)
 			return true
@@ -124,3 +121,4 @@ class DragAndDropViewController: NSViewController, NSCollectionViewDelegate, NSC
 		return false
 	}
 }
+

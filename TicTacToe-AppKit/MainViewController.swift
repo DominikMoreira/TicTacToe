@@ -126,9 +126,8 @@ class MainViewController: NSViewController {
 		if let tapBoard = self.tapBoardVC {
 			tapBoard.updateBoard(board: tictacModel.board, tempBoard: tictacModel.tempBoard)
 		}
-		// Hier müsstest du später auch den DragAndDropVC aktualisieren, z.B. durch `reloadData()`
 		if let dragBoard = self.dragAndDropVC {
-			// dragBoard.collectionView.reloadData()
+			dragBoard.updateBoard(board: tictacModel.board, tempBoard: tictacModel.tempBoard)
 		}
 	}
 
@@ -243,3 +242,4 @@ extension MainViewController: DragAndDropDelegate {
 		timerModel.switchPlayer()
 	}
 }
+
