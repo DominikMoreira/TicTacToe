@@ -7,7 +7,12 @@
 import Cocoa
 import Combine
 
+protocol MainViewControllerDelegate: AnyObject {
+	func didRequestModeSelection()
+}
+
 class MainViewController: NSViewController {
+	weak var delegate: MainViewControllerDelegate?
 	private let scoreModel: ScoreModel
 	private let tictacModel: TicTacModel
 	private let timerModel: TimerModel
@@ -51,23 +56,8 @@ class MainViewController: NSViewController {
 	@IBOutlet weak var scoreBox: NSBox!
 
 	@IBAction func resetButtonTapped(_ sender: NSButton) {
-		tictacModel.resetGame()
-		scoreModel.resetScores()
-		timerModel.reset()
-
-
-		let startTimeFormatted = timeFormatter.string(from: TimeInterval(timerModel.startingSeconds)) ?? "0:00"
-		xTimerLabel.stringValue = startTimeFormatted
-		oTimerLabel.stringValue = startTimeFormatted
-		xTimerLabel.textColor = NSColor.systemGreen // X always starts
-		oTimerLabel.textColor = NSColor.labelColor
-
-		updateUI()
-
-		timerModel.startTimer(active: .X)
-
-		tictacModel.selectedGameMode = nil
-		tictacModel.isShowingModeSelector = true
+		// call delegate to show GameModeSelection and reset the game
+		delegate?.didRequestModeSelection()
 	}
 
 	func setupBoard(for mode: String) {

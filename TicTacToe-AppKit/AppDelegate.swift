@@ -27,15 +27,16 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 	}
 
 	private func showMainGame(selectedMode: String) {
-		   print("Starting game with mode: \(selectedMode)")
+		print("Starting game with mode: \(selectedMode)")
 
-		   mainViewController = MainViewController()
+		mainViewController = MainViewController()
+		mainViewController.delegate = self
 
-		   window.contentViewController = mainViewController
-		   window.title = "Tic Tac Toe"
+		window.contentViewController = mainViewController
+		window.title = "Tic Tac Toe"
 
-		   mainViewController.setupBoard(for: selectedMode)
-	   }
+		mainViewController.setupBoard(for: selectedMode)
+	}
 
 	func applicationWillTerminate(_ aNotification: Notification) {
 		// Insert code here to tear down your application
@@ -49,6 +50,13 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 extension AppDelegate: ModeSelectionDelegate {
 	func didSelectMode(mode: String) {
 		showMainGame(selectedMode: mode)
+	}
+}
+
+extension AppDelegate: MainViewControllerDelegate {
+	func didRequestModeSelection() {
+		print("MainViewController requested to show mode selection")
+		showModeSelection()
 	}
 }
 
