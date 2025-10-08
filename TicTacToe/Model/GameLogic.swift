@@ -17,6 +17,10 @@ class TicTacModel: ObservableObject {
 	private let scoreModel: ScoreModel
 	var timerModel: TimerModel
 
+	// UI/session state moved from ContentView
+	@Published var selectedGameMode: InputMode? = nil
+	@Published var isShowingModeSelector: Bool = true
+
 	@Published var board:[Player?] = Array(repeating: nil, count: 9) // nil is either X or O, whenever a user presses a button
 	@Published var activePlayer:Player = .X // Durch @Published wird bei einer Wertänderung ein Ereignis ausgesendet, auf das SwiftUI reagieren kann und die View neu zeichnet.
 	@Published var winner:Player? = nil
@@ -258,3 +262,4 @@ class TicTacModel: ObservableObject {
 		return true
 	}
 }
+

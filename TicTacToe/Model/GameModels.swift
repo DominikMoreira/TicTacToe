@@ -37,6 +37,10 @@ nonisolated extension GamePiece: Transferable {
 }
 #endif
 
+enum InputMode {
+	case tap
+	case drag
+}
 
 // new alerts
 enum GameAlert: Identifiable {
@@ -64,3 +68,4 @@ enum GameAlert: Identifiable {
 		}
 	}
 }
+

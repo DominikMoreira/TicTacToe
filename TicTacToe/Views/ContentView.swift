@@ -8,16 +8,9 @@
 import SwiftUI
 import ConfettiSwiftUI
 
-enum InputMode {
-	case tap
-	case drag
-}
-
 struct ContentView: View {
 	@State private var confettiCount: Int = 0
 	@State private var inputMode: InputMode = .tap
-	@State private var selectedGameMode: InputMode? = nil
-	@State private var isShowingModeSelector: Bool = true
 
 	// State objects
 	@StateObject private var score: ScoreModel
@@ -42,7 +35,7 @@ struct ContentView: View {
 	
     var body: some View {
 		ZStack {
-			if let gameMode = selectedGameMode {
+			if let gameMode = ticTac.selectedGameMode {
 				VStack(spacing: 16) {
 					// Header-View
 					HeaderView(xWins: score.xWins,
@@ -85,8 +78,8 @@ struct ContentView: View {
 							timer.reset()
 							timer.startTimer(active: .X)
 
-							selectedGameMode = nil
-							isShowingModeSelector = true
+							ticTac.selectedGameMode = nil
+							ticTac.isShowingModeSelector = true
 						}
 					)
 				}
@@ -96,8 +89,11 @@ struct ContentView: View {
 				.background(Color.white)
 			}
 		}
-		.sheet(isPresented: $isShowingModeSelector) {
-			GameModeSelectionView(selectedMode: $selectedGameMode, isPresented: $isShowingModeSelector)
+		.sheet(isPresented: $ticTac.isShowingModeSelector) {
+			GameModeSelectionView(
+				selectedMode: $ticTac.selectedGameMode,
+				isPresented: $ticTac.isShowingModeSelector
+			)
 		}
 		// Start clock with player x
 		.onAppear {
@@ -154,3 +150,4 @@ struct ContentView: View {
 #Preview {
     ContentView()
 }
+

@@ -65,6 +65,9 @@ class MainViewController: NSViewController {
 		updateUI()
 
 		timerModel.startTimer(active: .X)
+
+		tictacModel.selectedGameMode = nil
+		tictacModel.isShowingModeSelector = true
 	}
 
 	func setupBoard(for mode: String) {
