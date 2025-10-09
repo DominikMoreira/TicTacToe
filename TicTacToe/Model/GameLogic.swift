@@ -15,7 +15,10 @@ import Combine
 class TicTacModel: ObservableObject {
 	// Models
 	private let scoreModel: ScoreModel
-	var timerModel: TimerModel
+	let timerModel: TimerModel
+
+	// Subscriptions
+	private var cancellables = Set<AnyCancellable>()
 
 	// UI/session state moved from ContentView
 	@Published var selectedGameMode: InputMode? = nil
@@ -36,13 +39,28 @@ class TicTacModel: ObservableObject {
 	var onFirstMove: (() -> Void)?
 	private var hasStarted: Bool = false
 
-	init(scoreModel: ScoreModel) {
+	init(scoreModel: ScoreModel, timerModel: TimerModel) {
 		self.scoreModel = scoreModel
-		self.timerModel = TimerModel()
+		self.timerModel = timerModel
+
+		// Observe timer timeout and surface as game alert
+		self.timerModel.$isTimeout
+			.removeDuplicates()
+			.filter { $0 }
+			.sink { [weak self] _ in
+				guard let self else { return }
+				self.activeAlert = .timeout
+			}
+			.store(in: &cancellables)
 	}
 
 	// Button pressed
 	func buttonPressed(i: Int) {
+		// Block input on timeout or finished game
+		guard timerModel.isTimeout == false else {
+			activeAlert = .timeout
+			return
+		}
 		guard board[i] == nil && winner == nil else {
 			// guard ist ein „umgekehrtes if“: Es kümmert sich zuerst um die Fehlerfälle, damit der Hauptfluss frei bleibt.
 			return
@@ -103,6 +121,8 @@ class TicTacModel: ObservableObject {
 		hasStarted = false
 		hasPendingMoves = false
 		moveHistory.removeAll()
+		timerModel.isTimeout = false
+		activeAlert = nil
 	}
 
 	// Check for Winner
@@ -141,6 +161,10 @@ class TicTacModel: ObservableObject {
 	}
 
 	func addTempMove(at index: Int) {
+		guard timerModel.isTimeout == false else {
+			activeAlert = .timeout
+			return
+		}
 		guard tempBoard[index] == nil && board[index] == nil else { return }
 
 		tempBoard[index] = activePlayer
@@ -149,6 +173,10 @@ class TicTacModel: ObservableObject {
 	}
 
 	func removeTempMove(at index: Int) {
+		guard timerModel.isTimeout == false else {
+			activeAlert = .timeout
+			return
+		}
 		guard tempBoard[index] != nil && board[index] == nil else { return }
 
 		tempBoard[index] = nil
@@ -162,6 +190,10 @@ class TicTacModel: ObservableObject {
 	}
 
 	func commitTempMoves() {
+		guard timerModel.isTimeout == false else {
+			activeAlert = .timeout
+			return
+		}
 		guard hasPendingMoves else { return }
 
 		if let lastMove = moveHistory.last {
@@ -226,6 +258,10 @@ class TicTacModel: ObservableObject {
 	func handleDrop(of move: GamePiece, at destinationIndex: Int) {
 		print("DEBUG: Gamepiece = \(move), destinationIndex = \(destinationIndex)")
 		print("XXX DEBUG: handledrop")
+		guard timerModel.isTimeout == false else {
+			activeAlert = .timeout
+			return
+		}
 		guard board[destinationIndex] == nil, tempBoard[destinationIndex] == nil else {
 			return
 		}
@@ -262,4 +298,3 @@ class TicTacModel: ObservableObject {
 		return true
 	}
 }
-

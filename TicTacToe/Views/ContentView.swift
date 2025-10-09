@@ -19,8 +19,8 @@ struct ContentView: View {
 
 	init() {
 		let scoreModel = ScoreModel()
-		let tictacModel = TicTacModel(scoreModel: scoreModel)
 		let timerModel = TimerModel()
+		let tictacModel = TicTacModel(scoreModel: scoreModel, timerModel: timerModel)
 
 		// connect to state objects
 		_score = StateObject(wrappedValue: scoreModel)
@@ -131,17 +131,12 @@ struct ContentView: View {
 			case .timeout: // TODO: don´t work yet
 				return Alert(
 					title: Text(alertType.title),
-					dismissButton: .default(Text("New Game")) { /* ... */ }
+					dismissButton: .default(Text("New Game")) {
+						ticTac.resetGame()
+						timer.reset()
+						timer.startTimer(active: .X)
+					}
 				)
-			}
-		}
-
-		// alert: Timeout
-		.alert("TIMEOUT", isPresented: $timer.isTimeout) {
-			Button("New Game") {
-				ticTac.resetGame()
-				timer.reset()
-				timer.startTimer(active: .X)
 			}
 		}
     }
@@ -150,4 +145,3 @@ struct ContentView: View {
 #Preview {
     ContentView()
 }
-

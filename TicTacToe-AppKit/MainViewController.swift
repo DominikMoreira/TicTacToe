@@ -20,8 +20,8 @@ class MainViewController: NSViewController {
 	init() {
 		// create BusinessLogic Models
 		self.scoreModel = ScoreModel()
-		self.tictacModel = TicTacModel(scoreModel: self.scoreModel)
 		self.timerModel = TimerModel(startingSeconds: 10)
+		self.tictacModel = TicTacModel(scoreModel: self.scoreModel, timerModel: self.timerModel)
 
 		// call init of app delegate?
 		super.init(nibName: nil, bundle: nil)
@@ -125,7 +125,7 @@ class MainViewController: NSViewController {
 	}
 
 	private func setupSubscribers() {
-		Publishers.CombineLatest3(timerModel.$xRemaining, timerModel.$oRemaining, timerModel.$current) // combining 3 single publishers into one.
+		Publishers.CombineLatest3(timerModel.$xRemaining, timerModel.$oRemaining, timerModel.$current)
 			.receive(on: RunLoop.main)
 			.sink { [weak self] (xTime, oTime, activePlayer) in
 				guard let self = self else { return }
@@ -146,6 +146,12 @@ class MainViewController: NSViewController {
 					self.xTimerLabel.textColor = NSColor.labelColor
 					self.oTimerLabel.textColor = NSColor.systemGreen
 				}
+				// Timeout (optional now; TicTacModel also observes timeout)
+//				if isTimeOut {
+//					self.tictacModel.activeAlert = .timeout
+//					print("DEBUG: TimerModel changed to \(timerModel.isTimeout)")
+//					print("DEBUG: THis is activeAlert \(tictacModel.activeAlert)")
+//				}
 			}
 			.store(in: &cancellables)
 	}
@@ -183,9 +189,11 @@ class MainViewController: NSViewController {
 		if response == .alertFirstButtonReturn {
 			// NEW GAME
 			tictacModel.resetGame()
+//			timerModel.pause()
 			timerModel.reset()
 			timerModel.startTimer(active: .X)
 			updateUI()
+			print("DEBUG klicked")
 		}
 		if response == .alertSecondButtonReturn {
 			// REPLAY
@@ -235,4 +243,3 @@ extension MainViewController: DragAndDropDelegate {
 		timerModel.switchPlayer()
 	}
 }
-

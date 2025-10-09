@@ -46,7 +46,6 @@ class TimerModel: ObservableObject {
 		timer?.invalidate()
 		timer = nil
 		isRunning = false
-		isTimeout = true
 	}
 	
 	func switchPlayer() {
@@ -62,7 +61,11 @@ class TimerModel: ObservableObject {
 		oRemaining = startingSeconds
 		current = .X
 	}
-	
+
+	func timeout() {
+		isTimeout = true
+	}
+
 	private func armTimer() {
 		timer = Timer.scheduledTimer(withTimeInterval: tick, repeats: true) { [weak self] _ in
 			guard let self else { return }
@@ -74,6 +77,7 @@ class TimerModel: ObservableObject {
 			}
 
 			if xRemaining == 0 || oRemaining == 0 {
+				timeout()
 				pause()
 			}
 		}

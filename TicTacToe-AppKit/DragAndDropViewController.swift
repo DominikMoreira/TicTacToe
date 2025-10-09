@@ -89,7 +89,7 @@ class DragAndDropViewController: NSViewController, NSCollectionViewDelegate, NSC
 			let color = (tempPlayer == .X) ? NSColor.systemBlue.withAlphaComponent(0.6) : NSColor.systemRed.withAlphaComponent(0.6)
 			item.view.layer?.backgroundColor = color.cgColor
 		} else {
-			item.view.layer?.backgroundColor = NSColor.lightGray.cgColor
+			item.view.layer?.backgroundColor = NSColor.white.cgColor
 		}
 		return item
 	}
