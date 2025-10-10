@@ -15,7 +15,7 @@ class MainViewController: NSViewController {
 	weak var delegate: MainViewControllerDelegate?
 	private let scoreModel: ScoreModel
 	private let tictacModel: TicTacModel
-	private let timerModel: TimerModel
+	let timerModel: TimerModel
 
 	init() {
 		// create BusinessLogic Models
@@ -104,6 +104,10 @@ class MainViewController: NSViewController {
 		xScoreBox.cornerRadius = 10.0
 		oScoreBox.fillColor = NSColor(calibratedRed: 1.0, green: 0.85, blue: 0.85, alpha: 1.0)
 		oScoreBox.cornerRadius = 10.0
+
+		// Start timer with Player X when main game appears
+		timerModel.reset()
+		timerModel.startTimer(active: .X)
 	}
 
 	// Update UI
@@ -125,6 +129,15 @@ class MainViewController: NSViewController {
 	}
 
 	private func setupSubscribers() {
+		// Keep TimerModel's current player in sync with game model's activePlayer
+		tictacModel.$activePlayer
+			.removeDuplicates()
+			.receive(on: RunLoop.main)
+			.sink { [weak self] newPlayer in
+				self?.timerModel.current = newPlayer
+			}
+			.store(in: &cancellables)
+
 		Publishers.CombineLatest3(timerModel.$xRemaining, timerModel.$oRemaining, timerModel.$current)
 			.receive(on: RunLoop.main)
 			.sink { [weak self] (xTime, oTime, activePlayer) in
@@ -146,12 +159,6 @@ class MainViewController: NSViewController {
 					self.xTimerLabel.textColor = NSColor.labelColor
 					self.oTimerLabel.textColor = NSColor.systemGreen
 				}
-				// Timeout (optional now; TicTacModel also observes timeout)
-//				if isTimeOut {
-//					self.tictacModel.activeAlert = .timeout
-//					print("DEBUG: TimerModel changed to \(timerModel.isTimeout)")
-//					print("DEBUG: THis is activeAlert \(tictacModel.activeAlert)")
-//				}
 			}
 			.store(in: &cancellables)
 	}
@@ -189,7 +196,6 @@ class MainViewController: NSViewController {
 		if response == .alertFirstButtonReturn {
 			// NEW GAME
 			tictacModel.resetGame()
-//			timerModel.pause()
 			timerModel.reset()
 			timerModel.startTimer(active: .X)
 			updateUI()
@@ -220,13 +226,11 @@ extension MainViewController: TapBoardDelegate {
 	func didTapButton(at index: Int) {
 		print("Button an Index \(index) wurde im Child getappt!")
 
+		// Ensure timer is running (it should already be from viewDidLoad)
 		if !timerModel.isRunning {
 			timerModel.startTimer(active: tictacModel.activePlayer)
 		}
 		tictacModel.buttonPressed(i: index)
-		timerModel.switchPlayer()
-		// Das updateUI() muss jetzt den Child-Controller informieren
-		// updateUI()
 	}
 }
 
@@ -234,12 +238,10 @@ extension MainViewController: DragAndDropDelegate {
 	func didDropPiece(at index: Int) {
 		print("Spielstein wurde auf Index \(index) gedroppt!")
 
-		// Hier kommt jetzt dieselbe Logik wie beim Button-Tap rein!
+		// Ensure timer is running (it should already be from viewDidLoad)
 		if !timerModel.isRunning {
 			timerModel.startTimer(active: tictacModel.activePlayer)
 		}
-		// Rufe die zentrale Spiellogik im tictacModel auf
-		tictacModel.buttonPressed(i: index) // Wir können dieselbe Methode wiederverwenden!
-		timerModel.switchPlayer()
+		tictacModel.buttonPressed(i: index)
 	}
 }
