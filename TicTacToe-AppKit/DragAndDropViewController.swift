@@ -81,18 +81,14 @@ class DragAndDropViewController: NSViewController, NSCollectionViewDelegate, NSC
 
 	func collectionView(_ collectionView: NSCollectionView, itemForRepresentedObjectAt indexPath: IndexPath) -> NSCollectionViewItem {
 		let item = collectionView.makeItem(withIdentifier: NSUserInterfaceItemIdentifier("DragAndDropCellItem"), for: indexPath) as! DragAndDropCellItem
-		if let player  = gameModel.board[indexPath.item] {
-			// place to change label and color
-			item.view.layer?.backgroundColor = (player == .X) ? NSColor.systemBlue.cgColor : NSColor.systemRed.cgColor
-		} else if let tempPlayer = gameModel.tempBoard[indexPath.item] {
-			// Optional: visualize temp moves with a lighter color similar to SwiftUI version
-			let color = (tempPlayer == .X) ? NSColor.systemBlue.withAlphaComponent(0.6) : NSColor.systemRed.withAlphaComponent(0.6)
-			item.view.layer?.backgroundColor = color.cgColor
-		} else {
-			item.view.layer?.backgroundColor = NSColor.white.cgColor
-		}
+
+		let player = gameModel.board[indexPath.item]
+
+		item.configure(with: player)
+
 		return item
 	}
+
 
 	// MARK: - Drop-Logic
 	func collectionView(_ collectionView: NSCollectionView, validateDrop
