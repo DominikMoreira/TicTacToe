@@ -161,6 +161,7 @@ class TicTacModel: ObservableObject {
 	}
 
 	func addTempMove(at index: Int) {
+		print("DEBUG XXX tempMove to index \(index)")
 		guard timerModel.isTimeout == false else {
 			activeAlert = .timeout
 			return

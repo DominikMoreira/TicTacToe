@@ -20,7 +20,7 @@ class MainViewController: NSViewController {
 	init() {
 		// create BusinessLogic Models
 		self.scoreModel = ScoreModel()
-		self.timerModel = TimerModel(startingSeconds: 10)
+		self.timerModel = TimerModel(startingSeconds: 60)
 		self.tictacModel = TicTacModel(scoreModel: self.scoreModel, timerModel: self.timerModel)
 
 		// call init of app delegate?
@@ -55,10 +55,23 @@ class MainViewController: NSViewController {
 	@IBOutlet weak var oScoreLabel: NSTextField!
 	@IBOutlet weak var scoreBox: NSBox!
 
+	@IBOutlet weak var confirmButton: NSButton!
+	@IBOutlet weak var cancelButton: NSButton!
+	
 	@IBAction func resetButtonTapped(_ sender: NSButton) {
 		// call delegate to show GameModeSelection and reset the game
 		delegate?.didRequestModeSelection()
 	}
+
+
+	@IBAction func confirmButtonTapped(_ sender: Any) {
+		tictacModel.commitTempMoves()
+	}
+	
+	@IBAction func cancelButtonTapped(_ sender: Any) {
+		tictacModel.clearTempMoves()
+	}
+	
 
 	func setupBoard(for mode: String) {
 		// clear existing controller (if applicable)
@@ -74,7 +87,7 @@ class MainViewController: NSViewController {
 			activeBoardController = boardVC
 		} else { // drag
 			let boardVC = DragAndDropViewController(gameModel: self.tictacModel)
-			boardVC.delegate = self
+//			boardVC.delegate = self
 			self.dragAndDropVC = boardVC
 			activeBoardController = boardVC
 		}
@@ -92,6 +105,12 @@ class MainViewController: NSViewController {
 	override func viewDidLoad() {
 		super.viewDidLoad()
 		// Do view setup here.
+
+		// Hide temp-move buttons
+		confirmButton.isHidden = true
+		cancelButton.isHidden = true
+
+		// Subscriber
 		setupSubscribers()
 		setupBoardSubscriber()
 		setupAlertSubscriber()
@@ -161,6 +180,14 @@ class MainViewController: NSViewController {
 				}
 			}
 			.store(in: &cancellables)
+
+		tictacModel.$hasPendingMoves
+			.receive(on: RunLoop.main)
+			.sink { [weak self] hasMoves in
+				self?.confirmButton.isHidden = !hasMoves
+				self?.cancelButton.isHidden = !hasMoves
+			}
+			.store(in: &cancellables)
 	}
 
 	private func setupAlertSubscriber() {
@@ -225,18 +252,6 @@ class MainViewController: NSViewController {
 extension MainViewController: TapBoardDelegate {
 	func didTapButton(at index: Int) {
 		print("Button an Index \(index) wurde im Child getappt!")
-
-		// Ensure timer is running (it should already be from viewDidLoad)
-		if !timerModel.isRunning {
-			timerModel.startTimer(active: tictacModel.activePlayer)
-		}
-		tictacModel.buttonPressed(i: index)
-	}
-}
-
-extension MainViewController: DragAndDropDelegate {
-	func didDropPiece(at index: Int) {
-		print("Spielstein wurde auf Index \(index) gedroppt!")
 
 		// Ensure timer is running (it should already be from viewDidLoad)
 		if !timerModel.isRunning {

@@ -10,6 +10,8 @@
         <customObject id="-2" userLabel="File's Owner" customClass="MainViewController" customModule="TicTacToe_AppKit" customModuleProvider="target">
             <connections>
                 <outlet property="boardContainerView" destination="ACH-Sm-TRB" id="osL-jy-PSF"/>
+                <outlet property="cancelButton" destination="lbg-c8-if5" id="Lly-2D-dvQ"/>
+                <outlet property="confirmButton" destination="YCn-ex-WqW" id="vCK-F5-OK4"/>
                 <outlet property="oScoreBox" destination="wYJ-1f-j0G" id="OeC-EB-0Rk"/>
                 <outlet property="oScoreLabel" destination="knD-Cv-UPp" id="UnC-zc-hZM"/>
                 <outlet property="oTimerLabel" destination="BbJ-A2-E58" id="gQM-lF-oCh"/>
@@ -208,15 +210,37 @@
                     </connections>
                 </button>
                 <customView translatesAutoresizingMaskIntoConstraints="NO" id="ACH-Sm-TRB">
-                    <rect key="frame" x="112" y="96" width="450" height="450"/>
+                    <rect key="frame" x="112" y="152" width="450" height="450"/>
                 </customView>
+                <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="YCn-ex-WqW">
+                    <rect key="frame" x="160" y="108" width="108" height="24"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <buttonCell key="cell" type="push" title="Commit Move" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="zKg-lb-4tF">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="confirmButtonTapped:" target="-2" id="9Td-md-ZAT"/>
+                    </connections>
+                </button>
+                <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="lbg-c8-if5">
+                    <rect key="frame" x="290" y="108" width="102" height="24"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <buttonCell key="cell" type="push" title="Cancel Move" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="MUy-AQ-jiq">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="cancelButtonTapped:" target="-2" id="kA1-dB-8Fc"/>
+                    </connections>
+                </button>
             </subviews>
             <constraints>
                 <constraint firstItem="ACH-Sm-TRB" firstAttribute="leading" secondItem="8v4-hN-FKq" secondAttribute="trailing" constant="-542" id="2LU-bY-lmS"/>
                 <constraint firstAttribute="trailing" secondItem="twK-zO-syU" secondAttribute="trailing" constant="20" id="40i-Zt-PRq"/>
                 <constraint firstItem="JqE-nZ-YfR" firstAttribute="centerX" secondItem="Hz6-mo-xeY" secondAttribute="centerX" id="6Fi-aE-mRH"/>
                 <constraint firstItem="Llj-1q-nIC" firstAttribute="centerX" secondItem="Hz6-mo-xeY" secondAttribute="centerX" id="6eA-eo-MCJ"/>
-                <constraint firstItem="ACH-Sm-TRB" firstAttribute="top" secondItem="l4Q-jj-533" secondAttribute="bottom" constant="30" id="EPq-dO-moQ"/>
+                <constraint firstItem="ACH-Sm-TRB" firstAttribute="top" secondItem="l4Q-jj-533" secondAttribute="bottom" constant="-26" id="EPq-dO-moQ"/>
                 <constraint firstItem="8v4-hN-FKq" firstAttribute="centerY" secondItem="Hz6-mo-xeY" secondAttribute="centerY" constant="411.5" id="FTy-pO-hV8"/>
                 <constraint firstItem="twK-zO-syU" firstAttribute="leading" secondItem="Hz6-mo-xeY" secondAttribute="leading" constant="20" id="IfL-gc-BwN"/>
                 <constraint firstItem="ACH-Sm-TRB" firstAttribute="leading" secondItem="Hz6-mo-xeY" secondAttribute="leading" constant="112" id="JYE-38-8M1"/>
@@ -228,9 +252,9 @@
                 <constraint firstItem="GJg-fS-7w4" firstAttribute="centerX" secondItem="Hz6-mo-xeY" secondAttribute="centerX" id="dek-mx-Z6t"/>
                 <constraint firstItem="l4Q-jj-533" firstAttribute="top" secondItem="JqE-nZ-YfR" secondAttribute="bottom" constant="30" id="h8K-oE-D58"/>
                 <constraint firstItem="l4Q-jj-533" firstAttribute="centerX" secondItem="Hz6-mo-xeY" secondAttribute="centerX" id="liJ-ep-Cxb"/>
-                <constraint firstItem="8v4-hN-FKq" firstAttribute="top" secondItem="ACH-Sm-TRB" secondAttribute="bottom" constant="24" id="nKh-rw-QHp"/>
+                <constraint firstItem="8v4-hN-FKq" firstAttribute="top" secondItem="ACH-Sm-TRB" secondAttribute="bottom" constant="80" id="nKh-rw-QHp"/>
                 <constraint firstItem="8v4-hN-FKq" firstAttribute="leading" secondItem="Hz6-mo-xeY" secondAttribute="leading" constant="20" id="oVs-B2-uWi"/>
-                <constraint firstItem="ACH-Sm-TRB" firstAttribute="centerY" secondItem="Hz6-mo-xeY" secondAttribute="centerY" constant="150.5" id="sHL-F6-IjA"/>
+                <constraint firstItem="ACH-Sm-TRB" firstAttribute="centerY" secondItem="Hz6-mo-xeY" secondAttribute="centerY" constant="94.5" id="sHL-F6-IjA"/>
                 <constraint firstAttribute="trailing" secondItem="8v4-hN-FKq" secondAttribute="trailing" constant="20" id="ynz-Op-nO9"/>
             </constraints>
             <point key="canvasLocation" x="135" y="-174.5"/>

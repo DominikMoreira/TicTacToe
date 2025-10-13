@@ -17,10 +17,21 @@ class DragAndDropCellItem: NSCollectionViewItem {
 		view.wantsLayer = true
     }
 
-	func configure(with player: Player?) {
+	func configure(with player: Player?, isTemporary: Bool = false) {
 		if let player = player {
 			playerLabel.stringValue = player == .X ? "X" : "O"
-			view.layer?.backgroundColor = player == .X ? NSColor.systemBlue.cgColor : NSColor.systemRed.cgColor
+
+			let baseColor = player == .X ? NSColor.systemBlue : NSColor.systemRed
+
+			if isTemporary {
+				// temp move
+				view.layer?.backgroundColor = baseColor.withAlphaComponent(0.75).cgColor
+				playerLabel.textColor = NSColor.lightGray
+			} else {
+				// commited move
+				view.layer?.backgroundColor = baseColor.cgColor
+				playerLabel.textColor = NSColor.white
+			}
 		} else {
 			playerLabel.stringValue = ""
 			view.layer?.backgroundColor = NSColor.white.cgColor

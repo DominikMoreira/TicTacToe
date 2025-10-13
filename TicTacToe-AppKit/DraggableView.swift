@@ -16,18 +16,20 @@ class DraggableView: NSView, NSDraggingSource {
 		return Player(rawValue: playerString)
 	}
 
+	var isDraggable: Bool = true
+
 	// Copy GamePieces
 	func draggingSession(_ session: NSDraggingSession, sourceOperationMaskFor context: NSDraggingContext) -> NSDragOperation {
 		return .copy
 	}
 
 	override func mouseDown(with event: NSEvent) {
+		guard isDraggable else { return }
+		
 		guard let player = self.player else {
 			print("Error: no Player was set. Check the 'Player String' in Interface Builder.")
 			return
 		}
-
-		print("Start dragging for player \(player)")
 
 		// 1. Erstelle das GamePiece-Objekt
 		let gamePiece = GamePiece(player: player, sourceIndex: nil)

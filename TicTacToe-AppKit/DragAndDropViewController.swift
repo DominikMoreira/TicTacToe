@@ -8,14 +8,9 @@
 import Cocoa
 import Combine
 
-protocol DragAndDropDelegate: AnyObject {
-	func didDropPiece(at index: Int)
-}
-
 private let gamePieceDragDataType = NSPasteboard.PasteboardType("com.dominikwunderlich.tictactoe.gamepiece")
 
 class DragAndDropViewController: NSViewController, NSCollectionViewDelegate, NSCollectionViewDataSource {
-	weak var delegate: DragAndDropDelegate?
 
 	@IBOutlet weak var collectionView: NSCollectionView!
 	@IBOutlet var boardBackground: NSView!
@@ -69,6 +64,9 @@ class DragAndDropViewController: NSViewController, NSCollectionViewDelegate, NSC
 		gamePieceBoxPlayerX.layer?.backgroundColor = NSColor.systemBlue.cgColor
 		gamePieceBoxPlayerO.wantsLayer = true
 		gamePieceBoxPlayerO.layer?.backgroundColor = NSColor.systemRed.cgColor
+
+		// call subscribers
+		setupSubscribers()
 	}
 
 	func updateBoard(board: [Player?], tempBoard: [Player?]) {
@@ -82,9 +80,19 @@ class DragAndDropViewController: NSViewController, NSCollectionViewDelegate, NSC
 	func collectionView(_ collectionView: NSCollectionView, itemForRepresentedObjectAt indexPath: IndexPath) -> NSCollectionViewItem {
 		let item = collectionView.makeItem(withIdentifier: NSUserInterfaceItemIdentifier("DragAndDropCellItem"), for: indexPath) as! DragAndDropCellItem
 
-		let player = gameModel.board[indexPath.item]
-
-		item.configure(with: player)
+		// 1. is there a permanent piece
+		if let player = gameModel.board[indexPath.item] {
+			item.configure(with: player, isTemporary: false)
+		}
+		// 2. if not, check if tempPiece is here
+		else if let tempPlayer = gameModel.tempBoard[indexPath.item] {
+			// Diese Zeile ist der Schlüssel!
+			item.configure(with: tempPlayer, isTemporary: true)
+		}
+		// 3. otherwise field is empty
+		else {
+			item.configure(with: nil)
+		}
 
 		return item
 	}
@@ -102,19 +110,41 @@ class DragAndDropViewController: NSViewController, NSCollectionViewDelegate, NSC
 	}
 
 	// Accept Drop
-	func collectionView(_ collectionView: NSCollectionView, acceptDrop
-						draggingInfo: NSDraggingInfo, indexPath: IndexPath,
-						dropOperation: NSCollectionView.DropOperation) -> Bool {
-		guard let data = draggingInfo.draggingPasteboard.data(forType: gamePieceDragDataType),
-			  let gamePiece = try? JSONDecoder().decode(GamePiece.self, from: data) else {
-			return false
-		}
-		if gamePiece.player == gameModel.activePlayer {
-			delegate?.didDropPiece(at: indexPath.item)
-			return true
-		}
+	func collectionView(_ collectionView: NSCollectionView, acceptDrop draggingInfo: NSDraggingInfo, indexPath: IndexPath, dropOperation: NSCollectionView.DropOperation) -> Bool {
 
-		return false
+		// accepDrop calls gameModel.addTempMove() which causes the published var tempBoard to be updated.
+		// The subscriber receives this and calls reloadData (updateBoard). The collectionView creates the new cells
+		// and calls itemForRepresentedObjectAt.
+
+		gameModel.addTempMove(at: indexPath.item)
+
+		return true
+	}
+
+	private func setupSubscribers() {
+		let boardPublisher = gameModel.$board
+		let tempBoardPublisher = gameModel.$tempBoard
+
+		Publishers.Merge(boardPublisher, tempBoardPublisher)
+			.receive(on: RunLoop.main)
+			.sink { [weak self] _ in
+				self?.collectionView.reloadData()
+			}
+			.store(in: &cancellables)
+
+		gameModel.$activePlayer
+			.receive(on: RunLoop.main)
+			.sink { [weak self] activePlayer in
+				let isPlayerXTurn = (activePlayer == .X)
+
+				// Make GamePiece DragBoxes draggable
+				self?.gamePieceBoxPlayerX.isDraggable = isPlayerXTurn
+				self?.gamePieceBoxPlayerO.isDraggable = !isPlayerXTurn
+				// Change opacity to make more visuable which turn it is
+				self?.gamePieceBoxPlayerX.alphaValue = isPlayerXTurn ? 1.0 : 0.5
+				self?.gamePieceBoxPlayerO.alphaValue = !isPlayerXTurn ? 1.0 : 0.5
+			}
+			.store(in: &cancellables)
 	}
 }
 
