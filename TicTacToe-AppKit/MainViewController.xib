@@ -212,34 +212,48 @@
                 <customView translatesAutoresizingMaskIntoConstraints="NO" id="ACH-Sm-TRB">
                     <rect key="frame" x="112" y="152" width="450" height="450"/>
                 </customView>
-                <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="YCn-ex-WqW">
-                    <rect key="frame" x="160" y="108" width="108" height="24"/>
-                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                    <buttonCell key="cell" type="push" title="Commit Move" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="zKg-lb-4tF">
-                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                        <font key="font" metaFont="system"/>
-                    </buttonCell>
-                    <connections>
-                        <action selector="confirmButtonTapped:" target="-2" id="9Td-md-ZAT"/>
-                    </connections>
-                </button>
-                <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="lbg-c8-if5">
-                    <rect key="frame" x="290" y="108" width="102" height="24"/>
-                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                    <buttonCell key="cell" type="push" title="Cancel Move" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="MUy-AQ-jiq">
-                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                        <font key="font" metaFont="system"/>
-                    </buttonCell>
-                    <connections>
-                        <action selector="cancelButtonTapped:" target="-2" id="kA1-dB-8Fc"/>
-                    </connections>
-                </button>
+                <stackView distribution="fillEqually" orientation="horizontal" alignment="top" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="sKV-UH-2Mb">
+                    <rect key="frame" x="228" y="117" width="218" height="27"/>
+                    <subviews>
+                        <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="YCn-ex-WqW">
+                            <rect key="frame" x="0.0" y="3" width="108" height="24"/>
+                            <buttonCell key="cell" type="push" title="Commit Move" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="zKg-lb-4tF">
+                                <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                <font key="font" metaFont="system"/>
+                            </buttonCell>
+                            <color key="bezelColor" name="AccentColor"/>
+                            <connections>
+                                <action selector="confirmButtonTapped:" target="-2" id="9Td-md-ZAT"/>
+                            </connections>
+                        </button>
+                        <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="lbg-c8-if5">
+                            <rect key="frame" x="116" y="3" width="102" height="24"/>
+                            <buttonCell key="cell" type="push" title="Cancel Move" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="MUy-AQ-jiq">
+                                <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                <font key="font" metaFont="system"/>
+                            </buttonCell>
+                            <connections>
+                                <action selector="cancelButtonTapped:" target="-2" id="kA1-dB-8Fc"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                    <visibilityPriorities>
+                        <integer value="1000"/>
+                        <integer value="1000"/>
+                    </visibilityPriorities>
+                    <customSpacing>
+                        <real value="3.4028234663852886e+38"/>
+                        <real value="3.4028234663852886e+38"/>
+                    </customSpacing>
+                </stackView>
             </subviews>
             <constraints>
                 <constraint firstItem="ACH-Sm-TRB" firstAttribute="leading" secondItem="8v4-hN-FKq" secondAttribute="trailing" constant="-542" id="2LU-bY-lmS"/>
+                <constraint firstItem="8v4-hN-FKq" firstAttribute="top" secondItem="sKV-UH-2Mb" secondAttribute="bottom" constant="45" id="3Ev-CW-rH7"/>
                 <constraint firstAttribute="trailing" secondItem="twK-zO-syU" secondAttribute="trailing" constant="20" id="40i-Zt-PRq"/>
                 <constraint firstItem="JqE-nZ-YfR" firstAttribute="centerX" secondItem="Hz6-mo-xeY" secondAttribute="centerX" id="6Fi-aE-mRH"/>
                 <constraint firstItem="Llj-1q-nIC" firstAttribute="centerX" secondItem="Hz6-mo-xeY" secondAttribute="centerX" id="6eA-eo-MCJ"/>
+                <constraint firstItem="sKV-UH-2Mb" firstAttribute="leading" secondItem="Hz6-mo-xeY" secondAttribute="leading" constant="228" id="DIK-43-d7s"/>
                 <constraint firstItem="ACH-Sm-TRB" firstAttribute="top" secondItem="l4Q-jj-533" secondAttribute="bottom" constant="-26" id="EPq-dO-moQ"/>
                 <constraint firstItem="8v4-hN-FKq" firstAttribute="centerY" secondItem="Hz6-mo-xeY" secondAttribute="centerY" constant="411.5" id="FTy-pO-hV8"/>
                 <constraint firstItem="twK-zO-syU" firstAttribute="leading" secondItem="Hz6-mo-xeY" secondAttribute="leading" constant="20" id="IfL-gc-BwN"/>
@@ -251,6 +265,8 @@
                 <constraint firstItem="JqE-nZ-YfR" firstAttribute="centerY" secondItem="Hz6-mo-xeY" secondAttribute="centerY" constant="-303.5" id="dRE-Up-hIn"/>
                 <constraint firstItem="GJg-fS-7w4" firstAttribute="centerX" secondItem="Hz6-mo-xeY" secondAttribute="centerX" id="dek-mx-Z6t"/>
                 <constraint firstItem="l4Q-jj-533" firstAttribute="top" secondItem="JqE-nZ-YfR" secondAttribute="bottom" constant="30" id="h8K-oE-D58"/>
+                <constraint firstItem="sKV-UH-2Mb" firstAttribute="top" secondItem="ACH-Sm-TRB" secondAttribute="bottom" constant="8" symbolic="YES" id="hQb-3C-nDf"/>
+                <constraint firstAttribute="trailing" secondItem="sKV-UH-2Mb" secondAttribute="trailing" constant="228" id="kJx-xP-3ja"/>
                 <constraint firstItem="l4Q-jj-533" firstAttribute="centerX" secondItem="Hz6-mo-xeY" secondAttribute="centerX" id="liJ-ep-Cxb"/>
                 <constraint firstItem="8v4-hN-FKq" firstAttribute="top" secondItem="ACH-Sm-TRB" secondAttribute="bottom" constant="80" id="nKh-rw-QHp"/>
                 <constraint firstItem="8v4-hN-FKq" firstAttribute="leading" secondItem="Hz6-mo-xeY" secondAttribute="leading" constant="20" id="oVs-B2-uWi"/>
@@ -259,6 +275,11 @@
             </constraints>
             <point key="canvasLocation" x="135" y="-174.5"/>
         </customView>
+        <stackView distribution="fill" orientation="horizontal" alignment="top" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" id="pkg-AG-5CG">
+            <rect key="frame" x="0.0" y="0.0" width="200" height="110"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <point key="canvasLocation" x="639" y="-187"/>
+        </stackView>
     </objects>
     <resources>
         <namedColor name="AccentColor">
