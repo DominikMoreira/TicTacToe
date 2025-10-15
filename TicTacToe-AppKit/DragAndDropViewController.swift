@@ -35,7 +35,6 @@ class DragAndDropViewController: NSViewController, NSCollectionViewDelegate, NSC
 	override func viewDidLoad() {
 		super.viewDidLoad()
 		// Do view setup here.
-		print("DragAndDropViewController loaded")
 
 		// Custom View
 		boardBackground.wantsLayer = true

@@ -228,11 +228,9 @@ class MainViewController: NSViewController {
 			timerModel.reset()
 			timerModel.startTimer(active: .X)
 			updateUI()
-			print("DEBUG klicked")
 		}
 		if response == .alertSecondButtonReturn {
 			// REPLAY
-			print("BUTTON REPLAY KLICKED")
 			let events = tictacModel.buildReplayEvents(from: tictacModel.moveHistory)
 			Task { await tictacModel.replaySimple(events: events)}
 
@@ -253,7 +251,6 @@ class MainViewController: NSViewController {
 
 extension MainViewController: TapBoardDelegate {
 	func didTapButton(at index: Int) {
-		print("Button an Index \(index) wurde im Child getappt!")
 
 		// Ensure timer is running (it should already be from viewDidLoad)
 		if !timerModel.isRunning {

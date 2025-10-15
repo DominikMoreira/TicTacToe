@@ -27,8 +27,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 	}
 
 	private func showMainGame(selectedMode: String) {
-		print("Starting game with mode: \(selectedMode)")
-
 		mainViewController = MainViewController()
 		mainViewController.delegate = self
 
@@ -55,7 +53,6 @@ extension AppDelegate: ModeSelectionDelegate {
 
 extension AppDelegate: MainViewControllerDelegate {
 	func didRequestModeSelection() {
-		print("MainViewController requested to show mode selection")
 		showModeSelection()
 	}
 }

@@ -161,7 +161,6 @@ class TicTacModel: ObservableObject {
 	}
 
 	func addTempMove(at index: Int) {
-		print("DEBUG XXX tempMove to index \(index)")
 		guard timerModel.isTimeout == false else {
 			activeAlert = .timeout
 			return
@@ -257,8 +256,6 @@ class TicTacModel: ObservableObject {
 	}
 
 	func handleDrop(of move: GamePiece, at destinationIndex: Int) {
-		print("DEBUG: Gamepiece = \(move), destinationIndex = \(destinationIndex)")
-		print("XXX DEBUG: handledrop")
 		guard timerModel.isTimeout == false else {
 			activeAlert = .timeout
 			return

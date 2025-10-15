@@ -25,7 +25,6 @@ class ModeSelectionViewController: NSViewController {
 
 	@IBAction func confirmSelection(_ sender: Any) {
 		let selectedMode = modeControl.selectedSegment == 0 ? "tap" : "drag"
-		print("Game Mode choosen: \(selectedMode)")
 		delegate?.didSelectMode(mode: selectedMode)
 	}
 
