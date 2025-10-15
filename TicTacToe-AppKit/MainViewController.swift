@@ -168,7 +168,9 @@ class MainViewController: NSViewController {
 
 				// update the label text
 				self.xTimerLabel.stringValue = xFormattedTime
+				self.xTimerLabel.font = NSFont.monospacedSystemFont(ofSize: 28, weight: .bold)
 				self.oTimerLabel.stringValue = oFormattedTime
+				self.oTimerLabel.font = NSFont.monospacedSystemFont(ofSize: 28, weight: .bold)
 
 				// Update text color based on the active player
 				if activePlayer == .X {
