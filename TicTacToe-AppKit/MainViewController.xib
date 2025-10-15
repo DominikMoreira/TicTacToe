@@ -275,11 +275,6 @@
             </constraints>
             <point key="canvasLocation" x="135" y="-174.5"/>
         </customView>
-        <stackView distribution="fill" orientation="horizontal" alignment="top" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" id="pkg-AG-5CG">
-            <rect key="frame" x="0.0" y="0.0" width="200" height="110"/>
-            <autoresizingMask key="autoresizingMask"/>
-            <point key="canvasLocation" x="639" y="-187"/>
-        </stackView>
     </objects>
     <resources>
         <namedColor name="AccentColor">
