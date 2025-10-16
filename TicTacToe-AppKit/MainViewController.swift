@@ -54,7 +54,7 @@ class MainViewController: NSViewController {
 	@IBOutlet weak var xScoreLabel: NSTextField!
 	@IBOutlet weak var oScoreLabel: NSTextField!
 	@IBOutlet weak var scoreBox: NSBox!
-
+	@IBOutlet weak var resetButton: NSButton!
 	@IBOutlet weak var confirmButton: NSButton!
 	@IBOutlet weak var cancelButton: NSButton!
 	
@@ -127,6 +127,10 @@ class MainViewController: NSViewController {
 		// Start timer with Player X when main game appears
 		timerModel.reset()
 		timerModel.startTimer(active: .X)
+
+		// update Elements-UI
+		styleLabel(statusLabel)
+		styleButton(resetButton)
 	}
 
 	// Update UI
@@ -246,6 +250,33 @@ class MainViewController: NSViewController {
 				self?.updateUI()
 			}
 			.store(in: &cancellables)
+	}
+
+	private func styleLabel(_ label: NSTextField) {
+		label.alignment = .center
+
+		label.layer?.cornerRadius = 8
+		label.layer?.backgroundColor = NSColor.systemBlue.withAlphaComponent(0.1).cgColor
+		label.layer?.masksToBounds = false
+
+		label.layer?.shadowColor = NSColor.black.cgColor
+		label.layer?.shadowOffset = CGSize(width: 0, height: -1)
+		label.layer?.shadowOpacity = 0.2
+		label.layer?.shadowRadius = 3
+	}
+
+	private func styleButton(_ button: NSButton) {
+		button.wantsLayer = true
+		guard let layer = button.layer else { return }
+		
+		layer.cornerRadius = 8
+		layer.backgroundColor = NSColor.lightGray.cgColor
+		layer.masksToBounds = false
+
+		layer.shadowColor = NSColor.black.cgColor
+		layer.shadowOffset = CGSize(width: 0, height: -1)
+		layer.shadowOpacity = 0.1
+		layer.shadowRadius = 3
 	}
 }
 
