@@ -12,22 +12,42 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
 	@IBOutlet var window: NSWindow!
 
-	private var mainViewController: MainViewController!
-	private var modeSelectionViewController: ModeSelectionViewController!
+	private let scoreModel: ScoreModel
+	private let timerModel: TimerModel
+	private let ticTacModel: TicTacModel
+
+//	private var mainViewController: MainViewController!
+//	private var modeSelectionViewController: ModeSelectionViewController!
+
+	override init() {
+		let score = ScoreModel()
+		let timer = TimerModel()
+		let ticTac = TicTacModel(scoreModel: score, timerModel: timer)
+
+		self.scoreModel = score
+		self.timerModel = timer
+		self.ticTacModel = ticTac
+
+		super.init()
+	}
 
 	func applicationDidFinishLaunching(_ aNotification: Notification) {
 		showModeSelection()
 	}
 
 	private func showModeSelection() {
-		modeSelectionViewController = ModeSelectionViewController()
+		let modeSelectionViewController = ModeSelectionViewController()
 		modeSelectionViewController.delegate = self
 		window.contentViewController = modeSelectionViewController
 		window.title = "Choose Mode"
 	}
 
 	private func showMainGame(selectedMode: String) {
-		mainViewController = MainViewController()
+		let mainViewController = MainViewController(
+			tictacModel: self.ticTacModel,
+			scoreModel: self.scoreModel,
+			timerModel: self.timerModel
+		)
 		mainViewController.delegate = self
 
 		window.contentViewController = mainViewController

@@ -9,9 +9,30 @@ import SwiftUI
 
 @main
 struct TicTacToeApp: App {
+
+	// create models here
+	private let scoreModel: ScoreModel
+	private let timerModel: TimerModel
+	private let ticTacModel: TicTacModel
+
+	// init
+	init() {
+		let score = ScoreModel()
+		let timer = TimerModel()
+		let tictac = TicTacModel(scoreModel: score, timerModel: timer)
+
+		self.scoreModel = score
+		self.timerModel = timer
+		self.ticTacModel = tictac
+	}
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ContentView(
+				scoreProvider: scoreModel,
+				tictacModel: ticTacModel,
+				timerModel: timerModel
+			)
         }
     }
 }

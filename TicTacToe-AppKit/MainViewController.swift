@@ -13,21 +13,21 @@ protocol MainViewControllerDelegate: AnyObject {
 
 class MainViewController: NSViewController {
 	weak var delegate: MainViewControllerDelegate?
-	private let scoreModel: ScoreModel
-	private let tictacModel: TicTacModel
-	let timerModel: TimerModel
 
-	init() {
-		// create BusinessLogic Models
-		self.scoreModel = ScoreModel()
-		self.timerModel = TimerModel(startingSeconds: 60)
-		self.tictacModel = TicTacModel(scoreModel: self.scoreModel, timerModel: self.timerModel)
+	private let scoreModel: any ScoreProviding
+	private let tictacModel: TicTacModel
+	private let timerModel: TimerModel
+
+	init(tictacModel: TicTacModel, scoreModel: any ScoreProviding, timerModel: TimerModel) {
+		// injected businesslogic --> from AppDelegate
+		self.scoreModel = scoreModel
+		self.timerModel = timerModel
+		self.tictacModel = tictacModel
 
 		// call init of app delegate?
-		super.init(nibName: nil, bundle: nil)
+		super.init(nibName: "MainViewController", bundle: nil)
 	}
 
-	@available(*, unavailable)
 	required init?(coder: NSCoder) {
 		fatalError("...")
 	}

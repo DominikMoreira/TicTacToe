@@ -16,6 +16,12 @@ enum Player: String, Codable {
 	case O
 }
 
+// Translates Player from Swift to ObjC and vice versa
+@objc public enum PlayerObject: Int, Codable {
+	case X
+	case O
+}
+
 enum ReplayEvent {
 	case tempPlace(index: Int, player: Player)
 	case remove(index: Int)
