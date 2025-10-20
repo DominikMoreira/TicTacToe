@@ -21,7 +21,6 @@
 			membershipExceptions = (
 				Model/GameLogic.swift,
 				Model/GameModels.swift,
-				Model/ScoreModel.swift,
 				Model/ScoreModelObjC.m,
 				Model/TimerModel.swift,
 			);

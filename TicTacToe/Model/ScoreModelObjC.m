@@ -21,16 +21,30 @@ NS_ASSUME_NONNULL_BEGIN
 }
 
 - (void)addScore:(NSInteger)playerValue {
+
+	[self willChangeValueForKey:@"xWins"];
+	[self willChangeValueForKey:@"oWins"];
+
 	if (playerValue == 0) {
 		self.xWins++;
 	} else if (playerValue == 1) {
 		self.oWins++;
 	}
+
+	[self didChangeValueForKey:@"xWins"];
+	[self didChangeValueForKey:@"oWins"];
+
 }
 
 - (void)resetScores {
+	[self willChangeValueForKey:@"xWins"];
+	[self willChangeValueForKey:@"oWins"];
+
 	self.xWins = 0;
 	self.oWins = 0;
+
+	[self didChangeValueForKey:@"xWins"];
+	[self didChangeValueForKey:@"oWins"];
 }
 
 @end

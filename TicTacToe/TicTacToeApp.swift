@@ -11,13 +11,13 @@ import SwiftUI
 struct TicTacToeApp: App {
 
 	// create models here
-	private let scoreModel: ScoreModel
+	private let scoreModel: ScoreModelObjC
 	private let timerModel: TimerModel
 	private let ticTacModel: TicTacModel
 
 	// init
 	init() {
-		let score = ScoreModel()
+		let score = ScoreModelObjC()
 		let timer = TimerModel()
 		let tictac = TicTacModel(scoreModel: score, timerModel: timer)
 

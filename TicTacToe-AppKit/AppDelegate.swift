@@ -12,7 +12,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
 	@IBOutlet var window: NSWindow!
 
-	private let scoreModel: ScoreModel
+	private let scoreModel: ScoreModelObjC
 	private let timerModel: TimerModel
 	private let ticTacModel: TicTacModel
 
@@ -20,7 +20,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 //	private var modeSelectionViewController: ModeSelectionViewController!
 
 	override init() {
-		let score = ScoreModel()
+		let score = ScoreModelObjC()
 		let timer = TimerModel()
 		let ticTac = TicTacModel(scoreModel: score, timerModel: timer)
 

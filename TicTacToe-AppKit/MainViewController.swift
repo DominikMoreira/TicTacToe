@@ -14,11 +14,11 @@ protocol MainViewControllerDelegate: AnyObject {
 class MainViewController: NSViewController {
 	weak var delegate: MainViewControllerDelegate?
 
-	private let scoreModel: any ScoreProviding
+	private let scoreModel: ScoreModelObjC
 	private let tictacModel: TicTacModel
 	private let timerModel: TimerModel
 
-	init(tictacModel: TicTacModel, scoreModel: any ScoreProviding, timerModel: TimerModel) {
+	init(tictacModel: TicTacModel, scoreModel: ScoreModelObjC, timerModel: TimerModel) {
 		// injected businesslogic --> from AppDelegate
 		self.scoreModel = scoreModel
 		self.timerModel = timerModel

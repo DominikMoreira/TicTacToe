@@ -8,16 +8,16 @@
 import SwiftUI
 import ConfettiSwiftUI
 
-struct ContentView<ScoreProvider: ScoreProviding>: View {
+struct ContentView: View {
 	@State private var confettiCount: Int = 0
 	@State private var inputMode: InputMode = .tap
 
 	// State objects
-	@StateObject private var score: ScoreProvider
+	@StateObject private var score: ScoreModelObjC
 	@StateObject private var ticTac: TicTacModel
 	@StateObject private var timer: TimerModel
 
-	init(scoreProvider: ScoreProvider, tictacModel: TicTacModel, timerModel: TimerModel) {
+	init(scoreProvider: ScoreModelObjC, tictacModel: TicTacModel, timerModel: TimerModel) {
 		// connect to state objects
 		_score = StateObject(wrappedValue: scoreProvider)
 		_ticTac = StateObject(wrappedValue: tictacModel)

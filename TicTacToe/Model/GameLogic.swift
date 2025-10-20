@@ -14,7 +14,7 @@ import Combine
 @MainActor
 class TicTacModel: ObservableObject {
 	// Models
-	private let scoreModel: any ScoreProviding
+	private let scoreModel: ScoreModelObjC
 	let timerModel: TimerModel
 
 	// Subscriptions
@@ -39,7 +39,7 @@ class TicTacModel: ObservableObject {
 	var onFirstMove: (() -> Void)?
 	private var hasStarted: Bool = false
 
-	init(scoreModel: any ScoreProviding, timerModel: TimerModel) {
+	init(scoreModel: ScoreModelObjC, timerModel: TimerModel) {
 		self.scoreModel = scoreModel
 		self.timerModel = timerModel
 
@@ -139,7 +139,7 @@ class TicTacModel: ObservableObject {
 			didCelebrate = true
 			confettiCount += 1
 			let playerForObjC: PlayerObject = (self.activePlayer == .X) ? .X : .O
-			scoreModel.addScore(for: playerForObjC)
+			scoreModel.addScore(playerForObjC.rawValue)
 		}
 		return won
 	}
