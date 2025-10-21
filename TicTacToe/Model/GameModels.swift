@@ -74,8 +74,3 @@ enum GameAlert: Identifiable {
 		}
 	}
 }
-
-// Sage dem Swift-Compiler, dass er die KVO-Benachrichtigungen von ScoreModelObjC
-// als "beobachtbar" im Sinne von Combine/SwiftUI interpretieren soll.
-extension ScoreModelObjC: ObservableObject {}
-
