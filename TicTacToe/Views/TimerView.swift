@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct TimerView: View {
-	@ObservedObject var clock: TimerModel
+	@ObservedObject var clock: TimerModelSwiftAdapter
 
 	private func toMinuteSecond(_ s: Int) -> String {
 		let minutes = s / 60

@@ -12,17 +12,20 @@ struct TicTacToeApp: App {
 
 	// create models here
 	private let scoreModel: ScoreModelObjC
-	private let timerModel: TimerModel
+	private let timerModel: TimerModelSwiftAdapter
 	private let ticTacModel: TicTacModel
 
 	// init
 	init() {
 		let score = ScoreModelObjC()
-		let timer = TimerModel()
-		let tictac = TicTacModel(scoreModel: score, timerModel: timer)
+
+		let objcTimer = TimerModelObjC()
+		let adapterTimer = TimerModelSwiftAdapter(timerModel: objcTimer)
+
+		let tictac = TicTacModel(scoreModel: score, timerModel: adapterTimer)
 
 		self.scoreModel = score
-		self.timerModel = timer
+		self.timerModel = adapterTimer
 		self.ticTacModel = tictac
 	}
 

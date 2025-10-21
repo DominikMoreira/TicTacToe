@@ -16,9 +16,9 @@ class MainViewController: NSViewController {
 
 	private let scoreModel: ScoreModelObjC
 	private let tictacModel: TicTacModel
-	private let timerModel: TimerModel
+	private let timerModel: TimerModelSwiftAdapter
 
-	init(tictacModel: TicTacModel, scoreModel: ScoreModelObjC, timerModel: TimerModel) {
+	init(tictacModel: TicTacModel, scoreModel: ScoreModelObjC, timerModel: TimerModelSwiftAdapter) {
 		// injected businesslogic --> from AppDelegate
 		self.scoreModel = scoreModel
 		self.timerModel = timerModel
@@ -127,7 +127,7 @@ class MainViewController: NSViewController {
 
 		// Start timer with Player X when main game appears
 		timerModel.reset()
-		timerModel.startTimer(active: .X)
+		timerModel.startTimer(for: .X)
 
 		// update Elements-UI
 		styleLabel(statusLabel)
@@ -231,7 +231,7 @@ class MainViewController: NSViewController {
 			// NEW GAME
 			tictacModel.resetGame()
 			timerModel.reset()
-			timerModel.startTimer(active: .X)
+			timerModel.startTimer(for: .X)
 			updateUI()
 		}
 		if response == .alertSecondButtonReturn {
@@ -286,7 +286,7 @@ extension MainViewController: TapBoardDelegate {
 
 		// Ensure timer is running (it should already be from viewDidLoad)
 		if !timerModel.isRunning {
-			timerModel.startTimer(active: tictacModel.activePlayer)
+			timerModel.startTimer(for: tictacModel.activePlayer)
 		}
 		tictacModel.buttonPressed(i: index)
 	}

@@ -10,14 +10,13 @@ import ConfettiSwiftUI
 
 struct ContentView: View {
 	@State private var confettiCount: Int = 0
-	@State private var inputMode: InputMode = .tap
 
 	// State objects
 	@StateObject private var score: ScoreModelObjC
 	@StateObject private var ticTac: TicTacModel
-	@StateObject private var timer: TimerModel
+	@StateObject private var timer: TimerModelSwiftAdapter
 
-	init(scoreProvider: ScoreModelObjC, tictacModel: TicTacModel, timerModel: TimerModel) {
+	init(scoreProvider: ScoreModelObjC, tictacModel: TicTacModel, timerModel: TimerModelSwiftAdapter) {
 		// connect to state objects
 		_score = StateObject(wrappedValue: scoreProvider)
 		_ticTac = StateObject(wrappedValue: tictacModel)
@@ -25,7 +24,7 @@ struct ContentView: View {
 
 		// start timer via tictac
 		tictacModel.onFirstMove = { [weak timerModel] in
-			timerModel?.startTimer(active: .X)
+			timerModel?.startTimer(for: .X)
 		}
 	}
 	
@@ -72,7 +71,7 @@ struct ContentView: View {
 							ticTac.resetGame()
 							score.resetScores()
 							timer.reset()
-							timer.startTimer(active: .X)
+							timer.startTimer(for: .X)
 
 							ticTac.selectedGameMode = nil
 							ticTac.isShowingModeSelector = true
@@ -94,7 +93,7 @@ struct ContentView: View {
 		// Start clock with player x
 		.onAppear {
 			guard !timer.isRunning else { return }
-			timer.startTimer(active: .X)
+			timer.startTimer(for: .X)
 		}
 
 		// Toggle clock
@@ -111,7 +110,7 @@ struct ContentView: View {
 					primaryButton: .default(Text("New Game")) {
 						ticTac.resetGame()
 						timer.reset()
-						timer.startTimer(active: .X)
+						timer.startTimer(for: .X)
 					},
 					secondaryButton: .default(Text("Replay")) {
 						let events = ticTac.buildReplayEvents(from: ticTac.moveHistory)
@@ -130,7 +129,7 @@ struct ContentView: View {
 					dismissButton: .default(Text("New Game")) {
 						ticTac.resetGame()
 						timer.reset()
-						timer.startTimer(active: .X)
+						timer.startTimer(for: .X)
 					}
 				)
 			}

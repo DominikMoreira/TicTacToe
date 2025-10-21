@@ -23,6 +23,8 @@
 				Model/GameModels.swift,
 				Model/ScoreModelObjC.m,
 				Model/TimerModel.swift,
+				Model/TimerModelObjC.m,
+				Model/TimerModelSwiftAdapter.swift,
 			);
 			target = 8A300E9A2E8193F00035DDF2 /* TicTacToe-AppKit */;
 		};

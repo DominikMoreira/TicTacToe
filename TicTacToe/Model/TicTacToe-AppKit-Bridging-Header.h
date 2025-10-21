@@ -4,3 +4,5 @@
 
 #import "ScoreModelObjC.h"
 #import "ScoreDataProtocol.h"
+#import "TimerModelObjC.h"
+#import "TimerModelProtocol.h"

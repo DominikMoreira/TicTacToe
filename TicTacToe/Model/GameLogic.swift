@@ -15,7 +15,7 @@ import Combine
 class TicTacModel: ObservableObject {
 	// Models
 	private let scoreModel: ScoreModelObjC
-	let timerModel: TimerModel
+	let timerModel: TimerModelObjC
 
 	// Subscriptions
 	private var cancellables = Set<AnyCancellable>()
@@ -39,19 +39,19 @@ class TicTacModel: ObservableObject {
 	var onFirstMove: (() -> Void)?
 	private var hasStarted: Bool = false
 
-	init(scoreModel: ScoreModelObjC, timerModel: TimerModel) {
+	init(scoreModel: ScoreModelObjC, timerModel: TimerModelObjC) {
 		self.scoreModel = scoreModel
 		self.timerModel = timerModel
 
-		// Observe timer timeout and surface as game alert
-		self.timerModel.$isTimeout
-			.removeDuplicates()
-			.filter { $0 }
-			.sink { [weak self] _ in
-				guard let self else { return }
-				self.activeAlert = .timeout
-			}
-			.store(in: &cancellables)
+//		// Observe timer timeout and surface as game alert
+//		self.timerModel.$isTimeout
+//			.removeDuplicates()
+//			.filter { $0 }
+//			.sink { [weak self] _ in
+//				guard let self else { return }
+//				self.activeAlert = .timeout
+//			}
+//			.store(in: &cancellables)
 	}
 
 	// Button pressed
@@ -121,7 +121,7 @@ class TicTacModel: ObservableObject {
 		hasStarted = false
 		hasPendingMoves = false
 		moveHistory.removeAll()
-		timerModel.isTimeout = false
+		timerModel.reset()
 		activeAlert = nil
 	}
 
