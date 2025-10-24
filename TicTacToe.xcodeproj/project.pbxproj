@@ -22,7 +22,6 @@
 				Model/GameLogic.swift,
 				Model/GameModels.swift,
 				Model/ScoreModelObjC.m,
-				Model/TimerModel.swift,
 				Model/TimerModelObjC.m,
 				Model/TimerModelSwiftAdapter.swift,
 			);
