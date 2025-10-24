@@ -20,7 +20,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic) BOOL isRunning;
 @property (nonatomic) BOOL isTimeout;
-@property (nonatomic) Player current;
+@property (nonatomic) PlayerObject current;
 @property (nonatomic) NSInteger xRemaining;
 @property (nonatomic) NSInteger oRemaining;
 
@@ -49,7 +49,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 #pragma mark - Public Methods
 
-- (void)startTimer:(Player)player {
+- (void)startTimer:(PlayerObject)player {
 	if (self.isRunning) return;
 
 	self.current = player;
@@ -68,10 +68,10 @@ NS_ASSUME_NONNULL_BEGIN
 }
 
 - (void)switchPlayer {
-	if (self.current == PlayerX) {
-		self.current = PlayerO;
+	if (self.current == PlayerObjectX) {
+		self.current = PlayerObjectO;
 	} else {
-		self.current = PlayerX;
+		self.current = PlayerObjectX;
 	}
 	[self.delegate timerDidChangeState:self];
 }
@@ -81,7 +81,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 	self.xRemaining = _startingSeconds;
 	self.oRemaining = _startingSeconds;
-	self.current = PlayerX;
+	self.current = PlayerObjectX;
 	self.isTimeout = NO;
 
 	[self.delegate timerDidChangeState:self];
@@ -101,7 +101,7 @@ NS_ASSUME_NONNULL_BEGIN
 		if (!strongSelf) return;
 
 		// Logik: Zeit herunterzählen
-		if (strongSelf.current == PlayerX) {
+		if (strongSelf.current == PlayerObjectX) {
 			strongSelf.xRemaining = MAX(0, strongSelf.xRemaining - 1);
 		} else {
 			strongSelf.oRemaining = MAX(0, strongSelf.oRemaining - 1);

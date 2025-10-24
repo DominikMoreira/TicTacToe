@@ -15,43 +15,43 @@ import Combine
 class TicTacModel: ObservableObject {
 	// Models
 	private let scoreModel: ScoreModelObjC
-	let timerModel: TimerModelObjC
+	let timerModel: TimerModelSwiftAdapter
 
 	// Subscriptions
 	private var cancellables = Set<AnyCancellable>()
 
 	// UI/session state moved from ContentView
-	@Published var selectedGameMode: InputMode? = nil
+	@Published var selectedGameMode: ObjCInputMode? = nil
 	@Published var isShowingModeSelector: Bool = true
 
-	@Published var board:[Player?] = Array(repeating: nil, count: 9) // nil is either X or O, whenever a user presses a button
-	@Published var activePlayer:Player = .X // Durch @Published wird bei einer Wertänderung ein Ereignis ausgesendet, auf das SwiftUI reagieren kann und die View neu zeichnet.
-	@Published var winner:Player? = nil
+	@Published var board:[PlayerObject?] = Array(repeating: nil, count: 9) // nil is either X or O, whenever a user presses a button
+	@Published var activePlayer:PlayerObject = .X // Durch @Published wird bei einer Wertänderung ein Ereignis ausgesendet, auf das SwiftUI reagieren kann und die View neu zeichnet.
+	@Published var winner:PlayerObject? = nil
 	@Published var hasWon:Bool = false
 	@Published var isDrawFlag:Bool = false
 	@Published var confettiCount : Int = 0
-	@Published var tempBoard: [Player?] = Array(repeating: nil, count: 9)
+	@Published var tempBoard: [PlayerObject?] = Array(repeating: nil, count: 9)
 	@Published var hasPendingMoves: Bool = false
-	@Published var moveHistory: [(index: Int, player: Player)] = []
+	@Published var moveHistory: [(index: Int, player: PlayerObject)] = []
 	@Published var activeAlert: GameAlert? = nil // new alert refactor
 
 	var didCelebrate = false
 	var onFirstMove: (() -> Void)?
 	private var hasStarted: Bool = false
 
-	init(scoreModel: ScoreModelObjC, timerModel: TimerModelObjC) {
+	init(scoreModel: ScoreModelObjC, timerModel: TimerModelSwiftAdapter) {
 		self.scoreModel = scoreModel
 		self.timerModel = timerModel
 
-//		// Observe timer timeout and surface as game alert
-//		self.timerModel.$isTimeout
-//			.removeDuplicates()
-//			.filter { $0 }
-//			.sink { [weak self] _ in
-//				guard let self else { return }
-//				self.activeAlert = .timeout
-//			}
-//			.store(in: &cancellables)
+		// Observe timer timeout and surface as game alert
+		self.timerModel.$isTimeout
+			.removeDuplicates()
+			.filter { $0 }
+			.sink { [weak self] _ in
+				guard let self else { return }
+				self.activeAlert = .timeout
+			}
+			.store(in: &cancellables)
 	}
 
 	// Button pressed
@@ -144,7 +144,7 @@ class TicTacModel: ObservableObject {
 		return won
 	}
 
-	func isDraw(board: [Player?]) -> Bool {
+	func isDraw(board: [PlayerObject?]) -> Bool {
 		let full = board.allSatisfy { $0 != nil }
 		return full
 	}
@@ -204,7 +204,7 @@ class TicTacModel: ObservableObject {
 	}
 
 	// build events from history
-	func buildReplayEvents(from moveHistory: [(index: Int, player: Player)]) -> [ReplayEvent] {
+	func buildReplayEvents(from moveHistory: [(index: Int, player: PlayerObject)]) -> [ReplayEvent] {
 		var events: [ReplayEvent] = []
 		var i = 0
 

@@ -1,0 +1,23 @@
+//
+//  SharedEnums.h
+//  TicTacToe
+//
+//  Created by Dominik Wunderlich on 23.10.25.
+//
+
+#ifndef SharedEnums_h
+#define SharedEnums_h
+
+#import <Foundation/Foundation.h>
+
+typedef NS_ENUM(NSInteger, PlayerObject) {
+	PlayerObjectX,
+	PlayerObjectO
+};
+
+typedef NS_ENUM(NSInteger, ObjCInputMode) {
+	ObjCInputModeTap,
+	ObjCInputModeDrag
+};
+
+#endif /* SharedEnums_h */

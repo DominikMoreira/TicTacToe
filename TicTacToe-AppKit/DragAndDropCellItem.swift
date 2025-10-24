@@ -17,7 +17,7 @@ class DragAndDropCellItem: NSCollectionViewItem {
 		view.wantsLayer = true
     }
 
-	func configure(with player: Player?, isTemporary: Bool = false) {
+	func configure(with player: PlayerObject?, isTemporary: Bool = false) {
 		if let player = player {
 			playerLabel.stringValue = player == .X ? "X" : "O"
 

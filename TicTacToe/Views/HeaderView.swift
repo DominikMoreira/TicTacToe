@@ -10,8 +10,8 @@ import SwiftUI
 struct HeaderView: View {
 	let xWins: Int
 	let oWins: Int
-	let activePlayer: Player
-	let inputMode: InputMode
+	let activePlayer: PlayerObject
+	let inputMode: ObjCInputMode
 
 	var body: some View {
 		VStack(spacing: 8) {
@@ -34,6 +34,7 @@ struct HeaderView: View {
 						Text("Drag X")
 							.font(.caption)
 							.foregroundColor(.secondary)
+
 					}
 
 

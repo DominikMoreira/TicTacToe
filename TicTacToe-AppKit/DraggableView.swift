@@ -12,8 +12,20 @@ private let gamePieceDragDataType = NSPasteboard.PasteboardType("com.dominikwund
 class DraggableView: NSView, NSDraggingSource {
 	@IBInspectable var playerString: String = ""
 
-	private var player: Player? {
-		return Player(rawValue: playerString)
+	private var player: PlayerObject? {
+		// Try numeric mapping first (e.g., "0" -> .X, "1" -> .O)
+		if let intValue = Int(playerString) {
+			return PlayerObject(rawValue: intValue)
+		}
+		// Fallback to symbolic mapping (e.g., "X" or "O")
+		switch playerString.trimmingCharacters(in: .whitespacesAndNewlines).uppercased() {
+		case "X":
+			return .X
+		case "O":
+			return .O
+		default:
+			return nil
+		}
 	}
 
 	var isDraggable: Bool = true

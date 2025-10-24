@@ -6,6 +6,7 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "SharedEnums.h"
 #import "TimerModelProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN

@@ -30,7 +30,7 @@ class TapBoardViewController: NSViewController {
 		delegate?.didTapButton(at: sender.tag)
 	}
 
-	func updateBoard(board: [Player?], tempBoard: [Player?]) {
+	func updateBoard(board: [PlayerObject?], tempBoard: [PlayerObject?]) {
 		for i in 0..<board.count {
 			guard let button = self.view.viewWithTag(i) as? NSButton else { continue }
 

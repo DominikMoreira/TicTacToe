@@ -9,7 +9,7 @@ import SwiftUI
 
 struct BoardView: View {
 	@ObservedObject var TicTac: TicTacModel
-	let inputMode: InputMode
+	let inputMode: ObjCInputMode
 	let onTap: (Int) -> Void
 
 	private let spacing: CGFloat = 0

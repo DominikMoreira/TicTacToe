@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct StatusView: View {
-	let activePlayer: Player
+	let activePlayer: PlayerObject
 	
 	var body: some View {
 		Text("Player \(activePlayer) turn")

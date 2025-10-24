@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct GameModeSelectionView: View {
-	@Binding var selectedMode: InputMode?
+	@Binding var selectedMode: ObjCInputMode?
 	@Binding var isPresented: Bool
 
 	var body: some View {

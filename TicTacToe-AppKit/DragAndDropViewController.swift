@@ -68,7 +68,7 @@ class DragAndDropViewController: NSViewController, NSCollectionViewDelegate, NSC
 		setupSubscribers()
 	}
 
-	func updateBoard(board: [Player?], tempBoard: [Player?]) {
+	func updateBoard(board: [PlayerObject?], tempBoard: [PlayerObject?]) {
 		collectionView.reloadData()
 	}
 
