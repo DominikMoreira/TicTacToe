@@ -11,12 +11,6 @@ import UniformTypeIdentifiers
 // AppKit
 import Combine
 
-enum ReplayEvent {
-	case tempPlace(index: Int, player: PlayerObject)
-	case remove(index: Int)
-	case place(index: Int, player: PlayerObject)
-}
-
 nonisolated struct GamePiece: Codable {
 	var player: PlayerObject
 	var sourceIndex: Int?

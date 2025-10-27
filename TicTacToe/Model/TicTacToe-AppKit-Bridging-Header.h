@@ -7,3 +7,7 @@
 #import "ScoreDataProtocol.h"
 #import "TimerModelObjC.h"
 #import "TimerModelProtocol.h"
+#import "ReplayEvent.h"
+#import "PlaceEvent.h"
+#import "RemoveEvent.h"
+#import "TempPlaceEvent.h"

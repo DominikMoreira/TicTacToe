@@ -21,7 +21,11 @@
 			membershipExceptions = (
 				Model/GameLogic.swift,
 				Model/GameModels.swift,
+				Model/PlaceEvent.m,
+				Model/RemoveEvent.m,
+				Model/ReplayEvent.m,
 				Model/ScoreModelObjC.m,
+				Model/TempPlaceEvent.m,
 				Model/TimerModelObjC.m,
 				Model/TimerModelSwiftAdapter.swift,
 			);

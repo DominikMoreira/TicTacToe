@@ -218,16 +218,16 @@ class TicTacModel: ObservableObject {
 				if cur.player == next.player {
 					// same person = tempMove
 					if cur.index != next.index {
-						events.append(.tempPlace(index: cur.index, player: cur.player))
-						events.append(.remove(index: cur.index))
+						events.append(TempPlaceEvent(index: cur.index, player: cur.player))
+						events.append(RemoveEvent(index: cur.index))
 					}
-					events.append(.place(index: next.index, player: next.player))
+					events.append(PlaceEvent(index: next.index, player: next.player))
 					i += 2
 					continue
 				}
 			}
 			// regular move: player toggled
-			events.append(.place(index: cur.index, player: cur.player))
+			events.append(PlaceEvent(index: cur.index, player: cur.player))
 			i += 1
 		}
 		return events
@@ -243,14 +243,15 @@ class TicTacModel: ObservableObject {
 			try? await Task.sleep(for: .seconds(0.5))
 
 			withAnimation(.easeInOut(duration: 0.25)) {
-				switch ev {
-				case .tempPlace(let idx, let player):
-					tempBoard[idx] = player
-				case .remove(let idx):
-					tempBoard[idx] = nil
-				case .place(let idx, let player):
-					tempBoard[idx] = nil
-					board[idx] = player
+				if let tempPlaceEvent = ev as? TempPlaceEvent {
+					tempBoard[tempPlaceEvent.index] = tempPlaceEvent.player
+
+				} else if let removeEvent = ev as? RemoveEvent {
+					tempBoard[removeEvent.index] = nil
+
+				} else if let placeEvent = ev as? PlaceEvent {
+					tempBoard[placeEvent.index] = nil
+					board[placeEvent.index] = placeEvent.player
 				}
 			}
 		}
