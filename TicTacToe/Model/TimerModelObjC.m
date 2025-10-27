@@ -42,11 +42,6 @@ NS_ASSUME_NONNULL_BEGIN
 	return self;
 }
 
-// Cleanup method if object is deleted
-- (void)dealloc {
-	[_timer invalidate];
-}
-
 #pragma mark - Public Methods
 
 - (void)startTimer:(PlayerObject)player {
@@ -62,8 +57,8 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)pause {
 	if (!self.isRunning) return;
 	self.isRunning = NO;
-	_timer = nil;
 	[_timer invalidate];
+	_timer = nil;
 	[self.delegate timerDidChangeState:self];
 }
 
