@@ -125,9 +125,8 @@ class MainViewController: NSViewController {
 		oScoreBox.fillColor = NSColor(calibratedRed: 1.0, green: 0.85, blue: 0.85, alpha: 1.0)
 		oScoreBox.cornerRadius = 10.0
 
-		// Start timer with Player X when main game appears
+		// Initialize timer state; the subscriber on activePlayer will start/switch as needed.
 		timerModel.reset()
-		timerModel.startTimer(for: .X)
 
 		// update Elements-UI
 		styleLabel(statusLabel)
@@ -153,12 +152,19 @@ class MainViewController: NSViewController {
 	}
 
 	private func setupSubscribers() {
-		// Keep TimerModel's current player in sync with game model's activePlayer
 		tictacModel.$activePlayer
-			.removeDuplicates()
 			.receive(on: RunLoop.main)
 			.sink { [weak self] newPlayer in
-				self?.timerModel.current = newPlayer
+				guard let self = self else { return }
+
+				if self.timerModel.isRunning {
+					// Only switch if different to avoid unnecessary delegate churn
+					if self.timerModel.current != newPlayer {
+						self.timerModel.switchPlayer()
+					}
+				} else {
+					self.timerModel.startTimer(for: newPlayer)
+				}
 			}
 			.store(in: &cancellables)
 

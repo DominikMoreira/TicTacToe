@@ -15,7 +15,7 @@ final class TimerModelSwiftAdapter: NSObject, ObservableObject, TimerModelDelega
 	// @Published Properties für die SwiftUI-View
 	@Published var isRunning: Bool = false
 	@Published var isTimeout: Bool = false
-	@Published var current: PlayerObject = .X
+	@Published private(set) var current: PlayerObject = .X
 	@Published var xRemaining: Int = 0
 	@Published var oRemaining: Int = 0
 
