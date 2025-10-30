@@ -8,7 +8,7 @@
 import Cocoa
 import Combine
 
-private let gamePieceDragDataType = NSPasteboard.PasteboardType("com.dominikwunderlich.tictactoe.gamepiece")
+private let gamePieceDragDataType = NSPasteboard.PasteboardType("com.tictactoe.gamepiece")
 
 class DragAndDropViewController: NSViewController, NSCollectionViewDelegate, NSCollectionViewDataSource {
 

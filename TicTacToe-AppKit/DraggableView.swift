@@ -7,7 +7,7 @@
 
 import Cocoa
 
-private let gamePieceDragDataType = NSPasteboard.PasteboardType("com.dominikwunderlich.tictactoe.gamepiece")
+private let gamePieceDragDataType = NSPasteboard.PasteboardType("com.tictactoe.gamepiece")
 
 class DraggableView: NSView, NSDraggingSource {
 	@IBInspectable var playerString: String = ""
@@ -32,6 +32,7 @@ class DraggableView: NSView, NSDraggingSource {
 
 	// Copy GamePieces
 	func draggingSession(_ session: NSDraggingSession, sourceOperationMaskFor context: NSDraggingContext) -> NSDragOperation {
+		print("DEBUG: start dragging")
 		return .copy
 	}
 
@@ -43,18 +44,12 @@ class DraggableView: NSView, NSDraggingSource {
 			return
 		}
 
-		// 1. Erstelle das GamePiece-Objekt
-		let gamePiece = GamePiece(player: player, sourceIndex: nil)
+		let gamePiece = GamePieceObjC(player: player, sourceIndex: nil)
 
-		// 2. Erstelle das Datenpaket
-		let pasteboardItem = NSPasteboardItem()
-		guard let data = try? JSONEncoder().encode(gamePiece) else { return }
-		pasteboardItem.setData(data, forType: gamePieceDragDataType)
+		// Create drag-item (seeable)
+		let draggingItem = NSDraggingItem(pasteboardWriter: gamePiece)
 
-		// 3. Erstelle das sichtbare Drag-Item
-		let draggingItem = NSDraggingItem(pasteboardWriter: pasteboardItem)
-
-		// 4. Erstelle ein Snapshot-Bild der View für das "Geisterbild"
+		// Create snapshot-picture of the view for the "ghost-picture"
 		guard let imageRepresentation = self.bitmapImageRepForCachingDisplay(in: self.bounds) else { return }
 		self.cacheDisplay(in: self.bounds, to: imageRepresentation)
 		let image = NSImage(size: self.bounds.size)
@@ -62,7 +57,7 @@ class DraggableView: NSView, NSDraggingSource {
 
 		draggingItem.setDraggingFrame(self.bounds, contents: image)
 
-		// 5. Starte die Drag-Session
+		// Start drag session
 		beginDraggingSession(with: [draggingItem], event: event, source: self)
 	}
 }

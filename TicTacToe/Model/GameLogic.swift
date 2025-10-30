@@ -257,7 +257,7 @@ class TicTacModel: ObservableObject {
 		}
 	}
 
-	func handleDrop(of move: GamePiece, at destinationIndex: Int) {
+	func handleDrop(of move: GamePieceObjC, at destinationIndex: Int) {
 		guard timerModel.isTimeout == false else {
 			activeAlert = .timeout
 			return
@@ -274,7 +274,9 @@ class TicTacModel: ObservableObject {
 			addTempMove(at: destinationIndex)
 		}
 
-		if let sourceIndex = move.sourceIndex {
+		if let sourceIndexNumber = move.sourceIndex {
+			let sourceIndex = sourceIndexNumber.intValue
+
 			guard tempBoard[sourceIndex] == move.player else { return }
 			tempBoard[sourceIndex] = nil
 			tempBoard[destinationIndex] = move.player
@@ -287,7 +289,7 @@ class TicTacModel: ObservableObject {
 	}
 
 	// Delete after moveHistory has been implemented in Appkit-Drop Mode
-	func prepareTempDrop(of move: GamePiece, at destinationIndex: Int) -> Bool {
+	func prepareTempDrop(of move: GamePieceObjC, at destinationIndex: Int) -> Bool {
 		guard board[destinationIndex] == nil,
 			  tempBoard[destinationIndex] == nil,
 			  move.player == self.activePlayer else {

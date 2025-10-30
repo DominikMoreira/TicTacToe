@@ -3,6 +3,7 @@
 //
 
 #import "SharedEnums.h"
+#import "GamePieceObjC.h"
 #import "ScoreModelObjC.h"
 #import "ScoreDataProtocol.h"
 #import "TimerModelObjC.h"

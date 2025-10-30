@@ -29,7 +29,10 @@ struct HeaderView: View {
 							.frame(width: 60, height: 60)
 							.background(.blue.opacity(0.15))
 							.cornerRadius(12)
-							.draggable(GamePiece(player: .X, sourceIndex: nil))
+							.onDrag {
+								let pieceToDrag = GamePieceObjC(player: .X, sourceIndex: nil)
+								return NSItemProvider(object: pieceToDrag)
+							}
 							.disabled(activePlayer != .X)
 						Text("Drag X")
 							.font(.caption)
@@ -45,7 +48,10 @@ struct HeaderView: View {
 							.frame(width: 60, height: 60)
 							.background(.red.opacity(0.15))
 							.cornerRadius(12)
-							.draggable(GamePiece(player: .O, sourceIndex: nil))
+							.onDrag {
+								let pieceToDrag = GamePieceObjC(player: .O, sourceIndex: nil)
+								return NSItemProvider(object: pieceToDrag)
+							}
 							.disabled(activePlayer != .O)
 						Text("Drag O")
 							.font(.caption)

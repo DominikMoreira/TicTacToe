@@ -50,33 +50,37 @@ struct BoardView: View {
 							.aspectRatio(1, contentMode: .fit)
 
 							// Every cell is a destination for the GamePiece
-							.dropDestination(for: GamePiece.self) { items, location in
-								guard let move = items.first else { return false }
-
-								TicTac.handleDrop(of: move, at: i)
+							.onDrop(of: ["com.tictactoe.gamepiece"],
+									isTargeted: nil) { providers in
+								guard let provider = providers.first else {
+									return false
+								}
+								// let provider unpack item
+								provider.loadObject(ofClass: GamePieceObjC.self) { (gamePiece, error) in
+									DispatchQueue.main.async {
+										if let droppedPiece = gamePiece as? GamePieceObjC {
+											TicTac.handleDrop(of: droppedPiece, at: i)
+										}
+									}
+								}
 								return true
 							}
+
 							// Make Cell draggable when a temporary piece is on it
-							.draggable(
-								GamePiece(player: TicTac.tempBoard[i] ?? TicTac.activePlayer, sourceIndex: i)
-							) {
-								// Preview of dragged piece
-								Text(TicTac.buttonLabel(i: i))
-									.font(.system(size: side / 6, weight: .bold, design: .rounded))
-									.padding()
-									.foregroundColor(TicTac.colorForCell(i: i))
-									.background(.thinMaterial)
-									.cornerRadius(10)
+							.onDrag {
+								guard let playerForCell = TicTac.tempBoard[i] else {
+									return NSItemProvider()
+								}
+
+								let pieceToDrag = GamePieceObjC(player: playerForCell, sourceIndex: NSNumber(value: i))
+								print(pieceToDrag)
+
+								return NSItemProvider(object: pieceToDrag)
 							}
 							// make cell only draggable if a gamepiece is on it
 							.disabled(TicTac.tempBoard[i] == nil)
 						}
 						.buttonStyle(.plain)
-						.draggable(TicTac.buttonLabel(i: i)) {
-							Text(TicTac.buttonLabel(i: i))
-								.font(.system(size: 30, weight: .bold))
-								.foregroundColor(TicTac.colorForCell(i: i))
-						}
 					}
 				}
 				.frame(width: side, height: side)
