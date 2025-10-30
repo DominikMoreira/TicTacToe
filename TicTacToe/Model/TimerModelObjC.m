@@ -35,7 +35,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (instancetype)init {
 	self = [super init];
 	if (self) {
-		_startingSeconds = 10;
+		_startingSeconds = 60;
 		_tick = 1.0;
 		[self reset];
 	}
