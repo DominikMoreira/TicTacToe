@@ -215,22 +215,23 @@ class MainViewController: NSViewController {
 			.store(in: &cancellables)
 	}
 
-	private func showAlert(for alertType: GameAlert) {
-		let alert = NSAlert()
-		alert.messageText = alertType.title
+	private func showAlert(for alert: GameAlert) {
+		let nsAlert = NSAlert()
+		nsAlert.messageText = alert.title
 
-		switch alertType {
-		case .playerWon:
-			alert.addButton(withTitle: "NEW GAME")
-			alert.addButton(withTitle: "REPLAY")
-		case .draw:
-			alert.addButton(withTitle: "NEW GAME")
-			alert.addButton(withTitle: "REPLAY")
+		switch alert.type {
+		case .playerWon, .draw:
+			nsAlert.addButton(withTitle: "NEW GAME")
+			nsAlert.addButton(withTitle: "REPLAY")
 		case .timeout:
-			alert.addButton(withTitle: "NEW GAME")
+			nsAlert.addButton(withTitle: "NEW GAME")
+		@unknown default:
+			nsAlert.informativeText = "An unknown error occurred."
+			nsAlert.addButton(withTitle: "OK")
 		}
 
-		let response = alert.runModal()
+
+		let response = nsAlert.runModal()
 
 		// handle response of buttons
 		if response == .alertFirstButtonReturn {

@@ -12,3 +12,4 @@
 #import "PlaceEvent.h"
 #import "RemoveEvent.h"
 #import "TempPlaceEvent.h"
+#import "GameAlert.h"

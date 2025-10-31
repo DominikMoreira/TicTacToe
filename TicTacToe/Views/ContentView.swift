@@ -102,11 +102,11 @@ struct ContentView: View {
 				timer.switchPlayer()
 			}
 		}
-		.alert(item: $ticTac.activeAlert) { alertType in
-			switch alertType {
+		.alert(item: $ticTac.activeAlert) { alert in
+			switch alert.type {
 			case .playerWon:
 				return Alert(
-					title: Text(alertType.title),
+					title: Text(alert.title),
 					primaryButton: .default(Text("New Game")) {
 						ticTac.resetGame()
 						timer.reset()
@@ -119,13 +119,13 @@ struct ContentView: View {
 				)
 			case .draw:
 				return Alert(
-					title: Text(alertType.title),
+					title: Text(alert.title),
 					primaryButton: .default(Text("New Game")) { /* ... */ },
 					secondaryButton: .default(Text("Replay")) { /* ... */ }
 				)
 			case .timeout: // TODO: don´t work yet
 				return Alert(
-					title: Text(alertType.title),
+					title: Text(alert.title),
 					dismissButton: .default(Text("New Game")) {
 						ticTac.resetGame()
 						timer.reset()
@@ -140,3 +140,8 @@ struct ContentView: View {
 // Sage dem Swift-Compiler, dass er die KVO-Benachrichtigungen von ScoreModelObjC
 // als "beobachtbar" im Sinne von Combine/SwiftUI interpretieren soll.
 extension ScoreModelObjC: ObservableObject {}
+extension GameAlert: Identifiable {
+	public var id: String {
+		return self.identifier
+	}
+}

@@ -49,7 +49,7 @@ class TicTacModel: ObservableObject {
 			.filter { $0 }
 			.sink { [weak self] _ in
 				guard let self else { return }
-				self.activeAlert = .timeout
+				self.activeAlert = GameAlert.timeout()
 			}
 			.store(in: &cancellables)
 	}
@@ -58,7 +58,7 @@ class TicTacModel: ObservableObject {
 	func buttonPressed(i: Int) {
 		// Block input on timeout or finished game
 		guard timerModel.isTimeout == false else {
-			activeAlert = .timeout
+			activeAlert = GameAlert.timeout()
 			return
 		}
 		guard board[i] == nil && winner == nil else {
@@ -77,14 +77,14 @@ class TicTacModel: ObservableObject {
 
 		if checkWinner() {
 			winner = activePlayer
-			activeAlert = .playerWon(player: activePlayer)
+			activeAlert = GameAlert.playerWonAlert(withPlayer: activePlayer)
 			hasWon = true
 			print("Winner is: \(activePlayer)")
 			didCelebrate = false
 		} else if board.allSatisfy({ $0 != nil }) {
 			// Kein Gewinner und Brett voll -> Unentschieden
 			isDrawFlag = true
-			activeAlert = .draw
+			activeAlert = GameAlert.draw()
 			print("DRAW")
 		} else {
 			if activePlayer == .X {
@@ -163,7 +163,7 @@ class TicTacModel: ObservableObject {
 
 	func addTempMove(at index: Int) {
 		guard timerModel.isTimeout == false else {
-			activeAlert = .timeout
+			activeAlert = GameAlert.timeout()
 			return
 		}
 		guard tempBoard[index] == nil && board[index] == nil else { return }
@@ -175,7 +175,7 @@ class TicTacModel: ObservableObject {
 
 	func removeTempMove(at index: Int) {
 		guard timerModel.isTimeout == false else {
-			activeAlert = .timeout
+			activeAlert = GameAlert.timeout()
 			return
 		}
 		guard tempBoard[index] != nil && board[index] == nil else { return }
@@ -192,7 +192,7 @@ class TicTacModel: ObservableObject {
 
 	func commitTempMoves() {
 		guard timerModel.isTimeout == false else {
-			activeAlert = .timeout
+			activeAlert = GameAlert.timeout()
 			return
 		}
 		guard hasPendingMoves else { return }
@@ -259,7 +259,7 @@ class TicTacModel: ObservableObject {
 
 	func handleDrop(of move: GamePieceObjC, at destinationIndex: Int) {
 		guard timerModel.isTimeout == false else {
-			activeAlert = .timeout
+			activeAlert = GameAlert.timeout()
 			return
 		}
 		guard board[destinationIndex] == nil, tempBoard[destinationIndex] == nil else {
