@@ -13,3 +13,5 @@
 #import "RemoveEvent.h"
 #import "TempPlaceEvent.h"
 #import "GameAlert.h"
+#import "TicTacModel.h"
+#import "MoveHistoryItem.h"

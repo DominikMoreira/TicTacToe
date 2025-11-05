@@ -15,10 +15,10 @@ class MainViewController: NSViewController {
 	weak var delegate: MainViewControllerDelegate?
 
 	private let scoreModel: ScoreModelObjC
-	private let tictacModel: TicTacModel
+	private let tictacModel: SwiftTicTacModel_Legacy
 	private let timerModel: TimerModelSwiftAdapter
 
-	init(tictacModel: TicTacModel, scoreModel: ScoreModelObjC, timerModel: TimerModelSwiftAdapter) {
+	init(tictacModel: SwiftTicTacModel_Legacy, scoreModel: ScoreModelObjC, timerModel: TimerModelSwiftAdapter) {
 		// injected businesslogic --> from AppDelegate
 		self.scoreModel = scoreModel
 		self.timerModel = timerModel

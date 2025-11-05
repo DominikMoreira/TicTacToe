@@ -12,291 +12,192 @@ import SwiftUI
 import Combine
 
 @MainActor
-class TicTacModel: ObservableObject {
-	// Models
-	private let scoreModel: ScoreModelObjC
-	let timerModel: TimerModelSwiftAdapter
+class SwiftTicTacModel_Legacy: ObservableObject {
 
-	// Subscriptions
+	// --- DER NEUE MOTOR: Unser Objective-C Modell ---
+	private let objcModel: TicTacModel
+
+	// --- Externe Referenzen (falls woanders gebraucht) ---
+	private let scoreModel: ScoreModelObjC
+	private let objcTimerModel: TimerModelObjC
+
+	// Subscriptions für die KVO-Brücke
 	private var cancellables = Set<AnyCancellable>()
 
-	// UI/session state moved from ContentView
+	// --- DIE FASSADE: Alle @Published Properties bleiben! ---
+	// Sie sind jetzt "Spiegel" des Objective-C Modells
+
+	// UI/session state
 	@Published var selectedGameMode: ObjCInputMode? = nil
 	@Published var isShowingModeSelector: Bool = true
 
-	@Published var board:[PlayerObject?] = Array(repeating: nil, count: 9) // nil is either X or O, whenever a user presses a button
-	@Published var activePlayer:PlayerObject = .X // Durch @Published wird bei einer Wertänderung ein Ereignis ausgesendet, auf das SwiftUI reagieren kann und die View neu zeichnet.
-	@Published var winner:PlayerObject? = nil
-	@Published var hasWon:Bool = false
-	@Published var isDrawFlag:Bool = false
-	@Published var confettiCount : Int = 0
+	@Published var board: [PlayerObject?] = Array(repeating: nil, count: 9)
+	@Published var activePlayer: PlayerObject = .X
+	@Published var winner: PlayerObject? = nil
+	@Published var hasWon: Bool = false
+	@Published var isDrawFlag: Bool = false
+	@Published var confettiCount: Int = 0
 	@Published var tempBoard: [PlayerObject?] = Array(repeating: nil, count: 9)
 	@Published var hasPendingMoves: Bool = false
 	@Published var moveHistory: [(index: Int, player: PlayerObject)] = []
-	@Published var activeAlert: GameAlert? = nil // new alert refactor
+	@Published var activeAlert: GameAlert? = nil
 
 	var didCelebrate = false
 	var onFirstMove: (() -> Void)?
 	private var hasStarted: Bool = false
 
-	init(scoreModel: ScoreModelObjC, timerModel: TimerModelSwiftAdapter) {
+	// --- NEUER INITIALIZER ---
+	init(scoreModel: ScoreModelObjC, timerModel: TimerModelObjC) {
 		self.scoreModel = scoreModel
-		self.timerModel = timerModel
+		self.objcTimerModel = timerModel
 
-		// Observe timer timeout and surface as game alert
-		self.timerModel.$isTimeout
-			.removeDuplicates()
-			.filter { $0 }
-			.sink { [weak self] _ in
-				guard let self else { return }
-				self.activeAlert = GameAlert.timeout()
+		// 1. Erstelle das neue Objective-C Modell
+		self.objcModel = TicTacModel(scoreModel: scoreModel, timerModel: timerModel)
+
+		// 2. Baue die KVO-Brücken auf - beobachte das Obj-C Modell
+		self.setupKVOBridges()
+	}
+
+	// --- PRIVATE: KVO-Brücke ---
+	private func setupKVOBridges() {
+		// Board
+		objcModel.publisher(for: \.board)
+			.receive(on: DispatchQueue.main)
+			.sink { [weak self] newBoard in
+				guard let self = self else { return }
+				// newBoard ist bereits Array<Any>, kein Optional!
+				self.board = newBoard.map { element in
+					if let num = element as? NSNumber {
+						return PlayerObject(rawValue: num.intValue)
+					}
+					return nil
+				}
+			}
+			.store(in: &cancellables)
+
+		// TempBoard
+		objcModel.publisher(for: \.tempBoard)
+			.receive(on: DispatchQueue.main)
+			.sink { [weak self] newTempBoard in
+				guard let self = self else { return }
+				self.tempBoard = newTempBoard.map { element in
+					if let num = element as? NSNumber {
+						return PlayerObject(rawValue: num.intValue)
+					}
+					return nil
+				}
+			}
+			.store(in: &cancellables)
+
+		// ActivePlayer
+		objcModel.publisher(for: \.activePlayer)
+			.receive(on: DispatchQueue.main)
+			.assign(to: \.activePlayer, on: self)
+			.store(in: &cancellables)
+
+		// Winner (0 bedeutet nil)
+		objcModel.publisher(for: \.winner)
+			.receive(on: DispatchQueue.main)
+			.sink { [weak self] winnerValue in
+				self?.winner = (winnerValue.rawValue == 0) ? nil : winnerValue
+			}
+			.store(in: &cancellables)
+
+		// HasWon
+		objcModel.publisher(for: \.hasWon)
+			.receive(on: DispatchQueue.main)
+			.assign(to: \.hasWon, on: self)
+			.store(in: &cancellables)
+
+		// IsDrawFlag
+		objcModel.publisher(for: \.isDrawFlag)
+			.receive(on: DispatchQueue.main)
+			.assign(to: \.isDrawFlag, on: self)
+			.store(in: &cancellables)
+
+		// ConfettiCount
+		objcModel.publisher(for: \.confettiCount)
+			.receive(on: DispatchQueue.main)
+			.assign(to: \.confettiCount, on: self)
+			.store(in: &cancellables)
+
+		// HasPendingMoves
+		objcModel.publisher(for: \.hasPendingMoves)
+			.receive(on: DispatchQueue.main)
+			.assign(to: \.hasPendingMoves, on: self)
+			.store(in: &cancellables)
+
+		// ActiveAlert
+		objcModel.publisher(for: \.activeAlert)
+			.receive(on: DispatchQueue.main)
+			.assign(to: \.activeAlert, on: self)
+			.store(in: &cancellables)
+
+		// MoveHistory
+		objcModel.publisher(for: \.moveHistory)
+			.receive(on: DispatchQueue.main)
+			.sink { [weak self] objcHistory in
+				guard let self = self, let history = objcHistory as? [MoveHistoryItem] else { return }
+				self.moveHistory = history.map { item in
+					(index: item.index, player: item.player)
+				}
 			}
 			.store(in: &cancellables)
 	}
 
-	// Button pressed
+	// --- ÖFFENTLICHE METHODEN: Alle leiten jetzt an objcModel weiter ---
+
 	func buttonPressed(i: Int) {
-		// Block input on timeout or finished game
-		guard timerModel.isTimeout == false else {
-			activeAlert = GameAlert.timeout()
-			return
-		}
-		guard board[i] == nil && winner == nil else {
-			// guard ist ein „umgekehrtes if“: Es kümmert sich zuerst um die Fehlerfälle, damit der Hauptfluss frei bleibt.
-			return
-		}
 		if !hasStarted {
 			hasStarted = true
 			onFirstMove?()
 		}
-
-		board[i] = activePlayer // setzt X oder O in die Zelle
-
-		// replay
-		moveHistory.append( (index: i, player: activePlayer) )
-
-		if checkWinner() {
-			winner = activePlayer
-			activeAlert = GameAlert.playerWonAlert(withPlayer: activePlayer)
-			hasWon = true
-			print("Winner is: \(activePlayer)")
-			didCelebrate = false
-		} else if board.allSatisfy({ $0 != nil }) {
-			// Kein Gewinner und Brett voll -> Unentschieden
-			isDrawFlag = true
-			activeAlert = GameAlert.draw()
-			print("DRAW")
-		} else {
-			if activePlayer == .X {
-				activePlayer = .O
-			} else {
-				activePlayer = .X
-			}
-		}
+		objcModel.buttonPressed(at: i)
 	}
 
-	// Label of Button
 	func buttonLabel(i: Int) -> String {
-		// 1. - checking the real board
-		if let player = board[i] {
-			return player == .X ? "X" : "O"
-		}
-
-		// 2. - checking the temp board
-		if let tempPlayer = tempBoard[i] {
-			return tempPlayer == .X ? "X" : "O"
-		}
-
-		return ""
+		return objcModel.buttonLabel(i)
 	}
 
-	// Reset Game
 	func resetGame() {
-		board = Array(repeating: nil, count: 9)
-		tempBoard = Array(repeating: nil, count: 9)
-		activePlayer = .X
-		winner = nil
-		hasWon = false
-		isDrawFlag = false
 		hasStarted = false
-		hasPendingMoves = false
-		moveHistory.removeAll()
-		timerModel.reset()
-		activeAlert = nil
-	}
-
-	// Check for Winner
-	func checkWinner() -> Bool {
-
-		let winTuples: [(Int, Int, Int)] = [(0,1,2), (3,4,5), (6,7,8), (0,3,6), (1,4,7), (2,5,8), (0,4,8), (2,4,6)]
-
-		let won =  winTuples.contains { (a, b, c) in
-			board[a] == activePlayer && board[b] == activePlayer && board[c] == activePlayer
-		}
-
-		// Confetti-Cannon
-		if won && !didCelebrate {
-			didCelebrate = true
-			confettiCount += 1
-			let playerForObjC: PlayerObject = (self.activePlayer == .X) ? .X : .O
-			scoreModel.addScore(playerForObjC.rawValue)
-		}
-		return won
-	}
-
-	func isDraw(board: [PlayerObject?]) -> Bool {
-		let full = board.allSatisfy { $0 != nil }
-		return full
-	}
-
-	func colorForCell(i: Int) -> Color {
-		if let player = board[i] {
-			return player == .X ? .blue : .red
-		}
-
-		if let tempPlayer = tempBoard[i] {
-			let baseColor = tempPlayer == .X ? Color.blue : Color.red
-			return baseColor.opacity(0.6) // Transparancy 60% for temp moves
-		}
-		return .gray
+		objcModel.resetGame()
 	}
 
 	func addTempMove(at index: Int) {
-		guard timerModel.isTimeout == false else {
-			activeAlert = GameAlert.timeout()
-			return
-		}
-		guard tempBoard[index] == nil && board[index] == nil else { return }
-
-		tempBoard[index] = activePlayer
-		hasPendingMoves = true
-		moveHistory.append((index: index, player: activePlayer))
+		objcModel.addTempMove(at: index)
 	}
 
 	func removeTempMove(at index: Int) {
-		guard timerModel.isTimeout == false else {
-			activeAlert = GameAlert.timeout()
-			return
-		}
-		guard tempBoard[index] != nil && board[index] == nil else { return }
-
-		tempBoard[index] = nil
-		moveHistory.removeAll { $0.index == index }
-		hasPendingMoves = !moveHistory.isEmpty
+		objcModel.removeTempMove(at: index)
 	}
 
 	func clearTempMoves() {
-		tempBoard = board
-		hasPendingMoves = false
+		objcModel.clearTempMoves()
 	}
 
 	func commitTempMoves() {
-		guard timerModel.isTimeout == false else {
-			activeAlert = GameAlert.timeout()
-			return
-		}
-		guard hasPendingMoves else { return }
-
-		if let lastMove = moveHistory.last {
-			buttonPressed(i: lastMove.index)
-		}
-		clearTempMoves()
+		objcModel.commitTempMoves()
 	}
 
-	// build events from history
 	func buildReplayEvents(from moveHistory: [(index: Int, player: PlayerObject)]) -> [ReplayEvent] {
-		var events: [ReplayEvent] = []
-		var i = 0
-
-		while i < moveHistory.count {
-			let cur = moveHistory[i]
-
-			// is there a next entry?
-			if i + 1 < moveHistory.count {
-				let next = moveHistory[i+1]
-
-				if cur.player == next.player {
-					// same person = tempMove
-					if cur.index != next.index {
-						events.append(TempPlaceEvent(index: cur.index, player: cur.player))
-						events.append(RemoveEvent(index: cur.index))
-					}
-					events.append(PlaceEvent(index: next.index, player: next.player))
-					i += 2
-					continue
-				}
-			}
-			// regular move: player toggled
-			events.append(PlaceEvent(index: cur.index, player: cur.player))
-			i += 1
-		}
-		return events
+		let objcItems = moveHistory.map { MoveHistoryItem(index: $0.index, player: $0.player) }
+		return objcModel.buildReplayEvents(objcItems) as? [ReplayEvent] ?? []
 	}
 
 	func replaySimple(events: [ReplayEvent]) async {
-		// clean state
-		board = Array(repeating: nil, count: 9)
-		tempBoard = Array(repeating: nil, count: 9)
-
-		for ev in events {
-			// pause between steps
-			try? await Task.sleep(for: .seconds(0.5))
-
-			withAnimation(.easeInOut(duration: 0.25)) {
-				if let tempPlaceEvent = ev as? TempPlaceEvent {
-					tempBoard[tempPlaceEvent.index] = tempPlaceEvent.player
-
-				} else if let removeEvent = ev as? RemoveEvent {
-					tempBoard[removeEvent.index] = nil
-
-				} else if let placeEvent = ev as? PlaceEvent {
-					tempBoard[placeEvent.index] = nil
-					board[placeEvent.index] = placeEvent.player
-				}
+		await withCheckedContinuation { continuation in
+			objcModel.replaySimple(events) {
+				continuation.resume()
 			}
 		}
 	}
 
 	func handleDrop(of move: GamePieceObjC, at destinationIndex: Int) {
-		guard timerModel.isTimeout == false else {
-			activeAlert = GameAlert.timeout()
-			return
-		}
-		guard board[destinationIndex] == nil, tempBoard[destinationIndex] == nil else {
-			return
-		}
-
-		// build movehistory
-		let cellHasTempPiece = (tempBoard[destinationIndex] != nil)
-		if cellHasTempPiece {
-			removeTempMove(at: destinationIndex)
-		} else {
-			addTempMove(at: destinationIndex)
-		}
-
-		if let sourceIndexNumber = move.sourceIndex {
-			let sourceIndex = sourceIndexNumber.intValue
-
-			guard tempBoard[sourceIndex] == move.player else { return }
-			tempBoard[sourceIndex] = nil
-			tempBoard[destinationIndex] = move.player
-		}
-		else {
-			guard move.player == self.activePlayer else { return }
-			tempBoard[destinationIndex] = move.player
-			hasPendingMoves = true
-		}
+		objcModel.handleDrop(move.player, sourceIndex: move.sourceIndex, destinationIndex: destinationIndex)
 	}
 
-	// Delete after moveHistory has been implemented in Appkit-Drop Mode
 	func prepareTempDrop(of move: GamePieceObjC, at destinationIndex: Int) -> Bool {
-		guard board[destinationIndex] == nil,
-			  tempBoard[destinationIndex] == nil,
-			  move.player == self.activePlayer else {
-			return false // Gib ein 'false' zurück, wenn der Zug ungültig ist
-		}
-		addTempMove(at: destinationIndex)
-
-		return true
+		return objcModel.prepareTempDrop(move.player, destinationIndex: destinationIndex)
 	}
 }

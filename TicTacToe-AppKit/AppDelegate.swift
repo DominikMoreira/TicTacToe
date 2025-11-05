@@ -14,7 +14,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
 	private let scoreModel: ScoreModelObjC
 	private let timerModel: TimerModelSwiftAdapter
-	private let ticTacModel: TicTacModel
+	private let ticTacModel: SwiftTicTacModel_Legacy
 
 //	private var mainViewController: MainViewController!
 //	private var modeSelectionViewController: ModeSelectionViewController!
@@ -25,7 +25,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 		let objcTimer = TimerModelObjC()
 		let adapterTimer = TimerModelSwiftAdapter(timerModel: objcTimer)
 
-		let ticTac = TicTacModel(scoreModel: score, timerModel: adapterTimer)
+		let ticTac = SwiftTicTacModel_Legacy(scoreModel: score, timerModel: adapterTimer)
 
 		self.scoreModel = score
 		self.timerModel = adapterTimer

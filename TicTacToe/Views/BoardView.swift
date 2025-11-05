@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct BoardView: View {
-	@ObservedObject var TicTac: TicTacModel
+	@ObservedObject var TicTac: SwiftTicTacModel_Legacy
 	let inputMode: ObjCInputMode
 	let onTap: (Int) -> Void
 
@@ -43,7 +43,7 @@ struct BoardView: View {
 									.fill(Color.white)
 								Text(TicTac.buttonLabel(i: i))
 									.font(.system(size: side / 6, weight: .bold, design: .rounded))
-									.foregroundColor(TicTac.colorForCell(i: i))
+//									.foregroundColor(TicTac.colorForCell(i: i))
 									.scaleEffect(TicTac.tempBoard[i] != nil && TicTac.board[i] == nil ? 1.2 : 1)
 									.animation(.easeInOut(duration: 0.2), value: TicTac.tempBoard[i])
 							}

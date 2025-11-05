@@ -13,10 +13,10 @@ struct ContentView: View {
 
 	// State objects
 	@StateObject private var score: ScoreModelObjC
-	@StateObject private var ticTac: TicTacModel
+	@StateObject private var ticTac: SwiftTicTacModel_Legacy
 	@StateObject private var timer: TimerModelSwiftAdapter
 
-	init(scoreProvider: ScoreModelObjC, tictacModel: TicTacModel, timerModel: TimerModelSwiftAdapter) {
+	init(scoreProvider: ScoreModelObjC, tictacModel: SwiftTicTacModel_Legacy, timerModel: TimerModelSwiftAdapter) {
 		// connect to state objects
 		_score = StateObject(wrappedValue: scoreProvider)
 		_ticTac = StateObject(wrappedValue: tictacModel)
@@ -145,3 +145,4 @@ extension GameAlert: Identifiable {
 		return self.identifier
 	}
 }
+extension TicTacModel: ObservableObject {}
