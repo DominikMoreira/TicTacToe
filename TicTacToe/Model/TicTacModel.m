@@ -105,6 +105,9 @@
 	_confettiCount = 0;
 	[self didChangeValueForKey:@"confettiCount"];
 
+	// IMPORTANT: allow scoring again in the next round
+	_didCelebrate = NO;
+
 	_hasStarted = NO;
 	_moveHistory = [NSMutableArray array];
 	[_timerModel reset];
@@ -407,6 +410,9 @@
 
 // --- Spielt eine Sequenz von Events mit Pausen ab ---
 - (void)replaySimple:(NSArray<ReplayEvent *> *)events completion:(void (^ __nullable)(void))completion {
+	// Reset celebration state for replay runs
+	_didCelebrate = NO;
+
 	// 1. Setze das Spielbrett für das Replay zurück.
 	[self willChangeValueForKey:@"board"];
 	_board = [NSMutableArray array];
@@ -466,3 +472,4 @@
 
 
 @end
+
