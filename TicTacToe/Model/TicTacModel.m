@@ -103,7 +103,6 @@
 	_confettiCount = 0;
 	[self didChangeValueForKey:@"confettiCount"];
 
-	// IMPORTANT: allow scoring again in the next round
 	_didCelebrate = NO;
 
 	_hasStarted = NO;
