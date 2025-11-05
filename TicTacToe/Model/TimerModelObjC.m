@@ -63,6 +63,7 @@ NS_ASSUME_NONNULL_BEGIN
 }
 
 - (void)switchPlayer {
+	NSLog(@"switched Player");
 	if (self.current == PlayerObjectX) {
 		self.current = PlayerObjectO;
 	} else {

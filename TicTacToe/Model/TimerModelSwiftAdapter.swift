@@ -50,17 +50,22 @@ final class TimerModelSwiftAdapter: NSObject, ObservableObject, TimerModelDelega
 	// Öffentliche Methoden, die die Aufrufe an das Obj-C-Modell weiterleiten.
 	func startTimer(for player: PlayerObject) {
 		timerModel.startTimer(player)
+		DispatchQueue.main.async { self.updatePublishedProperties(from: self.timerModel) }
 	}
 
 	func pause() {
 		timerModel.pause()
+		DispatchQueue.main.async { self.updatePublishedProperties(from: self.timerModel) }
 	}
 
 	func switchPlayer() {
 		timerModel.switchPlayer()
+		DispatchQueue.main.async { self.updatePublishedProperties(from: self.timerModel) }
 	}
 
 	func reset() {
 		timerModel.reset()
+		DispatchQueue.main.async { self.updatePublishedProperties(from: self.timerModel) }
 	}
 }
+

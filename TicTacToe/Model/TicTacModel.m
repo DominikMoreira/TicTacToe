@@ -44,8 +44,6 @@
 		_scoreModel = scoreModel;
 		_timerModel = timerModel;
 
-		_timerModel.delegate = self;
-
 		[self resetGame];
 	}
 	return self;

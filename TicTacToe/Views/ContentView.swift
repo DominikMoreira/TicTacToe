@@ -96,12 +96,6 @@ struct ContentView: View {
 			timer.startTimer(for: .X)
 		}
 
-		// Toggle clock
-		.onChange(of: ticTac.activePlayer) {
-			if timer.isRunning {
-				timer.switchPlayer()
-			}
-		}
 		.alert(item: $ticTac.activeAlert) { alert in
 			switch alert.type {
 			case .playerWon:
