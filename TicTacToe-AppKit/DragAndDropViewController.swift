@@ -17,7 +17,7 @@ class DragAndDropViewController: NSViewController, NSCollectionViewDelegate, NSC
 	@IBOutlet weak var gamePieceBoxPlayerX: DraggableView!
 	@IBOutlet weak var gamePieceBoxPlayerO: DraggableView!
 
-	// Logic from TicTacModel
+	// Logic from Swift bridge model
 	private let gameModel: SwiftTicTacModel_Legacy
 
 	init(gameModel: SwiftTicTacModel_Legacy) {
@@ -146,4 +146,3 @@ class DragAndDropViewController: NSViewController, NSCollectionViewDelegate, NSC
 			.store(in: &cancellables)
 	}
 }
-

@@ -34,23 +34,23 @@ class TapBoardViewController: NSViewController {
 		for i in 0..<board.count {
 			guard let button = self.view.viewWithTag(i) as? NSButton else { continue }
 
-			if let player = tempBoard[i] {
-				// TODO: Fix tempboard when layout is fixed
-			} else if let player = board[i] {
+			if let player = board[i] {
 				let title = player == .X ? "X" : "O"
+				button.title = title
+				button.isEnabled = false
+			} else if let tempPlayer = tempBoard[i] {
+				let title = tempPlayer == .X ? "X" : "O"
 				button.title = title
 				button.isEnabled = false
 			} else {
 				button.title = ""
 				button.isEnabled = true
-				}
+			}
 		}
 	}
 
-
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        // Do view setup here.
-    }
-    
+	override func viewDidLoad() {
+		super.viewDidLoad()
+		// Do view setup here.
+	}
 }
