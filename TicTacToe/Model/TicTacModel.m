@@ -274,9 +274,10 @@
 }
 
 - (void)removeTempMoveAtIndex:(NSInteger)index {
+	// only return if there is NO temp piece at index
 	if (_timerModel.isTimeout ||
 		[_board[index] isKindOfClass:[NSNumber class]] ||
-		[_tempBoard[index] isKindOfClass:[NSNumber class]]) {
+		![_tempBoard[index] isKindOfClass:[NSNumber class]]) {
 		return;
 	}
 
@@ -343,13 +344,21 @@
 
 	BOOL cellHasTempPiece = [_tempBoard[destinationIndex] isKindOfClass:[NSNumber class]];
 	if (sourceIndex) {
+		// moving a Temp-Piece
 		NSInteger srcIdx = [sourceIndex integerValue];
 
 		if (![_tempBoard[srcIdx] isEqualToNumber:@(player)]) {
 			return;
 		}
-		[[self mutableArrayValueForKey:@"tempBoard"] replaceObjectAtIndex:srcIdx withObject:[NSNull null]];
-		[[self mutableArrayValueForKey:@"tempBoard"] replaceObjectAtIndex:destinationIndex withObject:@(player)];
+
+		// Use the existing APIs so history and flags stay consistent
+		if (srcIdx == destinationIndex) {
+			return; // no-op drag onto the same cell
+		}
+
+		[self removeTempMoveAtIndex:srcIdx];
+		[self addTempMoveAtIndex:destinationIndex];
+
 	} else {
 		if (player != self.activePlayer) {
 			return;
