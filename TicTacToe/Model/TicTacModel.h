@@ -49,7 +49,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)commitTempMoves;
 
 // Methods - Replay
-- (NSArray<MoveHistoryItem *> *)buildReplayEvents:(NSArray<MoveHistoryItem *> *)moveHistory;
+- (NSArray<ReplayEvent *> *)buildReplayEvents:(NSArray<MoveHistoryItem *> *)moveHistory;
 - (void)replaySimple:(NSArray<ReplayEvent *> *)events completion:(void (^ _Nullable)(void))completion;
 
 // Drag & Drop
