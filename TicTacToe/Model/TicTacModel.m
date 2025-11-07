@@ -136,10 +136,6 @@
 	MoveHistoryItem *historyItem = [[MoveHistoryItem alloc] initWithIndex:index player:_activePlayer];
 	[[self mutableArrayValueForKey:@"moveHistory"] addObject:historyItem];
 
-	NSLog(@"DEBUG movehistory %@", _moveHistory);
-	NSLog(@"DEBUG historyItem: %@", historyItem);
-	NSLog(@"DEBUG historyItem index: %ld, player: %ld", (long)historyItem.index, (long)historyItem.player);
-
 	if ([self checkWinner]) {
 		[self willChangeValueForKey:@"winner"];
 		_winner = _activePlayer;
@@ -381,12 +377,9 @@
 #pragma mark - Replay methods
 - (NSArray<ReplayEvent *> *)buildReplayEvents:(NSArray<MoveHistoryItem *> *)moveHistory {
 	NSMutableArray<ReplayEvent *> *events = [NSMutableArray array];
-	NSLog(@"DEBUG: buildReplayEvents erreicht!");
 	NSInteger i = 0;
 	while (i < moveHistory.count) {
 		MoveHistoryItem *currentItem = moveHistory[i];
-		NSLog(@"DEBUG currentItem: %@", currentItem);
-		NSLog(@"DEBUG currentItem index: %ld, player: %ld", (long)currentItem.index, (long)currentItem.player);
 
 		if (i + 1 < moveHistory.count) {
 			MoveHistoryItem *nextItem = moveHistory[i + 1];
@@ -394,15 +387,12 @@
 			// Only pair as temp+final if SAME player and different indices (same turn, drag correction)
 			if (currentItem.player == nextItem.player && currentItem.index != nextItem.index) {
 				TempPlaceEvent *tempPlace = [[TempPlaceEvent alloc] initWithIndex:currentItem.index player:currentItem.player];
-				NSLog(@"DEBUG add TempPlaceEvent - index: %ld, player: %ld", (long)currentItem.index, (long)currentItem.player);
 				[events addObject:tempPlace];
 
 				RemoveEvent *remove = [[RemoveEvent alloc] initWithIndex:currentItem.index];
-				NSLog(@"DEBUG add RemoveEvent - index: %ld", (long)currentItem.index);
 				[events addObject:remove];
 
 				PlaceEvent *place = [[PlaceEvent alloc] initWithIndex:nextItem.index player:nextItem.player];
-				NSLog(@"DEBUG add PlaceEvent - index: %ld, player: %ld", (long)nextItem.index, (long)nextItem.player);
 				[events addObject:place];
 
 				i += 2;
@@ -412,7 +402,6 @@
 
 		// Otherwise treat as a regular final move
 		PlaceEvent *place = [[PlaceEvent alloc] initWithIndex:currentItem.index player:currentItem.player];
-		NSLog(@"DEBUG add PlaceEvent (regular) - index: %ld, player: %ld", (long)currentItem.index, (long)currentItem.player);
 		[events addObject:place];
 		i += 1;
 	}
@@ -421,7 +410,6 @@
 
 // --- Spielt eine Sequenz von Events mit Pausen ab ---
 - (void)replaySimple:(NSArray<ReplayEvent *> *)events completion:(void (^ __nullable)(void))completion {
-	NSLog(@"DEBUG: ReplaySimple erreicht!");
 	// Reset celebration state for replay runs
 	_didCelebrate = NO;
 
@@ -436,17 +424,12 @@
 	for (int i = 0; i < 9; i++) { [_tempBoard addObject:[NSNull null]]; }
 	[self didChangeValueForKey:@"tempBoard"];
 
-	NSLog(@"DEBUG: Mid of replaySimple");
-
 	// 2. Führe die Abspiel-Logik auf einem Hintergrund-Thread aus,
 	// um die Haupt-UI nicht zu blockieren.
 	dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
 
-		NSLog(@"DEBUG: starting replay on background queue, events.count=%lu", (unsigned long)events.count);
-
 		// 3. Gehe jedes Event in der Liste durch.
 		for (ReplayEvent *event in events) {
-			NSLog(@"DEBUG: Event: %@", event);
 
 			// 4. PAUSE: Das ist der Ersatz für 'Task.sleep'.
 			// Blockiert den *aktuellen* (Hintergrund-)Thread für 0.5 Sekunden.
