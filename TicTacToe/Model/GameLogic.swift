@@ -196,8 +196,4 @@ class SwiftTicTacModel_Legacy: ObservableObject {
 	func handleDrop(of move: GamePieceObjC, at destinationIndex: Int) {
 		objcModel.handleDrop(move.player, sourceIndex: move.sourceIndex, destinationIndex: destinationIndex)
 	}
-
-	func prepareTempDrop(of move: GamePieceObjC, at destinationIndex: Int) -> Bool {
-		return objcModel.prepareTempDrop(move.player, destinationIndex: destinationIndex)
-	}
 }

@@ -54,7 +54,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 // Drag & Drop
 - (void)handleDrop:(PlayerObject)player sourceIndex:(nullable NSNumber *)sourceIndex destinationIndex:(NSInteger)destinationIndex;
-- (BOOL)prepareTempDrop:(PlayerObject)player destinationIndex:(NSInteger)destinationIndex;
 
 @end
 

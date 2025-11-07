@@ -372,17 +372,6 @@
 	}
 }
 
-// TODO: Check if this is still needed -> Comment from Swift: Delete after moveHistory has been implemented in Appkit-Drop Mode
-- (BOOL)prepareTempDrop:(PlayerObject)player destinationIndex:(NSInteger)destinationIndex {
-	if ([_board[destinationIndex] isKindOfClass:[NSNumber class]] ||
-		[_tempBoard[destinationIndex] isKindOfClass:[NSNumber class]] ||
-		player != self.activePlayer) {
-		return NO;
-	}
-	[self addTempMoveAtIndex:destinationIndex];
-	return YES;
-}
-
 #pragma mark - Replay methods
 - (NSArray<ReplayEvent *> *)buildReplayEvents:(NSArray<MoveHistoryItem *> *)moveHistory {
 	NSMutableArray<ReplayEvent *> *events = [NSMutableArray array];
