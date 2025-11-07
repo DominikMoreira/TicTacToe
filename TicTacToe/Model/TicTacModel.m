@@ -12,7 +12,6 @@
 #import "TempPlaceEvent.h"
 #import "RemoveEvent.h"
 #import "PlaceEvent.h"
-#import "CellState.h"
 
 
 #pragma mark - Class Extension
@@ -186,26 +185,6 @@
 
 	return @"";
 }
-
-- (CellState *)stateForCellAtIndex:(NSInteger)index {
-	// 1. Prüfe das permanente Spielbrett
-	id playerObject = _board[index];
-	if ([playerObject isKindOfClass:[NSNumber class]]) {
-		PlayerObject player = [playerObject integerValue];
-		return [CellState occupiedStateWithPlayer:player];
-	}
-
-	// 2. Prüfe das temporäre Spielbrett
-	id tempPlayerObject = _tempBoard[index];
-	if ([tempPlayerObject isKindOfClass:[NSNumber class]]) {
-		PlayerObject tempPlayer = [tempPlayerObject integerValue];
-		return [CellState temporaryStateWithPlayer:tempPlayer];
-	}
-
-	// 3. Wenn beide leer sind, gib den "empty"-Zustand zurück
-	return [CellState emptyState];
-}
-
 
 #pragma mark - Private helper methods
 - (BOOL)checkWinner {

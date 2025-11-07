@@ -6,11 +6,9 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "CellState.h"
 #import "SharedEnums.h"
 #import "GameAlert.h"
 #import "TimerModelObjC.h"
-#import "CellState.h"
 
 @class ScoreModelObjC, TimerModelSwiftAdapter, GameAlert, ReplayEvent, MoveHistoryItem;
 
@@ -40,7 +38,6 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)buttonPressedAtIndex:(NSInteger)index;
 - (void)resetGame;
 - (NSString *)buttonLabel:(NSInteger)index;
-- (CellState *)stateForCellAtIndex:(NSInteger)index;
 
 // Methods - TempMoves
 - (void)addTempMoveAtIndex:(NSInteger)index;
