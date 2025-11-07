@@ -61,6 +61,7 @@ class MainViewController: NSViewController {
 	@IBAction func resetButtonTapped(_ sender: NSButton) {
 		// call delegate to show GameModeSelection and reset the game
 		delegate?.didRequestModeSelection()
+		tictacModel.resetGame()
 		scoreModel.resetScores()
 	}
 
