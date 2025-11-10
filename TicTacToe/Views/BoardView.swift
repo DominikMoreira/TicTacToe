@@ -45,7 +45,6 @@ struct BoardView: View {
 							side: side,
 							onTap: self.onTap,
 							onDrop: { gamePiece, destinationIndex in
-								// Die Logik wird hier ausgeführt, nachdem onDrop sie gemeldet hat
 								DispatchQueue.main.async {
 									gameLogic.handleDrop(gamePiece.player, sourceIndex: gamePiece.sourceIndex, destinationIndex: destinationIndex)
 								}
@@ -151,7 +150,8 @@ private struct BoardCellView: View {
 			guard let player = tempPlayer else { return NSItemProvider() }
 			return onDrag(index, player)
 		}
-		.disabled(tempPlayer == nil)
+		// Only disable the button in drag mode when there's nothing to drag.
+		.disabled(inputMode == .drag && tempPlayer == nil)
 	}
 }
 
