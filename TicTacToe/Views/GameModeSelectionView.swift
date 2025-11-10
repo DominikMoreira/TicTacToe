@@ -8,8 +8,7 @@
 import SwiftUI
 
 struct GameModeSelectionView: View {
-	@Binding var selectedMode: ObjCInputMode?
-	@Binding var isPresented: Bool
+	var onSelect: (ObjCInputMode) -> Void
 
 	var body: some View {
 		VStack(spacing: 20) {
@@ -19,8 +18,7 @@ struct GameModeSelectionView: View {
 
 			HStack(spacing: 16) {
 				Button(action: {
-					selectedMode = .tap
-					isPresented = false
+					onSelect(.tap)
 				}) {
 					Text("Tap")
 						.frame(maxWidth: .infinity)
@@ -29,8 +27,7 @@ struct GameModeSelectionView: View {
 				.controlSize(.large)
 
 				Button(action: {
-					selectedMode = .drag
-					isPresented = false
+					onSelect(.drag)
 				}) {
 					Text("Drag & Drop")
 						.frame(maxWidth: .infinity)
@@ -45,8 +42,7 @@ struct GameModeSelectionView: View {
 }
 
 #Preview {
-	GameModeSelectionView(
-		selectedMode: .constant(nil),
-		isPresented: .constant(true)
-	)
+	GameModeSelectionView(onSelect: { selectedMode in
+		print("Mode selected: \(selectedMode)")
+	})
 }

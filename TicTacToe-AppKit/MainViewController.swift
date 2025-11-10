@@ -4,8 +4,8 @@
 //
 //  Created by Dominik Wunderlich on 22.09.25.
 //
+
 import Cocoa
-import Combine
 
 protocol MainViewControllerDelegate: AnyObject {
 	func didRequestModeSelection()
@@ -15,24 +15,21 @@ class MainViewController: NSViewController {
 	weak var delegate: MainViewControllerDelegate?
 
 	private let scoreModel: ScoreModelObjC
-	private let tictacModel: SwiftTicTacModel_Legacy
+	private let tictacModel: TicTacModel
 	private let timerModel: TimerModelSwiftAdapter
 
-	init(tictacModel: SwiftTicTacModel_Legacy, scoreModel: ScoreModelObjC, timerModel: TimerModelSwiftAdapter) {
-		// injected businesslogic --> from AppDelegate
+	init(tictacModel: TicTacModel, scoreModel: ScoreModelObjC, timerModel: TimerModelSwiftAdapter) {
 		self.scoreModel = scoreModel
 		self.timerModel = timerModel
 		self.tictacModel = tictacModel
 
-		// call init of app delegate?
 		super.init(nibName: "MainViewController", bundle: nil)
 	}
 
 	required init?(coder: NSCoder) {
-		fatalError("...")
+		fatalError("init(coder:) has not been implemented")
 	}
 
-	private var cancellables = Set<AnyCancellable>()
 	private let timeFormatter: DateComponentsFormatter = {
 		let formatter = DateComponentsFormatter()
 		formatter.allowedUnits = [.minute, .second]
@@ -57,164 +54,103 @@ class MainViewController: NSViewController {
 	@IBOutlet weak var resetButton: NSButton!
 	@IBOutlet weak var confirmButton: NSButton!
 	@IBOutlet weak var cancelButton: NSButton!
-	
-	@IBAction func resetButtonTapped(_ sender: NSButton) {
-		// call delegate to show GameModeSelection and reset the game
-		delegate?.didRequestModeSelection()
-		tictacModel.resetGame()
-		scoreModel.resetScores()
-	}
-
-
-	@IBAction func confirmButtonTapped(_ sender: Any) {
-		tictacModel.commitTempMoves()
-	}
-	
-	@IBAction func cancelButtonTapped(_ sender: Any) {
-		tictacModel.clearTempMoves()
-	}
-	
-
-	func setupBoard(for mode: String) {
-		// clear existing controller (if applicable)
-		if let activeController = activeBoardController {
-			activeController.view.removeFromSuperview()
-			activeController.removeFromParent()
-		}
-		// setup controller based of mode
-		if mode == "tap" {
-			let boardVC = TapBoardViewController()
-			boardVC.delegate = self
-			self.tapBoardVC = boardVC
-			activeBoardController = boardVC
-		} else { // drag
-			let boardVC = DragAndDropViewController(gameModel: self.tictacModel)
-//			boardVC.delegate = self
-			self.dragAndDropVC = boardVC
-			activeBoardController = boardVC
-		}
-		guard let activeController = activeBoardController else { return }
-
-		// add new Controller as Child
-		addChild(activeController)
-		boardContainerView.addSubview(activeController.view)
-
-		// adjust view of child to size of container
-		activeController.view.frame = boardContainerView.bounds
-		activeController.view.autoresizingMask = [.width, .height]
-	}
 
 	override func viewDidLoad() {
 		super.viewDidLoad()
-		// Do view setup here.
 
-		// Hide temp-move buttons
+		// KVO Observer registrieren
+		tictacModel.addObserver(self, forKeyPath: "board", options: [.initial, .new], context: nil)
+		tictacModel.addObserver(self, forKeyPath: "tempBoard", options: [.initial, .new], context: nil)
+		tictacModel.addObserver(self, forKeyPath: "activePlayer", options: [.initial, .new], context: nil)
+		tictacModel.addObserver(self, forKeyPath: "activeAlert", options: [.initial, .new], context: nil)
+		tictacModel.addObserver(self, forKeyPath: "hasPendingMoves", options: [.initial, .new], context: nil)
+
+		// UI vorbereiten
 		confirmButton.isHidden = true
 		cancelButton.isHidden = true
 
-		// Subscriber
-		setupSubscribers()
-		setupBoardSubscriber()
-		setupAlertSubscriber()
-
 		updateUI()
 
-		// Score box preparation
+		// Score UI Styling
 		scoreBox.cornerRadius = 10.0
 		xScoreBox.fillColor = NSColor(calibratedRed: 0.8, green: 0.9, blue: 1.0, alpha: 1.0)
 		xScoreBox.cornerRadius = 10.0
 		oScoreBox.fillColor = NSColor(calibratedRed: 1.0, green: 0.85, blue: 0.85, alpha: 1.0)
 		oScoreBox.cornerRadius = 10.0
 
-		// Initialize timer state; the subscriber on activePlayer will start/switch as needed.
 		timerModel.reset()
-
-		// update Elements-UI
 		styleLabel(statusLabel)
 		styleButton(resetButton)
 	}
 
-	// Update UI
-	func updateUI() {
-		// Update statuslabel as well
-		statusLabel.stringValue = "Player \(tictacModel.activePlayer.rawValue)´s Turn"
+	deinit {
+		tictacModel.removeObserver(self, forKeyPath: "board")
+		tictacModel.removeObserver(self, forKeyPath: "tempBoard")
+		tictacModel.removeObserver(self, forKeyPath: "activePlayer")
+		tictacModel.removeObserver(self, forKeyPath: "activeAlert")
+		tictacModel.removeObserver(self, forKeyPath: "hasPendingMoves")
+	}
 
-		// update scores
+	// KVO Callback
+	override func observeValue(forKeyPath keyPath: String?, of object: Any?,
+							   change: [NSKeyValueChangeKey : Any]?,
+							   context: UnsafeMutableRawPointer?) {
+		guard let keyPath = keyPath, object as? TicTacModel === tictacModel else {
+			super.observeValue(forKeyPath: keyPath, of: object, change: change, context: context)
+			return
+		}
+		DispatchQueue.main.async { [weak self] in
+			guard let self = self else { return }
+			switch keyPath {
+			case "board", "tempBoard":
+				self.updateUI()
+//			case "activePlayer":
+//				self.handleActivePlayerChange()
+			case "activeAlert":
+				if let alert = self.tictacModel.activeAlert {
+					self.showAlert(for: alert)
+				}
+			case "hasPendingMoves":
+				self.confirmButton.isHidden = !self.tictacModel.hasPendingMoves
+				self.cancelButton.isHidden = !self.tictacModel.hasPendingMoves
+			default:
+				break
+			}
+		}
+	}
+
+	func updateUI() {
+		statusLabel.stringValue = "Player \(tictacModel.activePlayer.rawValue)'s Turn"
 		xScoreLabel.stringValue = "\(scoreModel.xWins)"
 		oScoreLabel.stringValue = "\(scoreModel.oWins)"
 
-		// Pass board data to child controller
-		if let tapBoard = self.tapBoardVC {
-			tapBoard.updateBoard(board: tictacModel.board, tempBoard: tictacModel.tempBoard)
+		// Translatiere NSArray in [PlayerObject?]
+		let board: [PlayerObject?] = tictacModel.board.map { element in
+			if let num = element as? NSNumber {
+				return PlayerObject(rawValue: num.intValue)
+			}
+			return nil
 		}
-		if let dragBoard = self.dragAndDropVC {
-			dragBoard.updateBoard(board: tictacModel.board, tempBoard: tictacModel.tempBoard)
+
+		let tempBoard: [PlayerObject?] = tictacModel.tempBoard.map { element in
+			if let num = element as? NSNumber {
+				return PlayerObject(rawValue: num.intValue)
+			}
+			return nil
 		}
+
+		tapBoardVC?.updateBoard(board: board, tempBoard: tempBoard)
+		dragAndDropVC?.updateBoard(board: board, tempBoard: tempBoard)
 	}
 
-	private func setupSubscribers() {
-		tictacModel.$activePlayer
-			.receive(on: RunLoop.main)
-			.sink { [weak self] newPlayer in
-				guard let self = self else { return }
 
-				if self.timerModel.isRunning {
-					// Only switch if different to avoid unnecessary delegate churn
-					if self.timerModel.current != newPlayer {
-						self.timerModel.switchPlayer()
-					}
-				} else {
-					self.timerModel.startTimer(for: newPlayer)
-				}
-			}
-			.store(in: &cancellables)
-
-		Publishers.CombineLatest3(timerModel.$xRemaining, timerModel.$oRemaining, timerModel.$current)
-			.receive(on: RunLoop.main)
-			.sink { [weak self] (xTime, oTime, activePlayer) in
-				guard let self = self else { return }
-
-				// Format time using formatter
-				let xFormattedTime = self.timeFormatter.string(from: TimeInterval(xTime)) ?? "0:00"
-				let oFormattedTime = self.timeFormatter.string(from: TimeInterval(oTime)) ?? "0:00"
-
-				// update the label text
-				self.xTimerLabel.stringValue = xFormattedTime
-				self.xTimerLabel.font = NSFont.monospacedSystemFont(ofSize: 28, weight: .bold)
-				self.oTimerLabel.stringValue = oFormattedTime
-				self.oTimerLabel.font = NSFont.monospacedSystemFont(ofSize: 28, weight: .bold)
-
-				// Update text color based on the active player
-				if activePlayer == .X {
-					self.xTimerLabel.textColor = NSColor.systemGreen
-					self.oTimerLabel.textColor = NSColor.labelColor
-				} else {
-					self.xTimerLabel.textColor = NSColor.labelColor
-					self.oTimerLabel.textColor = NSColor.systemGreen
-				}
-			}
-			.store(in: &cancellables)
-
-		tictacModel.$hasPendingMoves
-			.receive(on: RunLoop.main)
-			.sink { [weak self] hasMoves in
-				self?.confirmButton.isHidden = !hasMoves
-				self?.cancelButton.isHidden = !hasMoves
-			}
-			.store(in: &cancellables)
-	}
-
-	private func setupAlertSubscriber() {
-		tictacModel.$activeAlert
-			.receive(on: RunLoop.main)
-			.sink { [weak self] gameAlert in
-				// if gameAlert is not nil -> show alert
-				if let alertType = gameAlert {
-					self?.showAlert(for: alertType)
-				}
-			}
-			.store(in: &cancellables)
-	}
+//	private func handleActivePlayerChange() {
+//		let isPlayerXTurn = (tictacModel.activePlayer == .X)
+//		gamePieceBoxPlayerX.isDraggable = isPlayerXTurn
+//		gamePieceBoxPlayerO.isDraggable = !isPlayerXTurn
+//		gamePieceBoxPlayerX.alphaValue = isPlayerXTurn ? 1.0 : 0.5
+//		gamePieceBoxPlayerO.alphaValue = !isPlayerXTurn ? 1.0 : 0.5
+//	}
 
 	private func showAlert(for alert: GameAlert) {
 		let nsAlert = NSAlert()
@@ -231,43 +167,64 @@ class MainViewController: NSViewController {
 			nsAlert.addButton(withTitle: "OK")
 		}
 
-
 		let response = nsAlert.runModal()
 
-		// handle response of buttons
 		if response == .alertFirstButtonReturn {
-			// NEW GAME
 			tictacModel.resetGame()
 			timerModel.reset()
 			timerModel.startTimer(for: .X)
 			updateUI()
 		}
 		if response == .alertSecondButtonReturn {
-			// REPLAY
-			let events = tictacModel.buildReplayEvents(from: tictacModel.moveHistory)
-			Task { await tictacModel.replaySimple(events: events)}
-
+			let events = tictacModel.buildReplayEvents(tictacModel.moveHistory)
+			Task { await tictacModel.replaySimple(events) }
 		}
+
 		tictacModel.activeAlert = nil
 	}
 
-	private func setupBoardSubscriber() {
-		// combine publisher board + tempboard ---> if one changes, the sink block is executed
-		Publishers.CombineLatest(tictacModel.$board, tictacModel.$tempBoard)
-			.receive(on: RunLoop.main)
-			.sink { [weak self] (board, tempBoard) in
-				self?.updateUI()
-			}
-			.store(in: &cancellables)
+	@IBAction func resetButtonTapped(_ sender: NSButton) {
+		delegate?.didRequestModeSelection()
+		tictacModel.resetGame()
+		scoreModel.resetScores()
 	}
 
+	@IBAction func confirmButtonTapped(_ sender: Any) {
+		tictacModel.commitTempMoves()
+	}
+
+	@IBAction func cancelButtonTapped(_ sender: Any) {
+		tictacModel.clearTempMoves()
+	}
+
+	func setupBoard(for mode: String) {
+		if let activeController = activeBoardController {
+			activeController.view.removeFromSuperview()
+			activeController.removeFromParent()
+		}
+		if mode == "tap" {
+			let boardVC = TapBoardViewController()
+			boardVC.delegate = self
+			self.tapBoardVC = boardVC
+			activeBoardController = boardVC
+		} else {
+			let boardVC = DragAndDropViewController(gameModel: self.tictacModel)
+			self.dragAndDropVC = boardVC
+			activeBoardController = boardVC
+		}
+		guard let activeController = activeBoardController else { return }
+		addChild(activeController)
+		boardContainerView.addSubview(activeController.view)
+		activeController.view.frame = boardContainerView.bounds
+		activeController.view.autoresizingMask = [.width, .height]
+	}
+
+	// UI Styling Helpers
 	private func styleLabel(_ label: NSTextField) {
 		label.alignment = .center
-
 		label.layer?.cornerRadius = 8
 		label.layer?.backgroundColor = NSColor.systemBlue.withAlphaComponent(0.1).cgColor
 		label.layer?.masksToBounds = false
-
 		label.layer?.shadowColor = NSColor.black.cgColor
 		label.layer?.shadowOffset = CGSize(width: 0, height: -1)
 		label.layer?.shadowOpacity = 0.2
@@ -277,11 +234,9 @@ class MainViewController: NSViewController {
 	private func styleButton(_ button: NSButton) {
 		button.wantsLayer = true
 		guard let layer = button.layer else { return }
-		
 		layer.cornerRadius = 8
 		layer.backgroundColor = NSColor.lightGray.cgColor
 		layer.masksToBounds = false
-
 		layer.shadowColor = NSColor.black.cgColor
 		layer.shadowOffset = CGSize(width: 0, height: -1)
 		layer.shadowOpacity = 0.1
@@ -291,11 +246,9 @@ class MainViewController: NSViewController {
 
 extension MainViewController: TapBoardDelegate {
 	func didTapButton(at index: Int) {
-
-		// Ensure timer is running (it should already be from viewDidLoad)
 		if !timerModel.isRunning {
 			timerModel.startTimer(for: tictacModel.activePlayer)
 		}
-		tictacModel.buttonPressed(i: index)
+		tictacModel.buttonPressed(at: index)
 	}
 }

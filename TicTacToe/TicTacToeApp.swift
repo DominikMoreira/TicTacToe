@@ -4,40 +4,25 @@
 //
 //  Created by Dominik Wunderlich on 01.09.25.
 //
-
 import SwiftUI
 
 @main
 struct TicTacToeApp: App {
+	private let scoreModel = ScoreModelObjC()
+	private let timerModel = TimerModelObjC()
 
-	// create models here
-	private let scoreModel: ScoreModelObjC
-	private let timerModel: TimerModelSwiftAdapter
-	private let ticTacModel: SwiftTicTacModel_Legacy
-	private let objcTimerModel: TimerModelObjC
+	@StateObject private var viewModel: TicTacViewModel
 
-	// init
 	init() {
-		let score = ScoreModelObjC()
+		let objcLogic = TicTacModel(scoreModel: scoreModel, timerModel: timerModel)
 
-		let objcTimer = TimerModelObjC()
-		let adapterTimer = TimerModelSwiftAdapter(timerModel: objcTimer)
-
-		let tictac = SwiftTicTacModel_Legacy(scoreModel: score, timerModel: objcTimer)
-
-		self.scoreModel = score
-		self.objcTimerModel = objcTimer
-		self.timerModel = adapterTimer
-		self.ticTacModel = tictac
+		_viewModel = StateObject(wrappedValue: TicTacViewModel(gameLogic: objcLogic))
 	}
 
-    var body: some Scene {
-        WindowGroup {
-            ContentView(
-				scoreProvider: scoreModel,
-				tictacModel: ticTacModel,
-				timerModel: timerModel
-			)
-        }
-    }
+	var body: some Scene {
+		WindowGroup {
+			ContentView()
+				.environmentObject(viewModel)
+		}
+	}
 }

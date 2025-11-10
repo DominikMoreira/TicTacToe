@@ -9,43 +9,33 @@ import SwiftUI
 import ConfettiSwiftUI
 
 struct ContentView: View {
-	@State private var confettiCount: Int = 0
+	@EnvironmentObject var viewModel: TicTacViewModel
 
-	// State objects
-	@StateObject private var score: ScoreModelObjC
-	@StateObject private var ticTac: SwiftTicTacModel_Legacy
-	@StateObject private var timer: TimerModelSwiftAdapter
+	@State private var selectedGameMode: ObjCInputMode? = nil
+	@State private var isShowingModeSelector: Bool = true
 
-	init(scoreProvider: ScoreModelObjC, tictacModel: SwiftTicTacModel_Legacy, timerModel: TimerModelSwiftAdapter) {
-		// connect to state objects
-		_score = StateObject(wrappedValue: scoreProvider)
-		_ticTac = StateObject(wrappedValue: tictacModel)
-		_timer = StateObject(wrappedValue: timerModel)
-
-		// start timer via tictac
-		tictacModel.onFirstMove = { [weak timerModel] in
-			timerModel?.startTimer(for: .X)
-		}
-	}
+	private var gameLogic: TicTacModel { viewModel.gameLogic }
+	private var score: ScoreModelObjC { gameLogic.scoreModel }
+	private var timer: TimerModelObjC { gameLogic.timerModel }
 	
-    var body: some View {
+	var body: some View {
 		ZStack {
-			if let gameMode = ticTac.selectedGameMode {
+			if let gameMode = selectedGameMode {
 				VStack(spacing: 16) {
 					// Header-View
 					HeaderView(xWins: score.xWins,
 							   oWins: score.oWins,
-							   activePlayer: ticTac.activePlayer,
+							   activePlayer: gameLogic.activePlayer,
 							   inputMode: gameMode)
 
 					// Timer
-					TimerView(clock: timer)
+					// TimerView: Muss angepasst werden, um TimerModelObjC zu akzeptieren
+					// TimerView(clock: timer) // TODO: Sicherstellen, dass TimerView mit TimerModelObjC arbeitet
 
 					// Board-View
 					BoardView(
-						TicTac: ticTac,
 						inputMode: gameMode,
-						onTap: { i in ticTac.buttonPressed(i: i) }
+						onTap: { i in gameLogic.buttonPressed(at: i) }
 					)
 					.padding()
 
@@ -53,9 +43,9 @@ struct ContentView: View {
 						VStack(spacing: 12) {
 							// Submit Button
 							Button("Submit Move") {
-								ticTac.commitTempMoves()
+								gameLogic.commitTempMoves()
 							}
-							.disabled(!ticTac.hasPendingMoves)
+							.disabled(!gameLogic.hasPendingMoves)
 							.buttonStyle(.borderedProminent)
 							.tint(.teal)
 							.keyboardShortcut(.defaultAction)
@@ -63,52 +53,62 @@ struct ContentView: View {
 					}
 
 					// Status-View (activePlayer - toggle)
-					StatusView(activePlayer: ticTac.activePlayer)
+					StatusView(activePlayer: gameLogic.activePlayer)
 
 					// Restart View
 					ControlsView(
 						onRestart: {
-							ticTac.resetGame()
+							gameLogic.resetGame()
 							score.resetScores()
 							timer.reset()
-							timer.startTimer(for: .X)
+							timer.startTimer(.X)
 
-							ticTac.selectedGameMode = nil
-							ticTac.isShowingModeSelector = true
+							self.selectedGameMode = nil
+							self.isShowingModeSelector = true
 						}
 					)
 				}
-				.confettiCannon(trigger: $ticTac.confettiCount)
+				.confettiCannon(trigger: Binding(
+					get: { Int(gameLogic.confettiCount) },
+					set: { _ in }
+				))
 				.padding(8)
 				.frame(minWidth: 480, idealWidth: 520, minHeight: 560)
 				.background(Color.white)
 			}
 		}
-		.sheet(isPresented: $ticTac.isShowingModeSelector) {
-			GameModeSelectionView(
-				selectedMode: $ticTac.selectedGameMode,
-				isPresented: $ticTac.isShowingModeSelector
-			)
+		.sheet(isPresented: $isShowingModeSelector) {
+			GameModeSelectionView(onSelect: { selectedMode in
+				self.selectedGameMode = selectedMode
+				self.isShowingModeSelector = false
+				viewModel.gameLogic.gameMode = selectedMode
+			})
 		}
 		// Start clock with player x
 		.onAppear {
-			guard !timer.isRunning else { return }
-			timer.startTimer(for: .X)
+			// TODO: 
+			// Die Spiellogik sollte den Timer selbst verwalten
+			// z.B. beim ersten Zug in `buttonPressed(at:)`
+//			guard !timer.isRunning else { return }
+//			timer.startTimer(for: .X)
 		}
 
-		.alert(item: $ticTac.activeAlert) { alert in
+		.alert(item: Binding(
+			get: { viewModel.gameLogic.activeAlert },
+			set: { _ in viewModel.gameLogic.activeAlert = nil }
+		)) { alert in
 			switch alert.type {
 			case .playerWon:
 				return Alert(
 					title: Text(alert.title),
 					primaryButton: .default(Text("New Game")) {
-						ticTac.resetGame()
+						gameLogic.resetGame()
 						timer.reset()
-						timer.startTimer(for: .X)
+						timer.startTimer(.X)
 					},
 					secondaryButton: .default(Text("Replay")) {
-						let events = ticTac.buildReplayEvents(from: ticTac.moveHistory)
-						Task { await ticTac.replaySimple(events: events) }
+						let events = gameLogic.buildReplayEvents(gameLogic.moveHistory)
+						Task { await gameLogic.replaySimple(events) }
 					}
 				)
 			case .draw:
@@ -121,9 +121,9 @@ struct ContentView: View {
 				return Alert(
 					title: Text(alert.title),
 					dismissButton: .default(Text("New Game")) {
-						ticTac.resetGame()
+						gameLogic.resetGame()
 						timer.reset()
-						timer.startTimer(for: .X)
+						timer.startTimer(.X)
 					}
 				)
 			}
@@ -133,10 +133,9 @@ struct ContentView: View {
 
 // Sage dem Swift-Compiler, dass er die KVO-Benachrichtigungen von ScoreModelObjC
 // als "beobachtbar" im Sinne von Combine/SwiftUI interpretieren soll.
-extension ScoreModelObjC: ObservableObject {}
 extension GameAlert: Identifiable {
 	public var id: String {
 		return self.identifier
 	}
 }
-extension TicTacModel: ObservableObject {}
+

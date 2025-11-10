@@ -24,12 +24,15 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, assign, readonly) NSInteger confettiCount;
 @property (nonatomic, strong, readonly) NSArray<id> *tempBoard;
 @property (nonatomic, assign, readonly) BOOL hasPendingMoves;
-@property (nonatomic, strong, nullable, readonly) GameAlert *activeAlert;
+@property (nonatomic, strong, nullable) GameAlert *activeAlert;
 @property (nonatomic, strong, readonly) NSArray<MoveHistoryItem *> *moveHistory;
 
 
 @property (nonatomic, strong, readonly) ScoreModelObjC *scoreModel;
 @property (nonatomic, strong, readonly) TimerModelObjC *timerModel;
+
+@property (nonatomic, strong) NSDate *lastUpdateTime;
+@property (nonatomic, assign) ObjCInputMode gameMode;
 
 // Initializer
 - (instancetype)initWithScoreModel:(ScoreModelObjC *)scoreModel timerModel:(TimerModelObjC *)timerModel;
@@ -38,6 +41,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)buttonPressedAtIndex:(NSInteger)index;
 - (void)resetGame;
 - (NSString *)buttonLabel:(NSInteger)index;
+//- (void)setGameMode:(ObjCInputMode)mode;
 
 // Methods - TempMoves
 - (void)addTempMoveAtIndex:(NSInteger)index;

@@ -25,7 +25,6 @@
 @property (nonatomic, assign, readwrite) NSInteger confettiCount;
 @property (nonatomic, strong, readwrite) NSMutableArray<id> *tempBoard;
 @property (nonatomic, assign, readwrite) BOOL hasPendingMoves;
-@property (nonatomic, strong, nullable, readwrite) GameAlert *activeAlert;
 
 // --- private properties - only known inside class ---
 @property (nonatomic, assign) BOOL didCelebrate;
@@ -54,9 +53,10 @@
 	if (timer.isTimeout) {
 
 		if (self.activeAlert.type != GameAlertTypeTimeout) {
-			 [self willChangeValueForKey:@"activeAlert"];
-			 _activeAlert = [GameAlert timeoutAlert];
-			 [self didChangeValueForKey:@"activeAlert"];
+			[self willChangeValueForKey:@"activeAlert"];
+			_activeAlert = [GameAlert timeoutAlert];
+			[self didChangeValueForKey:@"activeAlert"];
+			self.lastUpdateTime = [NSDate date];
 		}
 	}
 }
@@ -111,6 +111,7 @@
 	[self didChangeValueForKey:@"moveHistory"];
 
 	[_timerModel reset];
+	self.lastUpdateTime = [NSDate date];
 }
 
 - (void)buttonPressedAtIndex:(NSInteger)index {
@@ -168,6 +169,7 @@
 		[self didChangeValueForKey:@"activePlayer"];
 		[_timerModel switchPlayer];
 	}
+	self.lastUpdateTime = [NSDate date];
 }
 
 - (NSString *)buttonLabel:(NSInteger)index {
@@ -182,9 +184,16 @@
 		PlayerObject tempPlayer = [tempPlayerObject integerValue];
 		return (tempPlayer == PlayerObjectX) ? @"X" : @"O";
 	}
-
+	self.lastUpdateTime = [NSDate date];
 	return @"";
 }
+
+//- (void)setGameMode:(ObjCInputMode)mode {
+//	self.gameMode = mode;
+//	NSLog(@"Game mode set to: %ld", (long)self.gameMode);
+//	self.lastUpdateTime = [NSDate date];
+//
+//}
 
 #pragma mark - Private helper methods
 - (BOOL)checkWinner {
@@ -220,6 +229,7 @@
 
 		[_scoreModel addScore:_activePlayer];
 	}
+	self.lastUpdateTime = [NSDate date];
 	return won;
 }
 
@@ -250,6 +260,7 @@
 	MoveHistoryItem *historyItem = [[MoveHistoryItem alloc]
 									initWithIndex:index player: _activePlayer];
 	[[self mutableArrayValueForKey:@"moveHistory"] addObject:historyItem];
+	self.lastUpdateTime = [NSDate date];
 }
 
 - (void)removeTempMoveAtIndex:(NSInteger)index {
@@ -285,6 +296,7 @@
 		_hasPendingMoves = stillHasPendingMoves;
 		[self didChangeValueForKey:@"hasPendingMoves"];
 	}
+	self.lastUpdateTime = [NSDate date];
 }
 
 - (void)clearTempMoves {
@@ -295,6 +307,7 @@
 	[self willChangeValueForKey:@"hasPendingMoves"];
 	_hasPendingMoves = NO;
 	[self didChangeValueForKey:@"hasPendingMoves"];
+//	self.lastUpdateTime = [NSDate date];
 }
 
 - (void)commitTempMoves {
@@ -309,6 +322,7 @@
 	}
 
 	[self clearTempMoves];
+	self.lastUpdateTime = [NSDate date];
 }
 
 - (void)handleDrop:(PlayerObject)player sourceIndex:(NSNumber *)sourceIndex destinationIndex:(NSInteger)destinationIndex {
@@ -349,6 +363,7 @@
 			[self addTempMoveAtIndex:destinationIndex];
 		}
 	}
+	self.lastUpdateTime = [NSDate date];
 }
 
 #pragma mark - Replay methods
@@ -382,6 +397,7 @@
 		[events addObject:place];
 		i += 1;
 	}
+	self.lastUpdateTime = [NSDate date];
 	return [events copy];
 }
 
@@ -444,6 +460,7 @@
 			});
 		}
 	});
+	self.lastUpdateTime = [NSDate date];
 }
 
 @end

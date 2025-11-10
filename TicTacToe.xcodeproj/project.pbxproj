@@ -20,7 +20,6 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Model/GameAlert.m,
-				Model/GameLogic.swift,
 				Model/GamePieceObjC.m,
 				Model/MoveHistoryItem.m,
 				Model/PlaceEvent.m,
@@ -29,6 +28,7 @@
 				Model/ScoreModelObjC.m,
 				Model/TempPlaceEvent.m,
 				Model/TicTacModel.m,
+				Model/TicTacViewModel.swift,
 				Model/TimerModelObjC.m,
 				Model/TimerModelSwiftAdapter.swift,
 			);

@@ -14,27 +14,24 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
 	private let scoreModel: ScoreModelObjC
 	private let timerModel: TimerModelSwiftAdapter
-	private let ticTacModel: SwiftTicTacModel_Legacy
+	private let objcTicTacModel: TicTacModel
 	private let objcTimerModel: TimerModelObjC
 
-//	private var mainViewController: MainViewController!
-//	private var modeSelectionViewController: ModeSelectionViewController!
-
 	override init() {
-		let score = ScoreModelObjC()
+	 let score = ScoreModelObjC()
+	 let objcTimer = TimerModelObjC()
 
-		let objcTimer = TimerModelObjC()
-		let adapterTimer = TimerModelSwiftAdapter(timerModel: objcTimer)
+	 let mainLogic = TicTacModel(scoreModel: score, timerModel: objcTimer)
 
-		let ticTac = SwiftTicTacModel_Legacy(scoreModel: score, timerModel: objcTimer)
+	 let adapterTimer = TimerModelSwiftAdapter(timerModel: objcTimer)
 
-		self.scoreModel = score
-		self.objcTimerModel = objcTimer
-		self.timerModel = adapterTimer
-		self.ticTacModel = ticTac
+	 self.scoreModel = score
+	 self.objcTimerModel = objcTimer
+	 self.objcTicTacModel = mainLogic
+	 self.timerModel = adapterTimer
 
-		super.init()
-	}
+	 super.init()
+ }
 
 	func applicationDidFinishLaunching(_ aNotification: Notification) {
 		showModeSelection()
@@ -47,19 +44,20 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 		window.title = "Choose Mode"
 	}
 
+
 	private func showMainGame(selectedMode: String) {
-		let mainViewController = MainViewController(
-			tictacModel: self.ticTacModel,
-			scoreModel: self.scoreModel,
-			timerModel: self.timerModel
-		)
-		mainViewController.delegate = self
+	 let mainViewController = MainViewController(
+		 tictacModel: self.objcTicTacModel,
+		 scoreModel: self.scoreModel,
+		 timerModel: self.timerModel
+	 )
+	 mainViewController.delegate = self
 
-		window.contentViewController = mainViewController
-		window.title = "Tic Tac Toe"
+	 window.contentViewController = mainViewController
+	 window.title = "Tic Tac Toe"
 
-		mainViewController.setupBoard(for: selectedMode)
-	}
+	 mainViewController.setupBoard(for: selectedMode)
+ }
 
 	func applicationWillTerminate(_ aNotification: Notification) {
 		// Insert code here to tear down your application

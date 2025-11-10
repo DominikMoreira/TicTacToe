@@ -8,7 +8,8 @@
 import SwiftUI
 
 struct BoardView: View {
-	@ObservedObject var TicTac: SwiftTicTacModel_Legacy
+	@EnvironmentObject var viewModel: TicTacViewModel
+
 	let inputMode: ObjCInputMode
 	let onTap: (Int) -> Void
 
@@ -17,76 +18,48 @@ struct BoardView: View {
 		Array(repeating: GridItem(.flexible(), spacing: spacing, alignment: .center), count: 3)
 	}
 
+	private func playerObject(from any: Any?) -> PlayerObject? {
+		if let num = any as? NSNumber {
+			return PlayerObject(rawValue: num.intValue)
+		}
+		return nil
+	}
+
 	var body: some View {
+		let gameLogic = viewModel.gameLogic
+
 		GeometryReader { geo in
 			let side = min(geo.size.width, geo.size.height)
 			
 			ZStack {
-				// Black background board for the whole board
-				RoundedRectangle(cornerRadius: 16)
-					.fill(Color.black)
-					
-				// 3x3 white Buttons Grid on top
+				RoundedRectangle(cornerRadius: 16).fill(Color.black)
+
 				LazyVGrid(columns: columns, spacing: spacing) {
 					ForEach(0..<9, id: \.self) { i in
-						Button {
-							if inputMode == .tap {
-								onTap(i)
-							} else if inputMode == .drag {
-								if TicTac.tempBoard[i] == nil && TicTac.board[i] == nil {
-									TicTac.removeTempMove(at: i)
+						BoardCellView(
+							index: i,
+							playerSymbol: gameLogic.buttonLabel(i),
+							tempPlayer: playerObject(from: gameLogic.tempBoard[i]),
+							boardPlayer: playerObject(from: gameLogic.board[i]),
+							inputMode: self.inputMode,
+							side: side,
+							onTap: self.onTap,
+							onDrop: { gamePiece, destinationIndex in
+								// Die Logik wird hier ausgeführt, nachdem onDrop sie gemeldet hat
+								DispatchQueue.main.async {
+									gameLogic.handleDrop(gamePiece.player, sourceIndex: gamePiece.sourceIndex, destinationIndex: destinationIndex)
 								}
-							}
-						} label: {
-							ZStack {
-								RoundedRectangle(cornerRadius: 6)
-									.fill(Color.white)
-								Text(TicTac.buttonLabel(i: i))
-									.font(.system(size: side / 6, weight: .bold, design: .rounded))
-//									.foregroundColor(TicTac.colorForCell(i: i))
-									.scaleEffect(TicTac.tempBoard[i] != nil && TicTac.board[i] == nil ? 1.2 : 1)
-									.animation(.easeInOut(duration: 0.2), value: TicTac.tempBoard[i])
-							}
-							.aspectRatio(1, contentMode: .fit)
-
-							// Every cell is a destination for the GamePiece
-							.onDrop(of: ["com.tictactoe.gamepiece"],
-									isTargeted: nil) { providers in
-								guard let provider = providers.first else {
-									return false
-								}
-								// let provider unpack item
-								provider.loadObject(ofClass: GamePieceObjC.self) { (gamePiece, error) in
-									DispatchQueue.main.async {
-										if let droppedPiece = gamePiece as? GamePieceObjC {
-											TicTac.handleDrop(of: droppedPiece, at: i)
-										}
-									}
-								}
-								return true
-							}
-
-							// Make Cell draggable when a temporary piece is on it
-							.onDrag {
-								guard let playerForCell = TicTac.tempBoard[i] else {
-									return NSItemProvider()
-								}
-
-								let pieceToDrag = GamePieceObjC(player: playerForCell, sourceIndex: NSNumber(value: i))
-								print(pieceToDrag)
-
+							},
+							onRemoveTempMove: { index in
+								gameLogic.removeTempMove(at: index)
+							},
+							onDrag: { index, player in
+								let pieceToDrag = GamePieceObjC(player: player, sourceIndex: NSNumber(value: index))
 								return NSItemProvider(object: pieceToDrag)
 							}
-							// make cell only draggable if a gamepiece is on it
-							.disabled(TicTac.tempBoard[i] == nil)
-						}
-						.buttonStyle(.plain)
+						)
 					}
 				}
-				.frame(width: side, height: side)
-
-				GridLines()
-					.allowsHitTesting(false)
 			}
 			.frame(width: side, height: side)
 			.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
@@ -127,6 +100,62 @@ private struct GridLines: View {
 		}
 	}
 }
+
+private struct BoardCellView: View {
+	let index: Int
+	let playerSymbol: String
+	let tempPlayer: PlayerObject?
+	let boardPlayer: PlayerObject?
+	let inputMode: ObjCInputMode
+	let side: CGFloat
+
+	let onTap: (Int) -> Void
+	let onDrop: (GamePieceObjC, Int) -> Void
+	let onRemoveTempMove: (Int) -> Void
+	let onDrag: (Int, PlayerObject) -> NSItemProvider
+
+	var body: some View {
+		Button(action: {
+			// Button-Logik ist jetzt hier gekapselt
+			if inputMode == .tap {
+				onTap(index)
+			} else if inputMode == .drag {
+				if tempPlayer == nil && boardPlayer == nil {
+					onRemoveTempMove(index)
+				}
+			}
+		}) {
+			// Optik
+			ZStack {
+				RoundedRectangle(cornerRadius: 6).fill(Color.white)
+				Text(playerSymbol)
+					.font(.system(size: side / 6, weight: .bold, design: .rounded))
+					.scaleEffect(tempPlayer != nil && boardPlayer == nil ? 1.2 : 1)
+					.animation(.easeInOut(duration: 0.2), value: tempPlayer)
+			}
+			.aspectRatio(1, contentMode: .fit)
+		}
+		.buttonStyle(.plain)
+		.onDrop(of: ["com.tictactoe.gamepiece"], isTargeted: nil) { providers in
+			guard let provider = providers.first else { return false }
+			provider.loadObject(ofClass: GamePieceObjC.self) { (gamePiece, error) in
+				if let droppedPiece = gamePiece as? GamePieceObjC {
+					// Rufen Sie den Closure mit den notwendigen Daten auf
+					onDrop(droppedPiece, index)
+				}
+			}
+			return true
+		}
+		.onDrag {
+			// Closure aufrufen, um das ItemProvider zu erhalten
+			guard let player = tempPlayer else { return NSItemProvider() }
+			return onDrag(index, player)
+		}
+		.disabled(tempPlayer == nil)
+	}
+}
+
+
 
 
 //
