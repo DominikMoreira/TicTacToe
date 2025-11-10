@@ -6,6 +6,7 @@
 //
 
 import Cocoa
+import Combine
 
 protocol MainViewControllerDelegate: AnyObject {
 	func didRequestModeSelection()
@@ -17,6 +18,8 @@ class MainViewController: NSViewController {
 	private let scoreModel: ScoreModelObjC
 	private let tictacModel: TicTacModel
 	private let timerModel: TimerModelSwiftAdapter
+
+	private var cancellables = Set<AnyCancellable>()
 
 	init(tictacModel: TicTacModel, scoreModel: ScoreModelObjC, timerModel: TimerModelSwiftAdapter) {
 		self.scoreModel = scoreModel
@@ -78,9 +81,21 @@ class MainViewController: NSViewController {
 		oScoreBox.fillColor = NSColor(calibratedRed: 1.0, green: 0.85, blue: 0.85, alpha: 1.0)
 		oScoreBox.cornerRadius = 10.0
 
-		timerModel.reset()
+		// Style and initial timer sync
 		styleLabel(statusLabel)
 		styleButton(resetButton)
+
+		// Wire timer adapter -> UI
+		bindTimer()
+	}
+
+	override func viewDidAppear() {
+		super.viewDidAppear()
+		// TIMER
+		// Start the timer when the game screen appears, beginning with Player .X
+		if !timerModel.isRunning {
+			timerModel.startTimer(for: .X)
+		}
 	}
 
 	deinit {
@@ -89,6 +104,7 @@ class MainViewController: NSViewController {
 		tictacModel.removeObserver(self, forKeyPath: "activePlayer")
 		tictacModel.removeObserver(self, forKeyPath: "activeAlert")
 		tictacModel.removeObserver(self, forKeyPath: "hasPendingMoves")
+		cancellables.removeAll()
 	}
 
 	// KVO Callback
@@ -104,8 +120,6 @@ class MainViewController: NSViewController {
 			switch keyPath {
 			case "board", "tempBoard":
 				self.updateUI()
-//			case "activePlayer":
-//				self.handleActivePlayerChange()
 			case "activeAlert":
 				if let alert = self.tictacModel.activeAlert {
 					self.showAlert(for: alert)
@@ -143,14 +157,60 @@ class MainViewController: NSViewController {
 		dragAndDropVC?.updateBoard(board: board, tempBoard: tempBoard)
 	}
 
+	private func updateTimerUI() {
+		let xText = timeFormatter.string(from: TimeInterval(timerModel.xRemaining)) ?? "0:00"
+		let oText = timeFormatter.string(from: TimeInterval(timerModel.oRemaining)) ?? "0:00"
+		xTimerLabel.stringValue = xText
+		oTimerLabel.stringValue = oText
 
-//	private func handleActivePlayerChange() {
-//		let isPlayerXTurn = (tictacModel.activePlayer == .X)
-//		gamePieceBoxPlayerX.isDraggable = isPlayerXTurn
-//		gamePieceBoxPlayerO.isDraggable = !isPlayerXTurn
-//		gamePieceBoxPlayerX.alphaValue = isPlayerXTurn ? 1.0 : 0.5
-//		gamePieceBoxPlayerO.alphaValue = !isPlayerXTurn ? 1.0 : 0.5
-//	}
+		// Highlight active player's timer when running
+		if timerModel.isRunning {
+			if timerModel.current == .X {
+				xTimerLabel.textColor = .systemGreen
+				oTimerLabel.textColor = .labelColor
+			} else {
+				oTimerLabel.textColor = .systemGreen
+				xTimerLabel.textColor = .labelColor
+			}
+		} else {
+			xTimerLabel.textColor = .labelColor
+			oTimerLabel.textColor = .labelColor
+		}
+	}
+
+	private func bindTimer() {
+		// Any change to these should refresh the labels
+		timerModel.$xRemaining
+			.receive(on: RunLoop.main)
+			.sink { [weak self] _ in self?.updateTimerUI() }
+			.store(in: &cancellables)
+
+		timerModel.$oRemaining
+			.receive(on: RunLoop.main)
+			.sink { [weak self] _ in self?.updateTimerUI() }
+			.store(in: &cancellables)
+
+		timerModel.$current
+			.receive(on: RunLoop.main)
+			.sink { [weak self] _ in self?.updateTimerUI() }
+			.store(in: &cancellables)
+
+		timerModel.$isRunning
+			.receive(on: RunLoop.main)
+			.sink { [weak self] _ in self?.updateTimerUI() }
+			.store(in: &cancellables)
+
+		timerModel.$isTimeout
+			.receive(on: RunLoop.main)
+			.sink { [weak self] isTimeout in
+				self?.updateTimerUI()
+				if isTimeout {
+					// Let the Objective-C model raise its alert; it already does in timerDidChangeState:
+					// Here we could also show an AppKit alert directly if needed.
+				}
+			}
+			.store(in: &cancellables)
+	}
 
 	private func showAlert(for alert: GameAlert) {
 		let nsAlert = NSAlert()
@@ -246,9 +306,7 @@ class MainViewController: NSViewController {
 
 extension MainViewController: TapBoardDelegate {
 	func didTapButton(at index: Int) {
-		if !timerModel.isRunning {
-			timerModel.startTimer(for: tictacModel.activePlayer)
-		}
+		// Timer now starts when the game screen appears, not on first tap.
 		tictacModel.buttonPressed(at: index)
 	}
 }
