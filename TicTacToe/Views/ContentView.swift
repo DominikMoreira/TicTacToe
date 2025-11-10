@@ -16,7 +16,7 @@ struct ContentView: View {
 
 	private var gameLogic: TicTacModel { viewModel.gameLogic }
 	private var score: ScoreModelObjC { gameLogic.scoreModel }
-	private var timer: TimerModelObjC { gameLogic.timerModel }
+	private var timerAdapter: TimerModelSwiftAdapter { viewModel.timerAdapter }
 	
 	var body: some View {
 		ZStack {
@@ -29,8 +29,7 @@ struct ContentView: View {
 							   inputMode: gameMode)
 
 					// Timer
-					// TimerView: Muss angepasst werden, um TimerModelObjC zu akzeptieren
-					// TimerView(clock: timer) // TODO: Sicherstellen, dass TimerView mit TimerModelObjC arbeitet
+					TimerView(clock: timerAdapter)
 
 					// Board-View
 					BoardView(
@@ -60,8 +59,8 @@ struct ContentView: View {
 						onRestart: {
 							gameLogic.resetGame()
 							score.resetScores()
-							timer.reset()
-							timer.startTimer(.X)
+							timerAdapter.reset()
+							timerAdapter.startTimer(for: .X)
 
 							self.selectedGameMode = nil
 							self.isShowingModeSelector = true
@@ -86,11 +85,8 @@ struct ContentView: View {
 		}
 		// Start clock with player x
 		.onAppear {
-			// TODO: 
-			// Die Spiellogik sollte den Timer selbst verwalten
-			// z.B. beim ersten Zug in `buttonPressed(at:)`
-//			guard !timer.isRunning else { return }
-//			timer.startTimer(for: .X)
+			guard !timerAdapter.isRunning else { return }
+			timerAdapter.startTimer(for: .X)
 		}
 
 		.alert(item: Binding(
@@ -103,8 +99,8 @@ struct ContentView: View {
 					title: Text(alert.title),
 					primaryButton: .default(Text("New Game")) {
 						gameLogic.resetGame()
-						timer.reset()
-						timer.startTimer(.X)
+						timerAdapter.reset()
+						timerAdapter.startTimer(for: .X)
 					},
 					secondaryButton: .default(Text("Replay")) {
 						let events = gameLogic.buildReplayEvents(gameLogic.moveHistory)
@@ -117,13 +113,13 @@ struct ContentView: View {
 					primaryButton: .default(Text("New Game")) { /* ... */ },
 					secondaryButton: .default(Text("Replay")) { /* ... */ }
 				)
-			case .timeout: // TODO: don´t work yet
+			case .timeout:
 				return Alert(
 					title: Text(alert.title),
 					dismissButton: .default(Text("New Game")) {
 						gameLogic.resetGame()
-						timer.reset()
-						timer.startTimer(.X)
+						timerAdapter.reset()
+						timerAdapter.startTimer(for: .X)
 					}
 				)
 			}
@@ -138,4 +134,3 @@ extension GameAlert: Identifiable {
 		return self.identifier
 	}
 }
-
