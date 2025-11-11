@@ -30,10 +30,17 @@ struct BoardView: View {
 
 		GeometryReader { geo in
 			let side = min(geo.size.width, geo.size.height)
-			
-			ZStack {
-				RoundedRectangle(cornerRadius: 16).fill(Color.black)
+			let corner: CGFloat = 16
+			let borderThickness = max(2, side * 0.035)
 
+			ZStack {
+				// Board background and outer border
+				RoundedRectangle(cornerRadius: corner)
+					.fill(Color.white)
+				RoundedRectangle(cornerRadius: corner)
+					.stroke(Color.black, lineWidth: borderThickness)
+
+				// Cells
 				LazyVGrid(columns: columns, spacing: spacing) {
 					ForEach(0..<9, id: \.self) { i in
 						BoardCellView(
@@ -59,10 +66,13 @@ struct BoardView: View {
 						)
 					}
 				}
+
+				// Classic tic-tac-toe grid lines
+				GridLines()
 			}
+			.clipShape(RoundedRectangle(cornerRadius: corner))
 			.frame(width: side, height: side)
 			.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
-
 		}
 	}
 }

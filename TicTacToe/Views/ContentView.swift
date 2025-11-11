@@ -98,20 +98,14 @@ struct ContentView: View {
 				return Alert(
 					title: Text(alert.title),
 					primaryButton: .default(Text("New Game")) {
-						print("DEBUG [Alert.playerWon] New Game tapped — resetting game and timer")
 						gameLogic.resetGame()
-						print("DEBUG [Alert.playerWon] Game reset completed")
 						timerAdapter.reset()
-						print("DEBUG [Alert.playerWon] Timer reset completed")
 						timerAdapter.startTimer(for: .X)
-						print("DEBUG [Alert.playerWon] Timer started for player X")
 					},
 					secondaryButton: .default(Text("Replay")) {
 						let events = gameLogic.buildReplayEvents(gameLogic.moveHistory)
-						print("DEBUG [Alert.playerWon] Replay tapped — events count: \(events.count)")
 						Task {
 							await gameLogic.replaySimple(events)
-							print("DEBUG [Alert.playerWon] Replay finished")
 						}
 					}
 				)
@@ -119,20 +113,14 @@ struct ContentView: View {
 				return Alert(
 					title: Text(alert.title),
 					primaryButton: .default(Text("New Game")) {
-						print("DEBUG [Alert.draw] New Game tapped — resetting game and timer")
 						gameLogic.resetGame()
-						print("DEBUG [Alert.draw] Game reset completed")
 						timerAdapter.reset()
-						print("DEBUG [Alert.draw] Timer reset completed")
 						timerAdapter.startTimer(for: .X)
-						print("DEBUG [Alert.draw] Timer started for player X")
 					},
 					secondaryButton: .default(Text("Replay")) {
 						let events = gameLogic.buildReplayEvents(gameLogic.moveHistory)
-						print("DEBUG [Alert.draw] Replay tapped — events count: \(events.count)")
 						Task {
 							await gameLogic.replaySimple(events)
-							print("DEBUG [Alert.draw] Replay finished")
 						}
 					}
 				)
@@ -140,13 +128,9 @@ struct ContentView: View {
 				return Alert(
 					title: Text(alert.title),
 					dismissButton: .default(Text("New Game")) {
-						print("DEBUG [Alert.timeout] New Game tapped — resetting game and timer")
 						gameLogic.resetGame()
-						print("DEBUG [Alert.timeout] Game reset completed")
 						timerAdapter.reset()
-						print("DEBUG [Alert.timeout] Timer reset completed")
 						timerAdapter.startTimer(for: .X)
-						print("DEBUG [Alert.timeout] Timer started for player X")
 					}
 				)
 			}

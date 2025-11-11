@@ -32,7 +32,6 @@ class DraggableView: NSView, NSDraggingSource {
 
 	// Copy GamePieces
 	func draggingSession(_ session: NSDraggingSession, sourceOperationMaskFor context: NSDraggingContext) -> NSDragOperation {
-		print("DEBUG: start dragging")
 		return .copy
 	}
 

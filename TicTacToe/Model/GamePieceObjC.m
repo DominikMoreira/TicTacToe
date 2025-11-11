@@ -74,7 +74,6 @@
 + (nullable instancetype)objectWithItemProviderData:(NSData *)data
 									 typeIdentifier:(NSString *)typeIdentifier
 											  error:(NSError * _Nullable *)outError {
-	NSLog(@"DEBUG: objectWithItemProviderData called with typeIdentifier: %@", typeIdentifier);
 
 	if ([typeIdentifier isEqualToString:@"com.tictactoe.gamepiece"]) {
 		@try {
