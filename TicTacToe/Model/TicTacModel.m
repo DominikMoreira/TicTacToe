@@ -53,79 +53,45 @@
 	if (timer.isTimeout) {
 
 		if (self.activeAlert.type != GameAlertTypeTimeout) {
-			[self willChangeValueForKey:@"activeAlert"];
-			_activeAlert = [GameAlert timeoutAlert];
-			[self didChangeValueForKey:@"activeAlert"];
-			self.lastUpdateTime = [NSDate date];
+			self.activeAlert = [GameAlert timeoutAlert];
 		}
 	}
 }
 
 #pragma mark - Public Game Logic
 - (void)resetGame {
-	[self willChangeValueForKey:@"board"];
-	_board = [NSMutableArray array];
+	self.board = [NSMutableArray array];
 	for (int i = 0; i < 9; i++) {
 		[_board addObject:[NSNull null]];
 	}
-	[self didChangeValueForKey:@"board"];
 
-	[self willChangeValueForKey:@"tempBoard"];
-	_tempBoard = [NSMutableArray arrayWithArray:_board]; // tempBoard ist eine Kopie
-	[self didChangeValueForKey:@"tempBoard"];
+	self.tempBoard = [NSMutableArray arrayWithArray:self.board]; // tempBoard ist eine Kopie
+	self.activePlayer = PlayerObjectX;
+	self.winner = 0;
+	self.hasWon = NO;
+	self.isDrawFlag = NO;
+	self.hasPendingMoves = NO;
+	self.activeAlert = nil;
+	self.confettiCount = 0;
+	self.didCelebrate = NO;
+	self.hasStarted = NO;
+	self.moveHistory = [NSMutableArray array];
+	[self.timerModel reset];
 
-	[self willChangeValueForKey:@"activePlayer"];
-	_activePlayer = PlayerObjectX;
-	[self didChangeValueForKey:@"activePlayer"];
-
-	[self willChangeValueForKey:@"winner"];
-	_winner = 0;
-	[self didChangeValueForKey:@"winner"];
-
-	[self willChangeValueForKey:@"hasWon"];
-	_hasWon = NO;
-	[self didChangeValueForKey:@"hasWon"];
-
-	[self willChangeValueForKey:@"isDrawFlag"];
-	_isDrawFlag = NO;
-	[self didChangeValueForKey:@"isDrawFlag"];
-
-	[self willChangeValueForKey:@"hasPendingMoves"];
-	_hasPendingMoves = NO;
-	[self didChangeValueForKey:@"hasPendingMoves"];
-
-	[self willChangeValueForKey:@"activeAlert"];
-	_activeAlert = nil;
-	[self didChangeValueForKey:@"activeAlert"];
-
-	[self willChangeValueForKey:@"confettiCount"];
-	_confettiCount = 0;
-	[self didChangeValueForKey:@"confettiCount"];
-
-	_didCelebrate = NO;
-
-	_hasStarted = NO;
-
-	[self willChangeValueForKey:@"moveHistory"];
-	_moveHistory = [NSMutableArray array];
-	[self didChangeValueForKey:@"moveHistory"];
-
-	[_timerModel reset];
-	self.lastUpdateTime = [NSDate date];
 }
 
 - (void)buttonPressedAtIndex:(NSInteger)index {
-	if ([_board[index] isKindOfClass:[NSNumber class]] || _winner != 0 || _timerModel.isTimeout) {
-		if (_timerModel.isTimeout) {
-			[self timerDidChangeState:_timerModel];
+	if ([self.board[index] isKindOfClass:[NSNumber class]] || self.winner != 0 || self.timerModel.isTimeout) {
+		if (self.timerModel.isTimeout) {
+			[self timerDidChangeState:self.timerModel];
 		}
 		return;
 	}
 
 	// First move of game
-	if (!_hasStarted) {
-		_hasStarted = YES;
-		[_timerModel startTimer:_activePlayer];
+	if (!self.hasStarted) {
+		self.hasStarted = YES;
+		[self.timerModel startTimer:self.activePlayer];
 	}
 
 	// Execute move
@@ -133,65 +99,45 @@
 	[[self mutableArrayValueForKey:@"tempBoard"] replaceObjectAtIndex:index withObject:@(self.activePlayer)];
 
 	// add move to history
-	MoveHistoryItem *historyItem = [[MoveHistoryItem alloc] initWithIndex:index player:_activePlayer];
+	MoveHistoryItem *historyItem = [[MoveHistoryItem alloc] initWithIndex:index player:self.activePlayer];
 	[[self mutableArrayValueForKey:@"moveHistory"] addObject:historyItem];
 
 	if ([self checkWinner]) {
-		[self willChangeValueForKey:@"winner"];
-		_winner = _activePlayer;
-		[self didChangeValueForKey:@"winner"];
-
-		[self willChangeValueForKey:@"hasWon"];
-		_hasWon = YES;
-		[self didChangeValueForKey:@"hasWon"];
-
-		[self willChangeValueForKey:@"activeAlert"];
-		_activeAlert = [GameAlert playerWonAlertWithPlayer:_activePlayer];
-		[self didChangeValueForKey:@"activeAlert"];
-
-		[_timerModel pause];
+		self.winner = self.activePlayer;
+		self.hasWon = YES;
+		self.activeAlert = [GameAlert playerWonAlertWithPlayer:self.activePlayer];
+		[self.timerModel pause];
 
 	} else if ([self isDraw]) {
-		[self willChangeValueForKey:@"isDrawFlag"];
-		_isDrawFlag = YES;
-		[self didChangeValueForKey:@"isDrawFlag"];
-
-		[self willChangeValueForKey:@"activeAlert"];
-		_activeAlert = [GameAlert drawAlert];
-		[self didChangeValueForKey:@"activeAlert"];
-
-		[_timerModel pause];
+		self.isDrawFlag = YES;
+		self.activeAlert = [GameAlert drawAlert];
+		[self.timerModel pause];
 
 	} else {
 		// Kein Gewinner & kein Unentschieden -> Spieler wechseln
-		[self willChangeValueForKey:@"activePlayer"];
-		_activePlayer = (_activePlayer == PlayerObjectX) ? PlayerObjectO : PlayerObjectX;
-		[self didChangeValueForKey:@"activePlayer"];
-		[_timerModel switchPlayer];
+		self.activePlayer = (self.activePlayer == PlayerObjectX) ? PlayerObjectO : PlayerObjectX;
+		[self.timerModel switchPlayer];
 	}
-	self.lastUpdateTime = [NSDate date];
 }
 
 - (NSString *)buttonLabel:(NSInteger)index {
-	id playerObject = _board[index];
+	id playerObject = self.board[index];
 	if ([playerObject isKindOfClass:[NSNumber class]]) {
 		PlayerObject player = [playerObject integerValue];
 		return (player == PlayerObjectX) ? @"X" : @"O";
 	}
 
-	id tempPlayerObject = _tempBoard[index];
+	id tempPlayerObject = self.tempBoard[index];
 	if ([tempPlayerObject isKindOfClass:[NSNumber class]]) {
 		PlayerObject tempPlayer = [tempPlayerObject integerValue];
 		return (tempPlayer == PlayerObjectX) ? @"X" : @"O";
 	}
-	self.lastUpdateTime = [NSDate date];
 	return @"";
 }
 
 //- (void)setGameMode:(ObjCInputMode)mode {
 //	self.gameMode = mode;
 //	NSLog(@"Game mode set to: %ld", (long)self.gameMode);
-//	self.lastUpdateTime = [NSDate date];
 //
 //}
 
@@ -209,40 +155,36 @@
 		NSInteger b = [tuple[1] integerValue];
 		NSInteger c = [tuple[2] integerValue];
 
-		if ([_board[a] isKindOfClass:[NSNumber class]] &&
-			[_board[a] isEqualToNumber:@(_activePlayer)] &&
-			[_board[b] isKindOfClass:[NSNumber class]] &&
-			[_board[b] isEqualToNumber:@(_activePlayer)] &&
-			[_board[c] isKindOfClass:[NSNumber class]] &&
-			[_board[c] isEqualToNumber:@(_activePlayer)]) {
+		if ([self.board[a] isKindOfClass:[NSNumber class]] &&
+			[self.board[a] isEqualToNumber:@(self.activePlayer)] &&
+			[self.board[b] isKindOfClass:[NSNumber class]] &&
+			[self.board[b] isEqualToNumber:@(self.activePlayer)] &&
+			[self.board[c] isKindOfClass:[NSNumber class]] &&
+			[self.board[c] isEqualToNumber:@(self.activePlayer)]) {
 			won = YES;
 			break;
 		}
 	}
 
-	if (won && !_didCelebrate) {
-		_didCelebrate = YES;
+	if (won && !self.didCelebrate) {
+//		self.didCelebrate = YES;
+//		self.confettiCount +=1;
 
-		[self willChangeValueForKey:@"confettiCount"];
-		_confettiCount +=1;
-		[self didChangeValueForKey:@"confettiCount"];
-
-		[_scoreModel addScore:_activePlayer];
+		[self.scoreModel addScore:self.activePlayer];
 	}
-	self.lastUpdateTime = [NSDate date];
 	return won;
 }
 
 - (BOOL)isDraw {
-	return ![_board containsObject:[NSNull null]];
+	return ![self.board containsObject:[NSNull null]];
 }
 
 #pragma mark - Temporary Moves & Drag Drop
 - (void)addTempMoveAtIndex:(NSInteger)index {
 	// Guards
-	if (_timerModel.isTimeout ||
-		[_board[index] isKindOfClass:[NSNumber class]] ||
-		[_tempBoard[index] isKindOfClass:[NSNumber class]]) {
+	if (self.timerModel.isTimeout ||
+		[self.board[index] isKindOfClass:[NSNumber class]] ||
+		[self.tempBoard[index] isKindOfClass:[NSNumber class]]) {
 		return;
 	}
 
@@ -251,23 +193,20 @@
 
 	// update game state
 	if (!self.hasPendingMoves) {
-		[self willChangeValueForKey:@"hasPendingMoves"];
-		_hasPendingMoves = YES;
-		[self didChangeValueForKey:@"hasPendingMoves"];
+		self.hasPendingMoves = YES;
 	}
 
 	// update move-history
 	MoveHistoryItem *historyItem = [[MoveHistoryItem alloc]
-									initWithIndex:index player: _activePlayer];
+									initWithIndex:index player: self.activePlayer];
 	[[self mutableArrayValueForKey:@"moveHistory"] addObject:historyItem];
-	self.lastUpdateTime = [NSDate date];
 }
 
 - (void)removeTempMoveAtIndex:(NSInteger)index {
 	// only return if there is NO temp piece at index
-	if (_timerModel.isTimeout ||
-		[_board[index] isKindOfClass:[NSNumber class]] ||
-		![_tempBoard[index] isKindOfClass:[NSNumber class]]) {
+	if (self.timerModel.isTimeout ||
+		[self.board[index] isKindOfClass:[NSNumber class]] ||
+		![self.tempBoard[index] isKindOfClass:[NSNumber class]]) {
 		return;
 	}
 
@@ -284,63 +223,53 @@
 	}
 
 	BOOL stillHasPendingMoves = NO;
-	for (NSUInteger i = 0; i < _tempBoard.count; i++) {
-		if ([_tempBoard[i] isKindOfClass:[NSNumber class]] && ![_board[i] isKindOfClass:[NSNumber class]]) {
+	for (NSUInteger i = 0; i < self.tempBoard.count; i++) {
+		if ([self.tempBoard[i] isKindOfClass:[NSNumber class]] && ![_board[i] isKindOfClass:[NSNumber class]]) {
 			stillHasPendingMoves = YES;
 			break;
 		}
 	}
 
 	if (self.hasPendingMoves != stillHasPendingMoves) {
-		[self willChangeValueForKey:@"hasPendingMoves"];
-		_hasPendingMoves = stillHasPendingMoves;
-		[self didChangeValueForKey:@"hasPendingMoves"];
+		self.hasPendingMoves = stillHasPendingMoves;
 	}
-	self.lastUpdateTime = [NSDate date];
 }
 
 - (void)clearTempMoves {
-	[self willChangeValueForKey:@"tempBoard"];
-	_tempBoard = [_board mutableCopy];
-	[self didChangeValueForKey:@"tempBoard"];
-
-	[self willChangeValueForKey:@"hasPendingMoves"];
-	_hasPendingMoves = NO;
-	[self didChangeValueForKey:@"hasPendingMoves"];
-//	self.lastUpdateTime = [NSDate date];
+	self.tempBoard = [self.board mutableCopy];
+	self.hasPendingMoves = NO;
 }
 
 - (void)commitTempMoves {
-	if (_timerModel.isTimeout || !self.hasPendingMoves) {
+	if (self.timerModel.isTimeout || !self.hasPendingMoves) {
 		return;
 	}
 
 	// Find last move
-	MoveHistoryItem *lastMove = [_moveHistory lastObject];
+	MoveHistoryItem *lastMove = [self.moveHistory lastObject];
 	if (lastMove) {
 		[self buttonPressedAtIndex:lastMove.index];
 	}
 
 	[self clearTempMoves];
-	self.lastUpdateTime = [NSDate date];
 }
 
 - (void)handleDrop:(PlayerObject)player sourceIndex:(NSNumber *)sourceIndex destinationIndex:(NSInteger)destinationIndex {
-	if (_timerModel.isTimeout) {
-		[self timerDidChangeState:_timerModel];
+	if (self.timerModel.isTimeout) {
+		[self timerDidChangeState:self.timerModel];
 		return;
 	}
 
-	if ([_board[destinationIndex] isKindOfClass:[NSNumber class]]) {
+	if ([self.board[destinationIndex] isKindOfClass:[NSNumber class]]) {
 		return;
 	}
 
-	BOOL cellHasTempPiece = [_tempBoard[destinationIndex] isKindOfClass:[NSNumber class]];
+	BOOL cellHasTempPiece = [self.tempBoard[destinationIndex] isKindOfClass:[NSNumber class]];
 	if (sourceIndex) {
 		// moving a Temp-Piece
 		NSInteger srcIdx = [sourceIndex integerValue];
 
-		if (![_tempBoard[srcIdx] isEqualToNumber:@(player)]) {
+		if (![self.tempBoard[srcIdx] isEqualToNumber:@(player)]) {
 			return;
 		}
 
@@ -363,7 +292,6 @@
 			[self addTempMoveAtIndex:destinationIndex];
 		}
 	}
-	self.lastUpdateTime = [NSDate date];
 }
 
 #pragma mark - Replay methods
@@ -397,20 +325,17 @@
 		[events addObject:place];
 		i += 1;
 	}
-	self.lastUpdateTime = [NSDate date];
 	return [events copy];
 }
 
 // --- Spielt eine Sequenz von Events mit Pausen ab ---
 - (void)replaySimple:(NSArray<ReplayEvent *> *)events completion:(void (^ __nullable)(void))completion {
 	// Reset celebration state for replay runs
-	_didCelebrate = NO;
+	self.didCelebrate = NO;
 
 	// 1. Setze das Spielbrett für das Replay zurück.
-	[self willChangeValueForKey:@"board"];
-	_board = [NSMutableArray array];
+	self.board = [NSMutableArray array];
 	for (int i = 0; i < 9; i++) { [_board addObject:[NSNull null]]; }
-	[self didChangeValueForKey:@"board"];
 
 	[self willChangeValueForKey:@"tempBoard"];
 	_tempBoard = [NSMutableArray array];
@@ -460,7 +385,6 @@
 			});
 		}
 	});
-	self.lastUpdateTime = [NSDate date];
 }
 
 @end
