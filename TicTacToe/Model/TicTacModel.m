@@ -337,10 +337,8 @@
 	self.board = [NSMutableArray array];
 	for (int i = 0; i < 9; i++) { [_board addObject:[NSNull null]]; }
 
-	[self willChangeValueForKey:@"tempBoard"];
-	_tempBoard = [NSMutableArray array];
+	self.tempBoard = [NSMutableArray array];
 	for (int i = 0; i < 9; i++) { [_tempBoard addObject:[NSNull null]]; }
-	[self didChangeValueForKey:@"tempBoard"];
 
 	// 2. Führe die Abspiel-Logik auf einem Hintergrund-Thread aus,
 	// um die Haupt-UI nicht zu blockieren.
