@@ -123,6 +123,17 @@ private struct BoardCellView: View {
 	let onRemoveTempMove: (Int) -> Void
 	let onDrag: (Int, PlayerObject) -> NSItemProvider
 
+	// Returns the color for this cell's symbol:
+	private func colorForCell() -> Color {
+		if let player = boardPlayer {
+			return player == .X ? .blue : .red
+		}
+		if let player = tempPlayer {
+			return player == .X ? .blue : .red
+		}
+		return .primary
+	}
+
 	var body: some View {
 		Button(action: {
 			// Button-Logik ist jetzt hier gekapselt
@@ -139,6 +150,7 @@ private struct BoardCellView: View {
 				RoundedRectangle(cornerRadius: 6).fill(Color.white)
 				Text(playerSymbol)
 					.font(.system(size: side / 6, weight: .bold, design: .rounded))
+					.foregroundColor(colorForCell())
 					.scaleEffect(tempPlayer != nil && boardPlayer == nil ? 1.2 : 1)
 					.animation(.easeInOut(duration: 0.2), value: tempPlayer)
 			}
