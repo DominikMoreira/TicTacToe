@@ -15,13 +15,13 @@ protocol MainViewControllerDelegate: AnyObject {
 class MainViewController: NSViewController {
 	weak var delegate: MainViewControllerDelegate?
 
-	private let scoreModel: ScoreModelObjC
+	private let scoreModel: ScoreDataProtocol
 	private let tictacModel: TicTacModel
 	private let timerModel: TimerModelSwiftAdapter
 
 	private var cancellables = Set<AnyCancellable>()
 
-	init(tictacModel: TicTacModel, scoreModel: ScoreModelObjC, timerModel: TimerModelSwiftAdapter) {
+	init(tictacModel: TicTacModel, scoreModel: ScoreDataProtocol, timerModel: TimerModelSwiftAdapter) {
 		self.scoreModel = scoreModel
 		self.timerModel = timerModel
 		self.tictacModel = tictacModel

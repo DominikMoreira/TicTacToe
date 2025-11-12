@@ -6,8 +6,14 @@
 //
 
 #import "ScoreModelObjC.h"
+#import "ScoreDataProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN
+
+@interface ScoreModelObjC ()
+@property (nonatomic, readwrite) NSInteger xWins;
+@property (nonatomic, readwrite) NSInteger oWins;
+@end
 
 @implementation ScoreModelObjC
 

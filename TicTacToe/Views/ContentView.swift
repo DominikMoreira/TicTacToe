@@ -15,7 +15,7 @@ struct ContentView: View {
 	@State private var isShowingModeSelector: Bool = true
 
 	private var gameLogic: TicTacModel { viewModel.gameLogic }
-	private var score: ScoreModelObjC { gameLogic.scoreModel }
+	private var score: ScoreDataProtocol { gameLogic.scoreModel }
 	private var timerAdapter: TimerModelSwiftAdapter { viewModel.timerAdapter }
 	
 	var body: some View {

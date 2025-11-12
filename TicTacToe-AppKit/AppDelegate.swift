@@ -12,7 +12,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
 	@IBOutlet var window: NSWindow!
 
-	private let scoreModel: ScoreModelObjC
+	private let scoreModel: ScoreDataProtocol
 	private let timerModel: TimerModelSwiftAdapter
 	private let objcTicTacModel: TicTacModel
 	private let objcTimerModel: TimerModelObjC

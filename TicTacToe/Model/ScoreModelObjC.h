@@ -11,14 +11,7 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface ScoreModelObjC : NSObject
-
-@property (nonatomic) NSInteger xWins;
-@property (nonatomic) NSInteger oWins;
-
-- (void)addScore:(PlayerObject)player;
-- (void)resetScores;
-
+@interface ScoreModelObjC : NSObject <ScoreDataProtocol>
 @end
 
 NS_ASSUME_NONNULL_END
