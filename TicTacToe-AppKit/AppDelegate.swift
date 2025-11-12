@@ -15,7 +15,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 	private let scoreModel: ScoreDataProtocol
 	private let timerModel: TimerModelSwiftAdapter
 	private let objcTicTacModel: TicTacModel
-	private let objcTimerModel: TimerModelObjC
+	private let objcTimerModel: TimerModelProtocol
 
 	override init() {
 	 let score = ScoreModelObjC()
