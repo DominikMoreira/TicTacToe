@@ -9,6 +9,7 @@
 #import "SharedEnums.h"
 #import "GameAlert.h"
 #import "TimerModelObjC.h"
+#import "TimerModelProtocol.h"
 
 @class ScoreModelObjC, TimerModelSwiftAdapter, GameAlert, ReplayEvent, MoveHistoryItem;
 
@@ -29,13 +30,13 @@ NS_ASSUME_NONNULL_BEGIN
 
 
 @property (nonatomic, strong, readonly) ScoreModelObjC *scoreModel;
-@property (nonatomic, strong, readonly) TimerModelObjC *timerModel;
+@property (nonatomic, strong, readonly) id<TimerModelProtocol> timerModel;
 
 @property (nonatomic, strong) NSDate *lastUpdateTime;
 @property (nonatomic, assign) ObjCInputMode gameMode;
 
 // Initializer
-- (instancetype)initWithScoreModel:(ScoreModelObjC *)scoreModel timerModel:(TimerModelObjC *)timerModel;
+- (instancetype)initWithScoreModel:(ScoreModelObjC *)scoreModel timerModel:(id<TimerModelProtocol>)timerModel;
 
 //  Methods
 - (void)buttonPressedAtIndex:(NSInteger)index;

@@ -12,7 +12,7 @@ final class TimerModelSwiftAdapter: NSObject, ObservableObject, TimerModelDelega
 
 	private let timerModel: TimerModelProtocol
 
-	// @Published Properties für die SwiftUI-View
+	// @Published Properties for SwiftUI-View
 	@Published var isRunning: Bool = false
 	@Published var isTimeout: Bool = false
 	@Published private(set) var current: PlayerObject = .X
@@ -23,22 +23,22 @@ final class TimerModelSwiftAdapter: NSObject, ObservableObject, TimerModelDelega
 		self.timerModel = timerModel
 		super.init()
 
-		// Sich selbst als Manager registrieren.
+		// register as delegate
 		self.timerModel.delegate = self
 
-		// Einmalig die Startwerte synchronisieren.
+		// Sync once inital states
 		self.updatePublishedProperties(from: timerModel)
 	}
 
 	// Dies ist die Methode, die vom Objective-C-Code aufgerufen wird!
 	func timerDidChangeState(_ timer: TimerModelProtocol) {
-		// Stelle sicher, dass UI-Updates auf dem Haupt-Thread passieren.
+		// UI-Updates on main-thread
 		DispatchQueue.main.async {
 			self.updatePublishedProperties(from: timer)
 		}
 	}
 
-	// Private Hilfsmethode, um den Code sauber zu halten.
+	// MARK: Private Method
 	private func updatePublishedProperties(from timer: TimerModelProtocol) {
 		self.isRunning = timer.isRunning
 		self.isTimeout = timer.isTimeout
@@ -47,25 +47,21 @@ final class TimerModelSwiftAdapter: NSObject, ObservableObject, TimerModelDelega
 		self.oRemaining = timer.oRemaining
 	}
 
-	// Öffentliche Methoden, die die Aufrufe an das Obj-C-Modell weiterleiten.
+	// MARK: - Public Methods
 	func startTimer(for player: PlayerObject) {
 		timerModel.startTimer(player)
-		DispatchQueue.main.async { self.updatePublishedProperties(from: self.timerModel) }
 	}
 
 	func pause() {
 		timerModel.pause()
-		DispatchQueue.main.async { self.updatePublishedProperties(from: self.timerModel) }
 	}
 
 	func switchPlayer() {
 		timerModel.switchPlayer()
-		DispatchQueue.main.async { self.updatePublishedProperties(from: self.timerModel) }
 	}
 
 	func reset() {
 		timerModel.reset()
-		DispatchQueue.main.async { self.updatePublishedProperties(from: self.timerModel) }
 	}
 }
 

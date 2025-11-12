@@ -36,7 +36,7 @@
 @implementation TicTacModel
 
 #pragma mark - Constructor
-- (instancetype)initWithScoreModel:(ScoreModelObjC *)scoreModel timerModel:(TimerModelObjC *)timerModel {
+- (instancetype)initWithScoreModel:(ScoreModelObjC *)scoreModel timerModel:(id<TimerModelProtocol>)timerModel {
 	self = [super init];
 	if (self) {
 		_scoreModel = scoreModel;

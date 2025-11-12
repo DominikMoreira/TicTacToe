@@ -12,8 +12,7 @@
 @protocol TimerModelDelegate;
 
 @protocol TimerModelProtocol <NSObject>
-// Der Manager (Delegate), der Berichte erhält.
-// 'weak' ist essenziell, um Speicherlecks zu vermeiden.
+// delegate protocol to notify about state changes
 @property (nonatomic, weak, nullable) id<TimerModelDelegate> delegate;
 
 @property (nonatomic, readonly) BOOL isRunning;
