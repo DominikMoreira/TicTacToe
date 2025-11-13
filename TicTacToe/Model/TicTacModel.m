@@ -12,6 +12,7 @@
 #import "TempPlaceEvent.h"
 #import "RemoveEvent.h"
 #import "PlaceEvent.h"
+#import "TimerModelObjC.h"
 
 
 #pragma mark - Class Extension
@@ -26,6 +27,10 @@
 @property (nonatomic, strong, readwrite) NSMutableArray<id> *tempBoard;
 @property (nonatomic, assign, readwrite) BOOL hasPendingMoves;
 
+// Dependencies
+@property (nonatomic, strong, readwrite) id<ScoreDataProtocol> scoreModel;
+@property (nonatomic, strong, readwrite) id<TimerModelProtocol> timerModel;
+
 // --- private properties - only known inside class ---
 @property (nonatomic, assign) BOOL didCelebrate;
 @property (nonatomic, assign) BOOL hasStarted;
@@ -36,7 +41,8 @@
 @implementation TicTacModel
 
 #pragma mark - Constructor
-- (instancetype)initWithScoreModel:(id<ScoreDataProtocol>)scoreModel 					timerModel:(id<TimerModelProtocol>)timerModel {
+- (instancetype)initWithScoreModel:(id<ScoreDataProtocol>)scoreModel
+						timerModel:(id<TimerModelProtocol>)timerModel {
 	self = [super init];
 	if (self) {
 		_scoreModel = scoreModel;

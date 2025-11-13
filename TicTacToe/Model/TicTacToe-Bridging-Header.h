@@ -6,6 +6,7 @@
 #import "GamePieceObjC.h"
 #import "ScoreModelObjC.h"
 #import "ScoreDataProtocol.h"
+#import "TicTacModelProtocol.h"
 #import "TimerModelObjC.h"
 #import "TimerModelProtocol.h"
 #import "ReplayEvent.h"
