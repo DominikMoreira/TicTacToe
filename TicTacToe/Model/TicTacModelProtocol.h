@@ -30,9 +30,9 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, assign, readonly) NSInteger confettiCount;
 @property (nonatomic, strong, readonly) NSArray<id> *tempBoard;
 @property (nonatomic, assign, readonly) BOOL hasPendingMoves;
-@property (nonatomic, strong, nullable, readonly) GameAlert *activeAlert;
+@property (nonatomic, strong, nullable) GameAlert *activeAlert;
 @property (nonatomic, strong, readonly) NSArray<MoveHistoryItem *> *moveHistory;
-@property (nonatomic, assign, readonly) ObjCInputMode gameMode;
+@property (nonatomic, assign) ObjCInputMode gameMode;
 
 
 // Dependencies

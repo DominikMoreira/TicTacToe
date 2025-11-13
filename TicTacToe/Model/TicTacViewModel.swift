@@ -9,53 +9,75 @@ import Foundation
 import Combine
 
 @MainActor
-class TicTacViewModel: ObservableObject {
+final class TicTacViewModel: NSObject, ObservableObject {
 
-	let gameLogic: TicTacModel
+	let gameLogic: TicTacModelProtocol
 	let timerAdapter: TimerModelSwiftAdapter
 
 	private var cancellables = Set<AnyCancellable>()
 
-	init(gameLogic: TicTacModel) {
-		self.gameLogic = gameLogic
+	// register KVO using string key paths because Combine’s
+	// publisher(for:) with KeyPath<T, Value> requires a concrete root type.
+	private let observedKeys: [String] = [
+		"board",
+		"tempBoard",
+		"moveHistory",
+		"activePlayer",
+		"winner",
+		"hasWon",
+		"isDrawFlag",
+		"confettiCount",
+		"hasPendingMoves",
+		"gameMode",
+		"activeAlert",
+		"scoreModel",
+		"timerModel"
+	]
 
-		// Wrap the existing Objective-C timer model so SwiftUI can observe it.
+	init(gameLogic: TicTacModelProtocol) {
+		self.gameLogic = gameLogic
 		self.timerAdapter = TimerModelSwiftAdapter(timerModel: gameLogic.timerModel)
+		super.init() // Before using KVO Methods --> call init of NSObject
 
 		// Bridge KVO properties from the Obj-C model to SwiftUI updates.
-		self.setupKVOBridges()
+		self.addKVOObservers()
 	}
 
-	// Subscribes to all relevant KVO-compliant properties of TicTacModel
-	private func setupKVOBridges() {
-		func subscribe<Value>(_ keyPath: KeyPath<TicTacModel, Value>) {
-			gameLogic.publisher(for: keyPath)
-				.receive(on: RunLoop.main)
-				.sink { [weak self] _ in
-					self?.objectWillChange.send()
-				}
-				.store(in: &cancellables)
+	// MARK: - KVO bridging
+	private func addKVOObservers() {
+		guard let obj = gameLogic as? NSObject else {
+			print("gameLogic is not observable")
+			return
 		}
 
-		// Arrays / Collections
-		subscribe(\.board)
-		subscribe(\.tempBoard)
-		subscribe(\.moveHistory)
+		for key in observedKeys {
+			obj.addObserver(self,
+							forKeyPath: key,
+							options: [.initial, .new],
+							context: nil)
+		}
+	}
 
-		// Game state flags and values
-		subscribe(\.activePlayer)
-		subscribe(\.winner)
-		subscribe(\.hasWon)
-		subscribe(\.isDrawFlag)
-		subscribe(\.confettiCount)
-		subscribe(\.hasPendingMoves)
-		subscribe(\.gameMode)
 
-		// Alerts
-		subscribe(\.activeAlert)
+	private func removeKVOObservers() {
+		guard let obj = gameLogic as? NSObject else {
+			print("Failed in removeKVOObservers - TicTacViewModel.swift")
+				  return
+			}
 
-		// Models
-		subscribe(\.scoreModel)
-		subscribe(\.timerModel)
+		for key in observedKeys {
+			obj.removeObserver(self,
+							   forKeyPath: key)
+		}
+	}
+
+	// KVO callback: just notify SwiftUI that something changed.
+	override func observeValue(forKeyPath keyPath: String?,
+							   of object: Any?,
+							   change: [NSKeyValueChangeKey : Any]?,
+							   context: UnsafeMutableRawPointer?) {
+		DispatchQueue.main.async { [weak self] in
+			self?.objectWillChange.send()
+		}
 	}
 }
