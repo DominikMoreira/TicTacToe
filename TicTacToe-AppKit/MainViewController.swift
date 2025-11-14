@@ -16,15 +16,15 @@ class MainViewController: NSViewController {
 	weak var delegate: MainViewControllerDelegate?
 
 	private let scoreModel: ScoreDataProtocol
-	private let tictacModel: TicTacModel
+	private let tictacModel: NSObject & TicTacModelProtocol
 	private let timerModel: TimerModelSwiftAdapter
 
 	private var cancellables = Set<AnyCancellable>()
 
-	init(tictacModel: TicTacModel, scoreModel: ScoreDataProtocol, timerModel: TimerModelSwiftAdapter) {
+	init(tictacModel: TicTacModelProtocol, scoreModel: ScoreDataProtocol, timerModel: TimerModelSwiftAdapter) {
 		self.scoreModel = scoreModel
 		self.timerModel = timerModel
-		self.tictacModel = tictacModel
+		self.tictacModel = tictacModel as! any NSObject & TicTacModelProtocol
 
 		super.init(nibName: "MainViewController", bundle: nil)
 	}

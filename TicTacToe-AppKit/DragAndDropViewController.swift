@@ -16,9 +16,9 @@ class DragAndDropViewController: NSViewController, NSCollectionViewDelegate, NSC
 	@IBOutlet weak var gamePieceBoxPlayerX: DraggableView!
 	@IBOutlet weak var gamePieceBoxPlayerO: DraggableView!
 
-	private let gameModel: TicTacModel
+	private let gameModel: NSObject & TicTacModelProtocol
 
-	init(gameModel: TicTacModel) {
+	init(gameModel: NSObject & TicTacModelProtocol) {
 		self.gameModel = gameModel
 		super.init(nibName: "DragAndDropViewController", bundle: nil)
 	}
