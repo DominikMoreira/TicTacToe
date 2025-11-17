@@ -10,14 +10,21 @@
 
 #import <Foundation/Foundation.h>
 
+#pragma mark - PlayerObject
 typedef NS_ENUM(NSInteger, PlayerObject) {
-	PlayerObjectX,
-	PlayerObjectO
+    PlayerObjectX,
+    PlayerObjectO
 };
 
+@interface PlayerWrapper : NSObject
+- (instancetype)initWithPlayerObject:(PlayerObject)obj;
+- (void)printPlayerObjectDebug;
+@end
+
+#pragma mark - InputMode
 typedef NS_ENUM(NSInteger, ObjCInputMode) {
-	ObjCInputModeTap,
-	ObjCInputModeDrag
+    ObjCInputModeTap,
+    ObjCInputModeDrag
 };
 
 #endif /* SharedEnums_h */
