@@ -6,14 +6,19 @@
 //
 
 #import "ScoreModelObjC.h"
+#import "ScoreModelCPP.hpp"
 #import "SharedEnums.h"
 #import "SharedEnumsCPP.hpp"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface ScoreModelObjC ()
+@interface ScoreModelObjC () {
+	ScoreModelCpp *_cppScoreModel;
+}
+
 @property (nonatomic, readwrite) NSInteger xWins;
 @property (nonatomic, readwrite) NSInteger oWins;
+
 @end
 
 @implementation ScoreModelObjC
@@ -21,6 +26,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (instancetype)init {
 	self = [super init];
 	if (self) {
+		_cppScoreModel = new ScoreModelCpp();
 		_xWins = 0;
 		_oWins = 0;
 	}
@@ -28,15 +34,9 @@ NS_ASSUME_NONNULL_BEGIN
 }
 
 - (void)addScore:(PlayerObject)player {
-	MyCppEnums::PlayerObject cppPlayer;
-	switch (player) {
-		case PlayerObjectX:
-			cppPlayer = MyCppEnums::PlayerObject::X;
-			break;
-		case PlayerObjectO:
-			cppPlayer = MyCppEnums::PlayerObject::O;
-			break;
-	}
+	MyCppEnums::PlayerObject cppPlayer = MyCppEnums::convertToCppPlayerObject((int)player);
+	_cppScoreModel->addScore(cppPlayer);
+	[self updateScoresFromCpp];
 
 	if (cppPlayer == MyCppEnums::PlayerObject::X) {
 		self.xWins = self.xWins + 1;
@@ -46,8 +46,13 @@ NS_ASSUME_NONNULL_BEGIN
 }
 
 - (void)resetScores {
-	self.xWins = 0;
-	self.oWins = 0;
+	_cppScoreModel->resetScores();
+	[self updateScoresFromCpp];
+}
+
+- (void)updateScoresFromCpp {
+	self.xWins = _cppScoreModel->getXWins();
+	self.oWins = _cppScoreModel->getOWins();
 }
 
 @end
