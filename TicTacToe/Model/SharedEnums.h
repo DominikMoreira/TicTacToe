@@ -16,11 +16,6 @@ typedef NS_ENUM(NSInteger, PlayerObject) {
     PlayerObjectO
 };
 
-@interface PlayerWrapper : NSObject
-- (instancetype)initWithPlayerObject:(PlayerObject)obj;
-- (void)printPlayerObjectDebug;
-@end
-
 #pragma mark - InputMode
 typedef NS_ENUM(NSInteger, ObjCInputMode) {
     ObjCInputModeTap,

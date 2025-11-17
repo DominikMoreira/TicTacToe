@@ -16,6 +16,9 @@ enum PlayerObject {
 	O
 };
 
+PlayerObject convertToCppPlayerObject(int objCPlayer);
+int convertFromCppPlayerObject(PlayerObject cppPlayer);
+
 void printPlayerObject(PlayerObject player);
 }
 
