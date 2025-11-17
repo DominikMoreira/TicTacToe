@@ -6,7 +6,8 @@
 //
 
 #import "ScoreModelObjC.h"
-#import "ScoreDataProtocol.h"
+#import "SharedEnums.h"
+#import "SharedEnumsCPP.hpp"
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -27,13 +28,22 @@ NS_ASSUME_NONNULL_BEGIN
 }
 
 - (void)addScore:(PlayerObject)player {
-	if (player == PlayerObjectX) {
+	MyCppEnums::PlayerObject cppPlayer;
+	switch (player) {
+		case PlayerObjectX:
+			cppPlayer = MyCppEnums::PlayerObject::X;
+			break;
+		case PlayerObjectO:
+			cppPlayer = MyCppEnums::PlayerObject::O;
+			break;
+	}
+
+	if (cppPlayer == MyCppEnums::PlayerObject::X) {
 		self.xWins = self.xWins + 1;
-	} else if (player == PlayerObjectO) {
+	} else if (cppPlayer == MyCppEnums::PlayerObject::O) {
 		self.oWins = self.oWins + 1;
 	}
 }
-
 
 - (void)resetScores {
 	self.xWins = 0;

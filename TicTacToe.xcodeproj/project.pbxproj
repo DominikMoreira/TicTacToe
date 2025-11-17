@@ -22,14 +22,14 @@
 				Model/GameAlert.m,
 				Model/GamePieceObjC.m,
 				Model/MoveHistoryItem.m,
-				Model/PlaceEvent.m,
 				Model/RemoveEvent.m,
 				Model/ReplayEvent.m,
-				Model/ScoreModelObjC.m,
+				Model/ScoreModelObjC.mm,
+				Model/SharedEnums.mm,
+				Model/SharedEnumsCPP.cpp,
 				Model/TempPlaceEvent.m,
 				Model/TicTacModel.m,
 				Model/TicTacViewModel.swift,
-				Model/TimerModelObjC.m,
 				Model/TimerModelSwiftAdapter.swift,
 			);
 			target = 8A300E9A2E8193F00035DDF2 /* TicTacToe-AppKit */;
