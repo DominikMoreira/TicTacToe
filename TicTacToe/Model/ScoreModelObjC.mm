@@ -33,16 +33,17 @@ NS_ASSUME_NONNULL_BEGIN
 	return self;
 }
 
+- (void)dealloc {
+	if (_cppScoreModel != nullptr) {
+		delete _cppScoreModel;
+		_cppScoreModel = nullptr;
+	}
+}
+
 - (void)addScore:(PlayerObject)player {
 	MyCppEnums::PlayerObject cppPlayer = MyCppEnums::convertToCppPlayerObject((int)player);
 	_cppScoreModel->addScore(cppPlayer);
 	[self updateScoresFromCpp];
-
-	if (cppPlayer == MyCppEnums::PlayerObject::X) {
-		self.xWins = self.xWins + 1;
-	} else if (cppPlayer == MyCppEnums::PlayerObject::O) {
-		self.oWins = self.oWins + 1;
-	}
 }
 
 - (void)resetScores {
