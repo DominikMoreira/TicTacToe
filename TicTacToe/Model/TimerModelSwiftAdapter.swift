@@ -12,7 +12,10 @@ final class TimerModelSwiftAdapter: NSObject, ObservableObject, TimerModelDelega
 
 	private let timerModel: TimerModelProtocol
 
-	// @Published Properties for SwiftUI-View
+	// Fix Appkit Timer Timeout: Forward the delegate callback to another listener (e.g., TicTacModel)
+	weak var forwardTarget: TimerModelDelegate?
+
+	// @Published Properties for SwiftUI/AppKit UI
 	@Published var isRunning: Bool = false
 	@Published var isTimeout: Bool = false
 	@Published private(set) var current: PlayerObject = .X
@@ -35,6 +38,8 @@ final class TimerModelSwiftAdapter: NSObject, ObservableObject, TimerModelDelega
 		// UI-Updates on main-thread
 		DispatchQueue.main.async {
 			self.updatePublishedProperties(from: timer)
+			// Forward to an additional listener (e.g., TicTacModel) so it can set activeAlert on timeout.
+			self.forwardTarget?.timerDidChangeState(timer)
 		}
 	}
 

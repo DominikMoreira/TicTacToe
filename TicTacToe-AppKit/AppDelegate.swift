@@ -25,6 +25,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
 	 let adapterTimer = TimerModelSwiftAdapter(timerModel: objcTimer)
 
+	 // Forward the timer delegate callback to the Objective-C game model
+	 adapterTimer.forwardTarget = mainLogic
+
 	 self.scoreModel = score
 	 self.objcTimerModel = objcTimer
 	 self.objcTicTacModel = mainLogic
