@@ -10,6 +10,7 @@
 
 namespace MyCppEnums {
 
+#pragma mark - PlayerObject
 PlayerObject convertToCppPlayerObject(int objCPlayer) {
 	switch(objCPlayer) {
 		case 0:
@@ -42,4 +43,27 @@ void printPlayerObject(PlayerObject player) {
 			break;
 	}
 }
+
+#pragma mark - InputMode
+InputMode convertToCppInputMode(int objcInputMode) {
+	switch(objcInputMode) {
+		case 0:
+			return InputMode::Tap;
+		case 1:
+			return InputMode::Drag;
+		default:
+			return InputMode::Tap;
+	}
+}
+
+int convertFromCppInputMode(InputMode cppInputMode) {
+	switch(cppInputMode) {
+		case InputMode::Tap:
+			return 0;
+		case InputMode::Drag:
+			return 1;
+	}
+	return 0;
+}
+
 }
