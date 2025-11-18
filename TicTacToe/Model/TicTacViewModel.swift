@@ -41,6 +41,9 @@ final class TicTacViewModel: NSObject, ObservableObject {
 
 		// Bridge KVO properties from the Obj-C model to SwiftUI updates.
 		self.addKVOObservers()
+
+		// Bridge timeout -> GameAlert since TicTacModel doesn't receive timer delegate callbacks in SwiftUI.
+		self.bindTimerForTimeoutAlert()
 	}
 
 	// MARK: - KVO bridging
@@ -58,12 +61,11 @@ final class TicTacViewModel: NSObject, ObservableObject {
 		}
 	}
 
-
 	private func removeKVOObservers() {
 		guard let obj = gameLogic as? NSObject else {
 			print("Failed in removeKVOObservers - TicTacViewModel.swift")
-				  return
-			}
+			return
+		}
 
 		for key in observedKeys {
 			obj.removeObserver(self,
@@ -79,5 +81,18 @@ final class TicTacViewModel: NSObject, ObservableObject {
 		DispatchQueue.main.async { [weak self] in
 			self?.objectWillChange.send()
 		}
+	}
+
+	// MARK: - Combine bridging for timeout -> GameAlert
+	private func bindTimerForTimeoutAlert() {
+		timerAdapter.$isTimeout
+			.receive(on: RunLoop.main)
+			.sink { [weak self] isTimeout in
+				guard let self = self else { return }
+				if isTimeout, self.gameLogic.activeAlert == nil {
+					self.gameLogic.activeAlert = GameAlert.timeout()
+				}
+			}
+			.store(in: &cancellables)
 	}
 }
