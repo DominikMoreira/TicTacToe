@@ -22,4 +22,11 @@ typedef NS_ENUM(NSInteger, ObjCInputMode) {
     ObjCInputModeDrag
 };
 
+#pragma mark - GameAlertType
+typedef NS_ENUM(NSInteger, GameAlertType) {
+	GameAlertTypePlayerWon,
+	GameAlertTypeDraw,
+	GameAlertTypeTimeout,
+};
+
 #endif /* SharedEnums_h */

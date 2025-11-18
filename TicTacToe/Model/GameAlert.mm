@@ -6,6 +6,8 @@
 //
 
 #import "GameAlert.h"
+#import "SharedEnums.h"
+#import "SharedEnumsCPP.hpp"
 
 // Helper-func to create a string from PlayerObject-Enum
 static NSString *NSStringFromPlayerObject(PlayerObject player) {
@@ -18,7 +20,7 @@ static NSString *NSStringFromPlayerObject(PlayerObject player) {
 }
 
 @interface GameAlert ()
-@property (nonatomic, readwrite) GameAlertType type;
+@property (nonatomic) MyCppEnums::GameAlertType cppType;
 @property (nonatomic, nullable, readwrite) NSNumber *player;
 
 - (instancetype)initWithType:(GameAlertType)type player:(nullable NSNumber *)player NS_DESIGNATED_INITIALIZER;
@@ -28,7 +30,7 @@ static NSString *NSStringFromPlayerObject(PlayerObject player) {
 - (instancetype)initWithType:(GameAlertType)type player:(nullable NSNumber *)player {
 	self = [super init];
 	if (self) {
-		_type = type;
+		_cppType = MyCppEnums::convertToCppGameAlertType((int)type);
 		_player = player;
 	}
 	return self;
@@ -47,18 +49,21 @@ static NSString *NSStringFromPlayerObject(PlayerObject player) {
 	return [[self alloc] initWithType:GameAlertTypeTimeout player:nil];
 }
 
-// logic
+- (GameAlertType)type {
+	return (GameAlertType)MyCppEnums::convertFromCppGameAlertType(_cppType);
+}
+
 - (NSString *)title {
-	switch (self.type) {
-		case GameAlertTypePlayerWon: {
-			PlayerObject playerEnumValue = (PlayerObject)self.player.integerValue;
-			NSString *playerString = NSStringFromPlayerObject(playerEnumValue);
-			return [NSString stringWithFormat:@"Spieler %@ hat gewonnen!", playerString];
-		}
-		case GameAlertTypeDraw:
-			return @"Unentschieden";
-		case GameAlertTypeTimeout:
-			return @"Timeout - Zeit abgelaufen";
+	MyCppEnums::PlayerObject cppPlayer = MyCppEnums::PlayerObject::X;
+
+	// Debug-Ausgabe aufrufen (C++ Funktion)
+	MyCppEnums::printGameAlertType(_cppType);
+
+	if (self.player != nil) {
+		cppPlayer = static_cast<MyCppEnums::PlayerObject>((int)self.player.integerValue);
 	}
+
+	std::string titleStr = MyCppEnums::getGameAlertTitle(_cppType, &cppPlayer);
+	return [NSString stringWithUTF8String:titleStr.c_str()];
 }
 @end

@@ -10,12 +10,6 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-typedef NS_ENUM(NSInteger, GameAlertType) {
-	GameAlertTypePlayerWon,
-	GameAlertTypeDraw,
-	GameAlertTypeTimeout,
-};
-
 @interface GameAlert : NSObject
 
 @property (nonatomic, readonly) GameAlertType type;

@@ -19,13 +19,14 @@
 		8A892AF62E82B394008341FA /* Exceptions for "TicTacToe" folder in "TicTacToe-AppKit" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Model/GameAlert.m,
+				Model/GameAlert.mm,
 				Model/GamePieceObjC.m,
 				Model/MoveHistoryItem.m,
 				Model/RemoveEvent.m,
 				Model/ReplayEvent.m,
 				Model/ScoreModelCPP.cpp,
 				Model/ScoreModelObjC.mm,
+				Model/SharedEnums.mm,
 				Model/SharedEnumsCPP.cpp,
 				Model/TempPlaceEvent.m,
 				Model/TicTacModel.m,

@@ -66,4 +66,58 @@ int convertFromCppInputMode(InputMode cppInputMode) {
 	return 0;
 }
 
+#pragma mark - GameAlertType
+GameAlertType convertToCppGameAlertType(int objCType) {
+	switch(objCType) {
+		case 0:
+			return GameAlertType::PlayerWon;
+		case 1:
+			return GameAlertType::Draw;
+		case 2:
+			return GameAlertType::Timeout;
+		default:
+			return GameAlertType::Draw;
+	}
+}
+
+int convertFromCppGameAlertType(GameAlertType cppType) {
+	switch (cppType) {
+		case GameAlertType::PlayerWon:
+			return 0;
+		case GameAlertType::Draw:
+			return 1;
+		case GameAlertType::Timeout:
+			return 2;
+	}
+	return 1;
+}
+
+void printGameAlertType(GameAlertType type) {
+	switch (type) {
+		case GameAlertType::PlayerWon:
+			std::cout << "Debug C++ GameAlertType: PlayerWon" << std::endl; break;
+		case GameAlertType::Draw:
+			std::cout << "Debug C++ GameAlertType: Draw" << std::endl; break;
+		case GameAlertType::Timeout:
+			std::cout << "Debug C++ GameAlertType: Timeout" << std::endl; break;
+	}
+}
+
+std::string getGameAlertTitle(GameAlertType type, PlayerObject* player) {
+	switch (type) {
+		case GameAlertType::PlayerWon:
+			if (player) {
+				std::string playerStr = (*player == PlayerObject::X) ? "X" : "O";
+				return "Spieler " + playerStr + " hat gewonnen!";
+			} else {
+				return "Spieler hat gewonnen!";
+			}
+		case GameAlertType::Draw:
+			return "Unentschieden";
+		case GameAlertType::Timeout:
+			return "Timeout - Zeit abgelaufen";
+	}
+}
+
+
 }

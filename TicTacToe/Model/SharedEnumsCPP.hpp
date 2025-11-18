@@ -9,6 +9,7 @@
 #define SharedEnumsCPP_hpp
 
 #include <stdio.h>
+#include <string>
 
 namespace MyCppEnums {
 #pragma mark - PlayerObject
@@ -21,7 +22,6 @@ PlayerObject convertToCppPlayerObject(int objCPlayer);
 int convertFromCppPlayerObject(PlayerObject cppPlayer);
 
 void printPlayerObject(PlayerObject player);
-}
 
 #pragma mark - InputMode
 enum InputMode {
@@ -30,5 +30,19 @@ enum InputMode {
 };
 InputMode convertToCppInputMode(int objcInputMode);
 int convertFromCppInputMode(InputMode cppInputMode);
+
+#pragma mark - GameAlertType
+enum GameAlertType {
+	PlayerWon,
+	Draw,
+	Timeout
+};
+
+GameAlertType convertToCppGameAlertType(int objcType);
+int convertFromCppGameAlertType(GameAlertType cppType);
+std::string getGameAlertTitle(GameAlertType type, PlayerObject* player = nullptr);
+void printGameAlertType(GameAlertType type);
+
+}
 
 #endif /* SharedEnumsCPP_hpp */
