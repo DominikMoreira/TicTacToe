@@ -6,16 +6,39 @@
 //
 
 #import "GamePieceObjC.h"
+#import "GamePieceCpp.hpp"
+#import "SharedEnums.h"
+
+@interface GamePieceObjC ()
+@property (nonatomic) GamePieceCpp *cppPiece;
+@end
 
 @implementation GamePieceObjC
 
 -(instancetype)initWithPlayer:(PlayerObject)player sourceIndex:(nullable NSNumber *)sourceIndex {
 	self = [super init];
 	if (self) {
-		_player = player;
-		_sourceIndex = sourceIndex;
+		MyCppEnums::PlayerObject cppPlayer = static_cast<MyCppEnums::PlayerObject>(player);
+		std::optional<int> cppSourceIndex = sourceIndex != nil ? std::optional<int>(sourceIndex.intValue) : std::nullopt;
+		_cppPiece = new GamePieceCpp(cppPlayer, cppSourceIndex);
 	}
 	return self;
+}
+
+- (PlayerObject)player {
+	return (PlayerObject)_cppPiece->getPlayer();
+}
+
+- (NSNumber *)sourceIndex {
+	auto optIndex = _cppPiece->getSourceIndex();
+	if (optIndex.has_value()) {
+		return @(optIndex.value());
+	}
+	return nil;
+}
+
+- (void)dealloc {
+	delete _cppPiece;
 }
 
 #pragma mark - --> Needed for NSSecureCoding
@@ -25,7 +48,7 @@
 
 // DECODE
 - (nullable instancetype)initWithCoder:(NSCoder *)coder {
-	PlayerObject player = [coder decodeIntegerForKey:@"player"];
+	PlayerObject player = (PlayerObject)[coder decodeIntegerForKey:@"player"];
 	NSNumber *sourceIndex = [coder decodeObjectOfClass:[NSNumber class] forKey:@"sourceIndex"];
 
 	// call initializier

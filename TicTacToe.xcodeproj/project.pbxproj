@@ -20,7 +20,8 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Model/GameAlert.mm,
-				Model/GamePieceObjC.m,
+				Model/GamePieceCpp.cpp,
+				Model/GamePieceObjC.mm,
 				Model/MoveHistoryItem.m,
 				Model/PlaceEvent.m,
 				Model/RemoveEvent.m,
