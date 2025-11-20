@@ -6,6 +6,11 @@
 //
 
 #import "ReplayEvent.h"
+#import "ReplayEventCPP.hpp"
+
+@interface ReplayEvent()
+@property (nonatomic) ReplayEventCPP *cppEvent;
+@end
 
 @implementation ReplayEvent
 /*
