@@ -14,8 +14,9 @@
 namespace MyCppEnums {
 #pragma mark - PlayerObject
 enum PlayerObject {
-	X,
-	O
+	X = 0,
+	O = 1,
+	None = 2
 };
 
 PlayerObject convertToCppPlayerObject(int objCPlayer);
@@ -25,6 +26,7 @@ void printPlayerObject(PlayerObject player);
 
 #pragma mark - InputMode
 enum InputMode {
+	Default,
 	Tap,
 	Drag
 };

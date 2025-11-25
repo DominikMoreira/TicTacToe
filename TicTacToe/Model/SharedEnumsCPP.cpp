@@ -18,7 +18,7 @@ PlayerObject convertToCppPlayerObject(int objCPlayer) {
 		case 1:
 			return PlayerObject::O;
 		default:
-			return PlayerObject::X;
+			return PlayerObject::None;
 	}
 }
 
@@ -28,20 +28,10 @@ int convertFromCppPlayerObject(PlayerObject cppPlayer) {
 			return 0;
 		case PlayerObject::O:
 			return 1;
+		case PlayerObject::None:
+			return 2;
 	}
 	return 0;
-}
-
-// Debug Methode für C++ Check
-void printPlayerObject(PlayerObject player) {
-	switch (player) {
-		case PlayerObject::X:
-			std::cout << "Debug from C++ : PlayerObject is X" << std::endl;
-			break;
-		case PlayerObject::O:
-			std::cout << "DEBUG from C++ : PlayerObject is O" << std::endl;
-			break;
-	}
 }
 
 #pragma mark - InputMode
@@ -52,7 +42,7 @@ InputMode convertToCppInputMode(int objcInputMode) {
 		case 1:
 			return InputMode::Drag;
 		default:
-			return InputMode::Tap;
+			return InputMode::Default;
 	}
 }
 
@@ -62,6 +52,8 @@ int convertFromCppInputMode(InputMode cppInputMode) {
 			return 0;
 		case InputMode::Drag:
 			return 1;
+		case InputMode::Default:
+			return 2;
 	}
 	return 0;
 }
