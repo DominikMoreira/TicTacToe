@@ -38,7 +38,8 @@
 				Model/TicTacModel.mm,
 				Model/TicTacModelCPP.cpp,
 				Model/TicTacViewModel.swift,
-				Model/TimerModelObjC.m,
+				Model/TimerModelCPP.cpp,
+				Model/TimerModelObjC.mm,
 				Model/TimerModelSwiftAdapter.swift,
 			);
 			target = 8A300E9A2E8193F00035DDF2 /* TicTacToe-AppKit */;
