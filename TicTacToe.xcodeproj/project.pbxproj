@@ -16,37 +16,45 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		8A892AF62E82B394008341FA /* Exceptions for "TicTacToe" folder in "TicTacToe-AppKit" target */ = {
+		8A0BFFEA2ED755360042C184 /* Exceptions for "Source" folder in "TicTacToe-AppKit" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Model/GameAlert.mm,
-				Model/GamePieceCpp.cpp,
-				Model/GamePieceObjC.mm,
-				Model/MoveHistoryItem.mm,
-				Model/MoveHistoryItemCPP.cpp,
-				Model/PlaceEvent.mm,
-				Model/PlaceEventCPP.cpp,
-				Model/RemoveEvent.mm,
-				Model/RemoveEventCPP.cpp,
-				Model/ReplayEvent.mm,
-				Model/ScoreModelCPP.cpp,
-				Model/ScoreModelObjC.mm,
-				Model/SharedEnums.mm,
-				Model/SharedEnumsCPP.cpp,
-				Model/TempPlaceEvent.mm,
-				Model/TempPlaceEventCPP.cpp,
-				Model/TicTacModel.mm,
-				Model/TicTacModelCPP.cpp,
-				Model/TicTacViewModel.swift,
-				Model/TimerModelCPP.cpp,
-				Model/TimerModelObjC.mm,
-				Model/TimerModelSwiftAdapter.swift,
+				GameLogic/TicTacModel.mm,
+				GameLogic/TicTacModelCPP.cpp,
+				GameLogic/TicTacViewModel.swift,
+				HelperModels/GameAlert.mm,
+				HelperModels/GamePieceCpp.cpp,
+				HelperModels/GamePieceObjC.mm,
+				HelperModels/MoveHistoryItem.mm,
+				HelperModels/MoveHistoryItemCPP.cpp,
+				HelperModels/PlaceEvent.mm,
+				HelperModels/PlaceEventCPP.cpp,
+				HelperModels/RemoveEvent.mm,
+				HelperModels/RemoveEventCPP.cpp,
+				HelperModels/ReplayEvent.mm,
+				HelperModels/SharedEnums.mm,
+				HelperModels/SharedEnumsCPP.cpp,
+				HelperModels/TempPlaceEvent.mm,
+				HelperModels/TempPlaceEventCPP.cpp,
+				ScoreModel/ScoreModelCPP.cpp,
+				ScoreModel/ScoreModelObjC.mm,
+				TimerModel/TimerModelCPP.cpp,
+				TimerModel/TimerModelObjC.mm,
+				TimerModel/TimerModelSwiftAdapter.swift,
 			);
 			target = 8A300E9A2E8193F00035DDF2 /* TicTacToe-AppKit */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		8A0BFFBD2ED755360042C184 /* Source */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				8A0BFFEA2ED755360042C184 /* Exceptions for "Source" folder in "TicTacToe-AppKit" target */,
+			);
+			path = Source;
+			sourceTree = "<group>";
+		};
 		8A300E9C2E8193F00035DDF2 /* TicTacToe-AppKit */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = "TicTacToe-AppKit";
@@ -54,9 +62,6 @@
 		};
 		8AAD81EB2E65BE7300355FD8 /* TicTacToe */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				8A892AF62E82B394008341FA /* Exceptions for "TicTacToe" folder in "TicTacToe-AppKit" target */,
-			);
 			path = TicTacToe;
 			sourceTree = "<group>";
 		};
@@ -84,6 +89,7 @@
 		8AAD81E02E65BE7300355FD8 = {
 			isa = PBXGroup;
 			children = (
+				8A0BFFBD2ED755360042C184 /* Source */,
 				8AAD81EB2E65BE7300355FD8 /* TicTacToe */,
 				8A300E9C2E8193F00035DDF2 /* TicTacToe-AppKit */,
 				8AAD81EA2E65BE7300355FD8 /* Products */,
@@ -137,6 +143,7 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
+				8A0BFFBD2ED755360042C184 /* Source */,
 				8AAD81EB2E65BE7300355FD8 /* TicTacToe */,
 			);
 			name = TicTacToe;
@@ -256,7 +263,7 @@
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "TicTacToe/Model/TicTacToe-AppKit-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "Source/TicTacToe-AppKit-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
@@ -294,7 +301,7 @@
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "TicTacToe/Model/TicTacToe-AppKit-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "Source/TicTacToe-AppKit-Bridging-Header.h";
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 			};
@@ -452,7 +459,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "TicTacToe/Model/TicTacToe-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "Source/TicTacToe-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 			};
@@ -486,7 +493,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "TicTacToe/Model/TicTacToe-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "Source/TicTacToe-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
