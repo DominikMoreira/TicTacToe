@@ -132,15 +132,6 @@ void TicTacModelCPP::resetGame() {
 
 }
 
-std::string TicTacModelCPP::buttonLabel(int index) const {
-	if (index < 0 || index >= board.size()) return "";
-	// Preview - Drag and Drop
-	int val = tempBoard[index];
-	if (val == (int)MyCppEnums::PlayerObject::X) return "X";
-	if (val == (int)MyCppEnums::PlayerObject::O) return "O";
-	return "";
-}
-
 #pragma mark - TempMoves
 void TicTacModelCPP::addTempMoveAtIndex(int index) {
 	if (index < 0 || index >=9) return;

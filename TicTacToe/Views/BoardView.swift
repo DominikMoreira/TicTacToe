@@ -45,7 +45,6 @@ struct BoardView: View {
 					ForEach(0..<9, id: \.self) { i in
 						BoardCellView(
 							index: i,
-							playerSymbol: gameLogic.buttonLabel(i),
 							tempPlayer: playerObject(from: gameLogic.tempBoard[i]),
 							boardPlayer: playerObject(from: gameLogic.board[i]),
 							inputMode: self.inputMode,
@@ -112,7 +111,6 @@ private struct GridLines: View {
 
 private struct BoardCellView: View {
 	let index: Int
-	let playerSymbol: String
 	let tempPlayer: PlayerObject?
 	let boardPlayer: PlayerObject?
 	let inputMode: ObjCInputMode
@@ -122,6 +120,17 @@ private struct BoardCellView: View {
 	let onDrop: (GamePieceObjC, Int) -> Void
 	let onRemoveTempMove: (Int) -> Void
 	let onDrag: (Int, PlayerObject) -> NSItemProvider
+
+	// Returns the display symbol for this cell:
+	private func symbolForCell() -> String {
+		if let player = boardPlayer {
+			return player == .X ? "X" : "O"
+		}
+		if let player = tempPlayer {
+			return player == .X ? "X" : "O"
+		}
+		return ""
+	}
 
 	// Returns the color for this cell's symbol:
 	private func colorForCell() -> Color {
@@ -148,7 +157,7 @@ private struct BoardCellView: View {
 			// Optik
 			ZStack {
 				RoundedRectangle(cornerRadius: 6).fill(Color.white)
-				Text(playerSymbol)
+				Text(symbolForCell())
 					.font(.system(size: side / 6, weight: .bold, design: .rounded))
 					.foregroundColor(colorForCell())
 					.scaleEffect(tempPlayer != nil && boardPlayer == nil ? 1.2 : 1)
@@ -161,14 +170,12 @@ private struct BoardCellView: View {
 			guard let provider = providers.first else { return false }
 			provider.loadObject(ofClass: GamePieceObjC.self) { (gamePiece, error) in
 				if let droppedPiece = gamePiece as? GamePieceObjC {
-					// Rufen Sie den Closure mit den notwendigen Daten auf
 					onDrop(droppedPiece, index)
 				}
 			}
 			return true
 		}
 		.onDrag {
-			// Closure aufrufen, um das ItemProvider zu erhalten
 			guard let player = tempPlayer else { return NSItemProvider() }
 			return onDrag(index, player)
 		}
@@ -176,9 +183,6 @@ private struct BoardCellView: View {
 		.disabled(inputMode == .drag && tempPlayer == nil)
 	}
 }
-
-
-
 
 //
 //#Preview {

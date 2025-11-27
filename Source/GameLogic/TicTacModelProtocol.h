@@ -42,7 +42,6 @@ NS_ASSUME_NONNULL_BEGIN
 // Methods
 - (void)buttonPressedAtIndex:(NSInteger)index;
 - (void)resetGame;
-- (NSString *)buttonLabel:(NSInteger)index;
 
 // Methods - TempMoves
 - (void)addTempMoveAtIndex:(NSInteger)index;

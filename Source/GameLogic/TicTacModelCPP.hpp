@@ -60,7 +60,6 @@ public:
 #pragma mark - Methods
 	void buttonPressedAtIndex(int index);
 	void resetGame();
-	std::string buttonLabel(int index) const;
 
 #pragma mark - TempMoves
 	void addTempMoveAtIndex(int index);

@@ -174,17 +174,6 @@
 	}
 }
 
-- (NSString *)buttonLabel:(NSInteger)index {
-	std::string label = _cppModel->buttonLabel((int)index);
-	return [NSString stringWithUTF8String:label.c_str()];
-}
-
-//- (void)setGameMode:(ObjCInputMode)mode {
-//	self.gameMode = mode;
-//	NSLog(@"Game mode set to: %ld", (long)self.gameMode);
-//
-//}
-
 #pragma mark - Temporary Moves & Drag Drop
 - (void)addTempMoveAtIndex:(NSInteger)index {
 	_cppModel->addTempMoveAtIndex((int)index);
