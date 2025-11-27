@@ -86,7 +86,6 @@
 		}
 	}
 	self.board = newBoard;
-	NSLog(@"sync board=%@", self.board);
 
 	// sync-tempBoard
 	std::vector<int> cppTempBoard = _cppModel->getTempBoard();
@@ -100,7 +99,6 @@
 	}
 
 	self.tempBoard = newTempBoard;
-	NSLog(@"sync tempBoard=%@", self.tempBoard);
 
 	// sync-States
 	self.activePlayer = (PlayerObject)_cppModel->getActivePlayer();
@@ -210,7 +208,6 @@
 
 #pragma mark - Replay methods
 - (NSArray *)buildReplayEvents:(NSArray *)moveHistory {
-	NSLog(@"DEBUG replay-button pressed!");
 	auto cppEvents = _cppModel->buildReplayEvents(_cppModel->getMoveHistory());
 
 	// Convert C++ events to Objective-C
@@ -235,7 +232,6 @@
 			[objcEvents addObject:objEvent];
 		}
 	}
-	NSLog(@"DEBUG objcEvents: %@", objcEvents);
 	return objcEvents;
 }
 
@@ -265,7 +261,6 @@
 	// Per-Step Callback: nach jedem Event den UI-State synchronisieren
 	auto onStepLambda = [self]() {
 		dispatch_async(dispatch_get_main_queue(), ^{
-			NSLog(@"DEBUG onStep main=%d", [NSThread isMainThread]);
 			[self syncStateFromCPP];
 		});
 	};
