@@ -53,7 +53,7 @@ hasWon(false),
 isDrawFlag(false),
 confettiCount(0),
 hasPendingMoves(false),
-activeAlert(MyCppEnums::GameAlertType::PlayerWon),
+activeAlert(MyCppEnums::GameAlertType::Draw),
 moveHistory(),
 gameMode(MyCppEnums::InputMode::Default),
 scoreModel()
@@ -236,15 +236,21 @@ std::vector<std::shared_ptr<ReplayEventCPP>> TicTacModelCPP::buildReplayEvents(c
 	return events;
 }
 
-void TicTacModelCPP::replaySimple(const std::vector<std::shared_ptr<ReplayEventCPP>>& events, std::function<void()> completion) {
+void TicTacModelCPP::replaySimple(const std::vector<std::shared_ptr<ReplayEventCPP>>& events,
+								  std::function<void()> onStep,
+								  std::function<void()> completion) {
 
 	// 1. Reset des Boards für den visuellen Start
 	std::fill(board.begin(), board.end(), -1);
 	std::fill(tempBoard.begin(), tempBoard.end(), -1);
 
+	// Ensure end-state flags are neutral during replay
+	winner = MyCppEnums::PlayerObject::None;
+	hasWon = false;
+	isDrawFlag = false;
+
 	// 2. Starte Hintergrund-Thread (Ersatz für dispatch_async)
-	// Wir "kapern" (capture) 'this', 'events' und 'completion', damit sie im Thread verfügbar sind.
-	std::thread([this, events, completion]() {
+	std::thread([this, events, onStep, completion]() {
 
 		for (const auto& eventPtr : events) {
 			// 3. Künstliche Verzögerung für die Animation
@@ -273,10 +279,10 @@ void TicTacModelCPP::replaySimple(const std::vector<std::shared_ptr<ReplayEventC
 				this->board[idx] = (int)placeEvent->getPlayer();
 			}
 
-			// HINWEIS: Da wir hier im Hintergrund-Thread sind, bekommt die UI
-			// die Änderungen an 'board'/'tempBoard' nicht automatisch mit.
-			// Dein Objective-C Wrapper (TicTacModel.mm) muss diese Variablen
-			// beobachten oder pollen, um die UI zu aktualisieren.
+			// Notify per step so UI can update
+			if (onStep) {
+				onStep();
+			}
 		}
 
 		// 5. Abschluss-Callback aufrufen

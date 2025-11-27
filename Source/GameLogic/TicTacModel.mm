@@ -48,6 +48,8 @@
 @property (nonatomic, assign) BOOL didCelebrate;
 @property (nonatomic, assign) BOOL hasStarted;
 @property (nonatomic, strong, readwrite) NSMutableArray<MoveHistoryItem *> *moveHistory;
+// Replay guard
+@property (nonatomic, assign) BOOL isReplaying;
 @end
 
 #pragma mark - Implementation & Constructor
@@ -73,20 +75,20 @@
 - (void)syncStateFromCPP {
 	if (!_cppModel) return;
 
-	// 1. Board Synchronisieren
+	// sync Board
 	std::vector<int> cppBoard = _cppModel->getBoard();
 	NSMutableArray *newBoard = [NSMutableArray arrayWithCapacity:9];
 	for (int cell : cppBoard) {
 		if (cell == -1) {
 			[newBoard addObject:[NSNull null]];
 		} else {
-			// 1 = X, 2 = O (wie im Enum)
 			[newBoard addObject:@(cell)];
 		}
 	}
 	self.board = newBoard;
+	NSLog(@"sync board=%@", self.board);
 
-	// 2. TempBoard Synchronisieren
+	// sync-tempBoard
 	std::vector<int> cppTempBoard = _cppModel->getTempBoard();
 	NSMutableArray *newTempBoard = [NSMutableArray arrayWithCapacity:9];
 	for (int cell : cppTempBoard) {
@@ -96,10 +98,11 @@
 			[newTempBoard addObject:@(cell)];
 		}
 	}
-	self.tempBoard = newTempBoard;
 
-	// 3. Einfache States
-	// Konvertierung von C++ Enum zu ObjC Enum via Integer-Cast (sicherstellen, dass Enums matchen!)
+	self.tempBoard = newTempBoard;
+	NSLog(@"sync tempBoard=%@", self.tempBoard);
+
+	// sync-States
 	self.activePlayer = (PlayerObject)_cppModel->getActivePlayer();
 	self.winner = (PlayerObject)_cppModel->getWinner();
 	self.hasWon = _cppModel->getHasWon();
@@ -107,31 +110,29 @@
 	self.confettiCount = _cppModel->getConfettiCount();
 	self.hasPendingMoves = _cppModel->getHasPendingMoves();
 
-	// 4. Alerts Abgleichen
+	// sync alert
 	MyCppEnums::GameAlertType cppAlert = _cppModel->getActiveAlert();
 
-	// Wenn C++ sagt "jemand hat gewonnen" und wir haben das UI noch nicht geupdatet:
-	if (self.hasWon && self.activeAlert == nil) {
-		self.activeAlert = [GameAlert playerWonAlertWithPlayer:self.winner];
-		[self.scoreModel addScore:self.winner];
-		[self.timerModel pause];
-	} else if (self.isDrawFlag && self.activeAlert == nil) {
-		self.activeAlert = [GameAlert drawAlert];
-		[self.timerModel pause];
+	if (!self.isReplaying) {
+		// Wenn C++ sagt "jemand hat gewonnen" und wir haben das UI noch nicht geupdatet:
+		if (self.hasWon && self.activeAlert == nil) {
+			self.activeAlert = [GameAlert playerWonAlertWithPlayer:self.winner];
+			[self.scoreModel addScore:self.winner];
+			[self.timerModel pause];
+		} else if (self.isDrawFlag && self.activeAlert == nil) {
+			self.activeAlert = [GameAlert drawAlert];
+			[self.timerModel pause];
+		}
 	}
-
-	// 5. Move History
-	// Hier könnten wir theoretisch auch die komplette History neu aufbauen,
-	// aber für die Anzeige reicht oft der aktuelle Board-Zustand.
-	// Falls du die History Liste brauchst:
-	// self.moveHistory = [self convertCppHistoryToObjC:_cppModel->getMoveHistory()];
 }
 
 #pragma mark - TimerModelDelegate
 // Diese Methode wird vom TimerModelObjC aufgerufen, wann immer sich sein Zustand ändert.
 - (void)timerDidChangeState:(TimerModelObjC *)timer {
 	if (timer.isTimeout) {
-
+		if (self.isReplaying) {
+			return;
+		}
 		if (self.activeAlert.type != GameAlertTypeTimeout) {
 			self.activeAlert = [GameAlert timeoutAlert];
 		}
@@ -142,6 +143,8 @@
 - (void)resetGame {
 	_cppModel->resetGame();
 	[self.timerModel reset];
+	self.activeAlert = nil;
+	self.hasStarted = NO;
 	[self syncStateFromCPP];
 
 }
@@ -150,21 +153,25 @@
 	if (index < 0 || index >= 9) return;
 
 	if ([self.timerModel isTimeout]) {
-		if (self.activeAlert.type != GameAlertTypeTimeout) {
-			self.activeAlert = [GameAlert timeoutAlert];
+		if (!self.isReplaying) {
+			if (self.activeAlert.type != GameAlertTypeTimeout) {
+				self.activeAlert = [GameAlert timeoutAlert];
+			}
 		}
 		return;
 	}
 
 	// Timer Start at first move
-	if (!self.hasStarted) {
+	if (!self.hasStarted && !self.isReplaying) {
 		self.hasStarted = YES;
 		[self.timerModel startTimer:self.activePlayer];
 	}
 
 	_cppModel->buttonPressedAtIndex((int)index);
 	[self syncStateFromCPP];
-	[self.timerModel switchPlayer];
+	if (!self.isReplaying) {
+		[self.timerModel switchPlayer];
+	}
 }
 
 - (NSString *)buttonLabel:(NSInteger)index {
@@ -214,9 +221,10 @@
 
 #pragma mark - Replay methods
 - (NSArray *)buildReplayEvents:(NSArray *)moveHistory {
+	NSLog(@"DEBUG replay-button pressed!");
 	auto cppEvents = _cppModel->buildReplayEvents(_cppModel->getMoveHistory());
 
-	// 2. Konvertiere C++ Events in Objective-C Objekte für den Rückgabewert
+	// Convert C++ events to Objective-C
 	NSMutableArray *objcEvents = [NSMutableArray array];
 
 	for (const auto& eventPtr : cppEvents) {
@@ -238,7 +246,7 @@
 			[objcEvents addObject:objEvent];
 		}
 	}
-
+	NSLog(@"DEBUG objcEvents: %@", objcEvents);
 	return objcEvents;
 }
 
@@ -263,14 +271,21 @@
 		}
 	}
 
-	// WICHTIG: C++ Callback (std::function) auf Objective-C Block mappen
-	// Wir müssen 'self' weak oder strong capturen, hier ist 'self' sicher, solange das Replay läuft.
-	// Der C++ Thread ruft diesen Lambda auf, wenn er fertig ist.
-	auto completionLambda = [self, completion]() {
-		// Da wir UI Updates (syncStateFromCPP setzt Properties) machen, müssen wir auf den Main Thread
+	self.isReplaying = YES;
+
+	// Per-Step Callback: nach jedem Event den UI-State synchronisieren
+	auto onStepLambda = [self]() {
 		dispatch_async(dispatch_get_main_queue(), ^{
-			// Finalen Status synchronisieren (damit das Board am Ende sauber aussieht)
+			NSLog(@"DEBUG onStep main=%d", [NSThread isMainThread]);
 			[self syncStateFromCPP];
+		});
+	};
+
+	// Abschluss-Callback
+	auto completionLambda = [self, completion]() {
+		dispatch_async(dispatch_get_main_queue(), ^{
+			[self syncStateFromCPP];
+			self.isReplaying = NO;
 
 			// Completion Block ausführen
 			if (completion) {
@@ -279,8 +294,7 @@
 		});
 	};
 
-	// Aufruf der C++ Methode
-	_cppModel->replaySimple(cppEvents, completionLambda);
+	_cppModel->replaySimple(cppEvents, onStepLambda, completionLambda);
 }
 
 @end

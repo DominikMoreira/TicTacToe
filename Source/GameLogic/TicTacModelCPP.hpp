@@ -72,9 +72,10 @@ public:
 	// creates ReplayEvents from a Movehistory
 	std::vector<std::shared_ptr<ReplayEventCPP>> buildReplayEvents(const std::vector<MoveHistoryItemCpp>& moveHistory);
 
-	// Calls callback to execute ReplayEvents sequentially
-	void replaySimple(const std::vector<std::shared_ptr<ReplayEventCPP>>& events, std::function<void()> completion);
-
+	// Calls callbacks to execute ReplayEvents sequentially
+	void replaySimple(const std::vector<std::shared_ptr<ReplayEventCPP>>& events,
+					  std::function<void()> onStep,
+					  std::function<void()> completion);
 
 #pragma mark - Drag & Drop
 	void handleDrop(MyCppEnums::PlayerObject player, std::optional<int> sourceIndex, int destinationIndex);
