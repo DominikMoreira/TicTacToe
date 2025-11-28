@@ -13,6 +13,7 @@ struct ContentView: View {
 
 	@State private var selectedGameMode: ObjCInputMode? = nil
 	@State private var isShowingModeSelector: Bool = true
+	@State private var localAlert: GameAlert?
 
 	private var gameLogic: TicTacModelProtocol { viewModel.gameLogic }
 	private var score: ScoreDataProtocol { gameLogic.scoreModel }
@@ -88,16 +89,24 @@ struct ContentView: View {
 			guard !timerAdapter.isRunning else { return }
 			timerAdapter.startTimer(for: .X)
 		}
-
+		.onReceive(viewModel.objectWillChange) { _ in
+			if localAlert !== viewModel.gameLogic.activeAlert {
+				localAlert = viewModel.gameLogic.activeAlert
+			}
+		}
 		.alert(item: Binding(
-			get: { viewModel.gameLogic.activeAlert },
-			set: { _ in viewModel.gameLogic.activeAlert = nil }
+			get: { localAlert },
+			set: { newValue in
+				// do nothing
+			}
 		)) { alert in
 			switch alert.type {
 			case .playerWon:
 				return Alert(
 					title: Text(alert.title),
 					primaryButton: .default(Text("New Game")) {
+						localAlert = nil
+						viewModel.gameLogic.activeAlert = nil
 						gameLogic.resetGame()
 						timerAdapter.reset()
 						timerAdapter.startTimer(for: .X)
@@ -113,6 +122,7 @@ struct ContentView: View {
 				return Alert(
 					title: Text(alert.title),
 					primaryButton: .default(Text("New Game")) {
+						localAlert = nil
 						gameLogic.resetGame()
 						timerAdapter.reset()
 						timerAdapter.startTimer(for: .X)
@@ -128,6 +138,7 @@ struct ContentView: View {
 				return Alert(
 					title: Text(alert.title),
 					dismissButton: .default(Text("New Game")) {
+						localAlert = nil
 						gameLogic.resetGame()
 						timerAdapter.reset()
 						timerAdapter.startTimer(for: .X)

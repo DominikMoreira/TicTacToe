@@ -11,6 +11,7 @@
 #include "RemoveEventCPP.hpp"
 #include <thread>
 #include <chrono>
+#include <iostream>
 
 
 #pragma mark - Helper Methods
@@ -83,8 +84,6 @@ void TicTacModelCPP::buttonPressedAtIndex(int index) {
 		return;
 	}
 
-	// TODO: Timer Timeout Check hier einfügen
-
 	// Execute Move
 	int playerInt = (int)activePlayer;
 	board[index] = playerInt;
@@ -100,17 +99,12 @@ void TicTacModelCPP::buttonPressedAtIndex(int index) {
 		hasWon = true;
 		activeAlert = MyCppEnums::GameAlertType::PlayerWon;
 		scoreModel.addScore(activePlayer);
-		// TODO: Timer Pause
-	}
-	else if (isDrawHelper(board)) {
+	} else if (isDrawHelper(board)) {
 		isDrawFlag = true;
 		activeAlert = MyCppEnums::GameAlertType::Draw;
-		// TODO: Timer Pause
-	}
-	else {
+	} else {
 		// Change player
 		activePlayer = (activePlayer == MyCppEnums::PlayerObject::X) ? MyCppEnums::PlayerObject::O : MyCppEnums::PlayerObject::X;
-		// TODO: Timer SWITCH
 	}
 }
 

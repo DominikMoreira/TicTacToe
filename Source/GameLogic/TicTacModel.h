@@ -12,7 +12,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface TicTacModel : NSObject <TicTacModelProtocol, TimerModelDelegate>
 @property (nonatomic, assign, readwrite) ObjCInputMode gameMode;
-@property (nonatomic, strong, readwrite, nullable) GameAlert *activeAlert;
+@property (nonatomic, strong, nullable, setter=setActiveAlert:) GameAlert *activeAlert;
 - (instancetype)initWithScoreModel:(id<ScoreDataProtocol>)scoreModel timerModel:(id<TimerModelProtocol>)timerModel;
 @end
 

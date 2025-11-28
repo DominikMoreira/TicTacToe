@@ -1,9 +1,4 @@
-//
-//  TicTacModel.m
-//  TicTacToe
-//
-//  Created by Dominik Wunderlich on 31.10.25.
-//
+// TicTacModel.mm
 
 #import "TicTacModel.h"
 
@@ -25,44 +20,50 @@
 #include "RemoveEventCPP.hpp"
 #include <vector>
 
-
 #pragma mark - Class Extension
-// Make properties writeable internally
+
 @interface TicTacModel () {
 	TicTacModelCPP* _cppModel;
 }
-@property (nonatomic, strong, readwrite) NSMutableArray<id> *board;
+
+@property (nonatomic, strong, readwrite) NSMutableArray *board;
 @property (nonatomic, assign, readwrite) PlayerObject activePlayer;
 @property (nonatomic, assign, readwrite) PlayerObject winner;
 @property (nonatomic, assign, readwrite) BOOL hasWon;
 @property (nonatomic, assign, readwrite) BOOL isDrawFlag;
 @property (nonatomic, assign, readwrite) NSInteger confettiCount;
-@property (nonatomic, strong, readwrite) NSMutableArray<id> *tempBoard;
+@property (nonatomic, strong, readwrite) NSMutableArray *tempBoard;
 @property (nonatomic, assign, readwrite) BOOL hasPendingMoves;
 
 // Dependencies
-@property (nonatomic, strong, readwrite) id<ScoreDataProtocol> scoreModel;
-@property (nonatomic, strong, readwrite) id<TimerModelProtocol> timerModel;
+@property (nonatomic, strong, readwrite) id scoreModel;
+@property (nonatomic, strong, readwrite) id timerModel;
 
-// --- private properties - only known inside class ---
+// private properties
 @property (nonatomic, assign) BOOL didCelebrate;
 @property (nonatomic, assign) BOOL hasStarted;
-@property (nonatomic, strong, readwrite) NSMutableArray<MoveHistoryItem *> *moveHistory;
+@property (nonatomic, strong, readwrite) NSMutableArray *moveHistory;
+
 // Replay guard
 @property (nonatomic, assign) BOOL isReplaying;
+
 @end
 
 #pragma mark - Implementation & Constructor
+
 @implementation TicTacModel
-- (instancetype)initWithScoreModel:(id<ScoreDataProtocol>)scoreModel
-						timerModel:(id<TimerModelProtocol>)timerModel {
+
+- (instancetype)initWithScoreModel:(id)scoreModel
+						timerModel:(id)timerModel {
 	self = [super init];
 	if (self) {
 		_scoreModel = scoreModel;
 		_timerModel = timerModel;
+
 		_cppModel = new TicTacModelCPP();
-		[self syncStateFromCPP]; // Initialen State synchronisieren (C++ -> ObjC)
-		[self resetGame];
+
+		[self syncStateFromCPP];   // Initialen State synchronisieren (C++ -> ObjC)
+		[self resetGame];          // Startzustand
 	}
 	return self;
 }
@@ -71,11 +72,41 @@
 	delete _cppModel;
 }
 
+// Debug-Setter für activeAlert
+- (void)setActiveAlert:(GameAlert * _Nullable)activeAlert {
+//	// for logging only
+//	NSString *typeString = nil;
+//	if (activeAlert == nil) {
+//		typeString = @"nil";
+//	} else {
+//		switch (activeAlert.type) {
+//			case GameAlertTypePlayerWon:
+//				typeString = @"PlayerWon";
+//				break;
+//			case GameAlertTypeDraw:
+//				typeString = @"Draw";
+//				break;
+//			case GameAlertTypeTimeout:
+//				typeString = @"Timeout";
+//				break;
+//			default:
+//				typeString = @"Unknown";
+//				break;
+//		}
+//	}
+//
+//	NSLog(@"[TicTacModel] setActiveAlert called with: %@ (ptr=%p)", typeString, activeAlert);
+//
+//	// WICHTIG: tatsächlichen Wert setzen
+	_activeAlert = activeAlert;
+}
+
+
 #pragma mark - Helper Methods for state sync
 - (void)syncStateFromCPP {
 	if (!_cppModel) return;
 
-	// sync Board
+	// Board
 	std::vector<int> cppBoard = _cppModel->getBoard();
 	NSMutableArray *newBoard = [NSMutableArray arrayWithCapacity:9];
 	for (int cell : cppBoard) {
@@ -87,7 +118,7 @@
 	}
 	self.board = newBoard;
 
-	// sync-tempBoard
+	// tempBoard
 	std::vector<int> cppTempBoard = _cppModel->getTempBoard();
 	NSMutableArray *newTempBoard = [NSMutableArray arrayWithCapacity:9];
 	for (int cell : cppTempBoard) {
@@ -97,30 +128,27 @@
 			[newTempBoard addObject:@(cell)];
 		}
 	}
-
 	self.tempBoard = newTempBoard;
 
-	// sync-States
-	self.activePlayer = (PlayerObject)_cppModel->getActivePlayer();
-	self.winner = (PlayerObject)_cppModel->getWinner();
-	self.hasWon = _cppModel->getHasWon();
-	self.isDrawFlag = _cppModel->getIsDrawFlag();
-	self.confettiCount = _cppModel->getConfettiCount();
+	// States
+	self.activePlayer   = (PlayerObject)_cppModel->getActivePlayer();
+	self.winner         = (PlayerObject)_cppModel->getWinner();
+	self.hasWon         = _cppModel->getHasWon();
+	self.isDrawFlag     = _cppModel->getIsDrawFlag();
+	self.confettiCount  = _cppModel->getConfettiCount();
 	self.hasPendingMoves = _cppModel->getHasPendingMoves();
+}
 
-	// sync alert
-	MyCppEnums::GameAlertType cppAlert = _cppModel->getActiveAlert();
+- (void)updateAlertsIfNeeded {
+	if (self.isReplaying) { return; }
 
-	if (!self.isReplaying) {
-		// Wenn C++ sagt "jemand hat gewonnen" und wir haben das UI noch nicht geupdatet:
-		if (self.hasWon && self.activeAlert == nil) {
-			self.activeAlert = [GameAlert playerWonAlertWithPlayer:self.winner];
-			[self.scoreModel addScore:self.winner];
-			[self.timerModel pause];
-		} else if (self.isDrawFlag && self.activeAlert == nil) {
-			self.activeAlert = [GameAlert drawAlert];
-			[self.timerModel pause];
-		}
+	if (self.hasWon && self.activeAlert == nil) {
+		self.activeAlert = [GameAlert playerWonAlertWithPlayer:self.winner];
+		[self.scoreModel addScore:self.winner];
+		[self.timerModel pause];
+	} else if (self.isDrawFlag && self.activeAlert == nil) {
+		self.activeAlert = [GameAlert drawAlert];
+		[self.timerModel pause];
 	}
 }
 
@@ -138,13 +166,17 @@
 }
 
 #pragma mark - Public Game Logic
+
 - (void)resetGame {
 	_cppModel->resetGame();
+
 	[self.timerModel reset];
+
 	self.activeAlert = nil;
 	self.hasStarted = NO;
-	[self syncStateFromCPP];
 
+	// Nur State-Sync, KEINE Alerts
+	[self syncStateFromCPP];
 }
 
 - (void)buttonPressedAtIndex:(NSInteger)index {
@@ -159,14 +191,11 @@
 		return;
 	}
 
-	// Timer Start at first move
-	if (!self.hasStarted && !self.isReplaying) {
-		self.hasStarted = YES;
-		[self.timerModel startTimer:self.activePlayer];
-	}
-
 	_cppModel->buttonPressedAtIndex((int)index);
 	[self syncStateFromCPP];
+
+	[self updateAlertsIfNeeded];
+
 	if (!self.isReplaying) {
 		[self.timerModel switchPlayer];
 	}
