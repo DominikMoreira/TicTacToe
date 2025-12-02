@@ -217,6 +217,13 @@
 - (void)commitTempMoves {
 	_cppModel->commitTempMoves();
 	[self syncStateFromCPP];
+
+	// Mirror tap-mode behavior: alerts and timer switch
+	[self updateAlertsIfNeeded];
+
+	if (!self.isReplaying) {
+		[self.timerModel switchPlayer];
+	}
 }
 
 - (void)handleDrop:(PlayerObject)player sourceIndex:(NSNumber *)sourceIndex destinationIndex:(NSInteger)destinationIndex {

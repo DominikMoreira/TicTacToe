@@ -78,7 +78,7 @@ const ScoreModelCpp& TicTacModelCPP::getScoreModel() const { return scoreModel; 
 #pragma mark - Methods
 void TicTacModelCPP::buttonPressedAtIndex(int index) {
 	// Check
-	if (index < 0 || index >= board.size()) return;
+	if (index < 0 || index >= (int)board.size()) return;
 
 	if (board[index] != -1 || winner != MyCppEnums::PlayerObject::None) {
 		return;
@@ -128,7 +128,7 @@ void TicTacModelCPP::resetGame() {
 
 #pragma mark - TempMoves
 void TicTacModelCPP::addTempMoveAtIndex(int index) {
-	if (index < 0 || index >=9) return;
+	if (index < 0 || index >= 9) return;
 
 	// temp move
 	tempBoard[index] = (int)activePlayer;
@@ -142,12 +142,14 @@ void TicTacModelCPP::addTempMoveAtIndex(int index) {
 }
 
 void TicTacModelCPP::removeTempMoveAtIndex(int index) {
-	if (index < 0|| index >= 9 ) return;
+	if (index < 0 || index >= 9) return;
 
-	if (board[index] == - 1 || tempBoard[index] == -1) return;
+	// allow removing temp even if board is empty
+	if (tempBoard[index] == -1) return;
+
 	tempBoard[index] = -1;
 
-	// Undo-Move: Remove last entry from history
+	// Undo-Move: Remove last entry from history if it matches this index and player
 	if (!moveHistory.empty()) {
 		if (moveHistory.back().getIndex() == index) {
 			moveHistory.pop_back();
@@ -189,11 +191,10 @@ std::vector<std::shared_ptr<ReplayEventCPP>> TicTacModelCPP::buildReplayEvents(c
 	std::vector<std::shared_ptr<ReplayEventCPP>> events;
 	int i = 0;
 
-	while (i < history.size()) {
+	while (i < (int)history.size()) {
 		const auto& currentItem = history[i];
 
-		// Check auf "Drag Correction" Paar
-		if (i + 1 < history.size()) {
+		if (i + 1 < (int)history.size()) {
 			const auto& nextItem = history[i+1];
 
 			// Wenn gleicher Spieler, aber anderer Index -> Es war eine Drag-Korrektur
