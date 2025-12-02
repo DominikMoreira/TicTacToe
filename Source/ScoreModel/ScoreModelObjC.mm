@@ -9,11 +9,12 @@
 #import "ScoreModelCPP.hpp"
 #import "SharedEnums.h"
 #import "SharedEnumsCPP.hpp"
+#include <memory>
 
 NS_ASSUME_NONNULL_BEGIN
 
 @interface ScoreModelObjC () {
-	ScoreModelCpp *_cppScoreModel;
+	std::shared_ptr<ScoreModelCpp> _cppScoreModel;
 }
 
 @property (nonatomic, readwrite) NSInteger xWins;
@@ -26,18 +27,11 @@ NS_ASSUME_NONNULL_BEGIN
 - (instancetype)init {
 	self = [super init];
 	if (self) {
-		_cppScoreModel = new ScoreModelCpp();
+		_cppScoreModel = std::make_shared<ScoreModelCpp>();
 		_xWins = 0;
 		_oWins = 0;
 	}
 	return self;
-}
-
-- (void)dealloc {
-	if (_cppScoreModel != nullptr) {
-		delete _cppScoreModel;
-		_cppScoreModel = nullptr;
-	}
 }
 
 - (void)addScore:(PlayerObject)player {
