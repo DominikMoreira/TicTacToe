@@ -55,19 +55,13 @@ public:
 		_cppModel = new TimerModelCPP((int32_t)_startingSeconds);
 		_cppDelegate = new TimerCPPToObjCDelegate(self);
 		_cppModel->setDelegate(_cppDelegate);
-
-		[self updateFromCppState];
 	}
 	return self;
 }
 
 - (void)dealloc {
-	[_timer invalidate];
-	_timer = nil;
 	delete _cppModel;
-	_cppModel = nullptr;
 	delete _cppDelegate;
-	_cppDelegate = nullptr;
 }
 
 #pragma mark - TimerModelProtocol
@@ -79,8 +73,6 @@ public:
 	_cppModel->startTimer(cppPlayer);
 
 	[self armTimer];
-	[self updateFromCppState];
-	[self.delegate timerDidChangeState:self];
 }
 
 - (void)pause {
@@ -91,28 +83,19 @@ public:
 
 	[_timer invalidate];
 	_timer = nil;
-
-	[self updateFromCppState];
-	[self.delegate timerDidChangeState:self];
 }
 
 - (void)switchPlayer {
 	_cppModel->switchPlayer();
-	[self updateFromCppState];
-	[self.delegate timerDidChangeState:self];
 }
 
 - (void)reset{
 	[self pause];
 	_cppModel->reset();
-	[self updateFromCppState];
-	[self.delegate timerDidChangeState:self];
 }
 
 - (void)timeout {
 	_cppModel->timeout();
-	[self updateFromCppState];
-	[self.delegate timerDidChangeState:self];
 }
 
 #pragma mark - Private Methods
