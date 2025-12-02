@@ -7,6 +7,7 @@
 
 #import "TimerModelObjC.h"
 #import "TimerModelCPP.hpp"
+#include <memory>
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -27,8 +28,8 @@ public:
 	NSInteger _startingSeconds;
 	NSTimeInterval _tickInterval;
 	NSTimer *_timer;
-	TimerModelCPP *_cppModel;
-	TimerCPPToObjCDelegate *_cppDelegate;
+	std::shared_ptr<TimerModelCPP> _cppModel;
+	std::shared_ptr<TimerCPPToObjCDelegate> _cppDelegate;
 }
 
 @property (nonatomic) BOOL isRunning;
@@ -52,16 +53,11 @@ public:
 		_startingSeconds = 60;
 		_tickInterval = 1.0;
 
-		_cppModel = new TimerModelCPP((int32_t)_startingSeconds);
-		_cppDelegate = new TimerCPPToObjCDelegate(self);
-		_cppModel->setDelegate(_cppDelegate);
+		_cppModel = std::make_shared<TimerModelCPP>((int32_t)_startingSeconds);
+		_cppDelegate = std::make_shared<TimerCPPToObjCDelegate>(self);
+		_cppModel->setDelegate(_cppDelegate.get());
 	}
 	return self;
-}
-
-- (void)dealloc {
-	delete _cppModel;
-	delete _cppDelegate;
 }
 
 #pragma mark - TimerModelProtocol
