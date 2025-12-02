@@ -19,11 +19,12 @@
 #include "TempPlaceEventCPP.hpp"
 #include "RemoveEventCPP.hpp"
 #include <vector>
+#include <memory>
 
 #pragma mark - Class Extension
 
 @interface TicTacModel () {
-	TicTacModelCPP* _cppModel;
+	std::shared_ptr<TicTacModelCPP> _cppModel;
 }
 
 @property (nonatomic, strong, readwrite) NSMutableArray *board;
@@ -60,16 +61,12 @@
 		_scoreModel = scoreModel;
 		_timerModel = timerModel;
 
-		_cppModel = new TicTacModelCPP();
+		_cppModel = std::make_shared<TicTacModelCPP>();
 
 		[self syncStateFromCPP];   // Initialen State synchronisieren (C++ -> ObjC)
 		[self resetGame];          // Startzustand
 	}
 	return self;
-}
-
-- (void)dealloc {
-	delete _cppModel;
 }
 
 // Debug-Setter für activeAlert
